@@ -1,7 +1,7 @@
 # AI 公益站清单
 
 实测可用的第三方 AI 公益站（中转站）清单，含倍率、注册即得额度、邀请规则与须知。
-记录 Claude Code / Codex 接入支持、模型列表与实测日期；停用站点单独标明为历史记录。
+记录 Claude Code / Codex 接入支持、模型列表与实测日期；用户提交但尚未实测的站点单独标记，停用站点保留为历史记录。
 和一般的白嫖导航不同：这里按**可用状态和维护者指定顺序**排序，而不是只看送多少，并写明每个站能接哪个工具、要什么账号。
 
 **页面：https://jliushi.github.io/ai-relay/**
@@ -15,10 +15,13 @@
 ## 清单
 
 <!-- RELAYS:START -->
-| 站点 | 状态 | 域名 | 倍率 | 赠额记录 | 模型记录 | 实测日期 |
+| 站点 | 状态 | 域名 | 倍率 | 赠额记录 | 模型记录 | 实测/收录日期 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [AgentRouter 公益站](https://agentrouter.org/register?aff=76NE) | 列入可用清单 | `agentrouter.org` | 1x 倍率 | 注册即得 $100 额度 | gpt-6-astra、opus 5.5、deepseek v4.1 flash | 2026-10-10 |
-| [artbloom 公益站](https://api.artbloom.tech/signup?ref=EK5LZ7OL5U) | 列入可用清单 | `api.artbloom.tech` | 1x 倍率 | 注册即得 $100 额度 | opus 5.5、opus 5、glm 5.3、glm 5.3 flash、grok 4.7 | 2026-10-10 |
+| [AgentRouter 公益站](https://agentrouter.org/register?aff=76NE) | 列入已实测清单 | `agentrouter.org` | 1x 倍率 | 注册即得 $100 额度 | gpt-6-astra、opus 5.5、deepseek v4.1 flash | 2026-10-10 |
+| [artbloom 公益站](https://api.artbloom.tech/signup?ref=EK5LZ7OL5U) | 列入已实测清单 | `api.artbloom.tech` | 1x 倍率 | 注册即得 $100 额度 | opus 5.5、opus 5、glm 5.3、glm 5.3 flash、grok 4.7 | 2026-10-10 |
+| [星驰 API 公益站](https://api.xingchiapi.com/register?aff=ZBUFQQYVDRGJ) | 待实测（用户提交信息） | `api.xingchiapi.com` | 倍率待核验 | 用户提交：注册送 $1000 额度；GPT-6.1 Sol 宣称无限使用。 | GPT-6.1 Sol | 待实测 · 2026-12-10 |
+| [ChatflowsAI 公益站](https://ai.chatflowsai.com/register?aff=L9M8N99X747D) | 待实测（用户提交信息） | `ai.chatflowsai.com` | 倍率待核验 | 用户提交：注册送 $200 额度；GPT-6 Astra 宣称无限使用。 | GPT-6 Astra | 待实测 · 2026-12-10 |
+| [OmniAI 公益站](https://sub.omniai.cc/register?aff=203500591097) | 待实测（用户提交信息） | `sub.omniai.cc` | 倍率待核验 | 注册页提示：有推荐人可获 $1000 额外额度；GPT-6.2 Astra 无限使用为用户提交信息。 | GPT-6.2 Astra | 待实测 · 2026-12-10 |
 | justwoker 公益站 | 已不可用（历史记录） | `api.justwoker.icu` | 0.65x 倍率 | 通过邀请链接注册即得 $70 额度 | opus 4.8、opus 5 | 2026-10-10 |
 | kktoken 公益站 | 已不可用（历史记录） | `kktoken.cc` | 1x 倍率 | 注册即得 $100 额度 | opus 5 | 2026-09-04 |
 <!-- RELAYS:END -->
@@ -27,7 +30,7 @@
 
 ## 用之前先知道
 
-- 收录只代表某个时间点实测能用，**不构成任何形式的担保或推荐承诺**。
+- 已实测条目只代表某个时间点的测试结果；待实测条目的额度和模型说明会标明来源，**都不构成担保或推荐承诺**。
 - 额度、倍率、邀请规则随时会变，站点也可能限流、跑路或直接关停。
 - 公益站能看到你发过去的全部请求内容。涉密代码、生产环境凭据、客户数据不要经
   第三方中转，这跟用哪一家无关。
@@ -45,12 +48,12 @@ git add -A && git commit -m "update: 实测数据" && git push
 
 推上去 GitHub Pages 会自动重新发布，几分钟生效。
 
-新增站点直接往 `RELAYS` 里加一项；`tools` 写实测能接的工具，`eligibility` 写实测注册用的账号条件。`aff` 整条贴站点给你的邀请链接——各站注册路径
+已实测站点直接往 `RELAYS` 里加一项；尚未完成测试的用户提交项设置 `pendingVerification: true` 和 `recordedAt`，不得填 `verifiedAt`。测试完成后再填写实测内容并移除待实测标记。`tools` 写实测能接的工具，`eligibility` 写实测注册用的账号条件。`aff` 整条贴站点给你的邀请链接——各站注册路径
 不一样（`/register` 和 `/sign-up` 都有），照抄，别套用别家的。
 
 `verifiedAt` 距今超过三个月，卡片会自动挂出「信息可能已变化」的提示。这条由浏览器
 按访问当天的日期算，会自己越线。看到了就重新实测改日期，或者把该项删掉——不要
-只改日期不实测。
+只改日期不实测。待实测条目使用独立的 `recordedAt` 收录日期，不计入可用站数量和推荐额度。
 
 `aff=` 和 `ref=` 都作为邀请参数处理，并显示邀请披露。
 
@@ -106,7 +109,7 @@ favicon.svg
 
 首页默认中文（根地址 `index.html`），英文版是 `index-en.html`，顶部链接可双向切换，无 JavaScript 也可使用。两页互相带 `hreflang`，英文页的 canonical 指向自己。旧地址 `index-zh.html` 只留一个跳转到根地址的页面。`en.json` 维护首页英文翻译；构建期才知道的文案（数量、金额、站名）在 `build.mjs` 里用 `tr(中文, 英文)` 登记。独立教程仍为中文。
 
-清单顺序由 `RELAYS` 决定。`unavailable: true` 的站不进首屏清单，收进折叠的「历史记录」，并移除注册链接。首屏主按钮指向第一个可用站；它对账号有门槛（没有 `newAccountOk: true`）时，下面会再给一个 `newAccountOk` 的备选。`fit` 是卡片和清单里「适合谁」的一句话。AgentRouter 单独高亮。历史实测日期不因状态调整而更改。
+清单顺序由 `RELAYS` 决定。`unavailable: true` 的站不进首屏清单，收进折叠的「历史记录」，并移除注册链接。`pendingVerification: true` 的站点入口单独放在待实测区，可以打开注册页，但不会计入首页已实测站数量、主推额度或 JSON-LD 推荐清单。首屏主按钮指向第一个已实测可用站；它对账号有门槛（没有 `newAccountOk: true`）时，下面会再给一个 `newAccountOk` 的备选。`fit` 是卡片和清单里「适合谁」的一句话。AgentRouter 单独高亮。历史实测日期不因状态调整而更改。
 
 统计用 Umami Cloud：在 `data.js` 的 `SITE.umamiId` 填 website id 后才加载脚本。每个「注册」入口都带 `data-umami-event="register"`，并按 `site`（站点 id）和 `place`（hero / pick / hero-alt / card）拆分，可以看哪个位置的按钮被点得多。
 

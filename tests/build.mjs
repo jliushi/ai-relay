@@ -25,7 +25,7 @@ for (const lang of ["zh-CN", "en", "x-default"]) assert.ok(html.includes(`hrefla
 assert.ok(read("index-zh.html").includes('http-equiv="refresh"'), "old zh URL redirects to root");
 
 // 首屏主按钮直达第一个可用站，且带统计属性
-const live = RELAYS.filter(relay => !relay.unavailable);
+const live = RELAYS.filter(relay => !relay.unavailable && !relay.pendingVerification);
 const hero = html.match(/<a class="btn-hero"[^>]*>/)?.[0] ?? "";
 assert.ok(hero.includes(`href="${esc(live[0].aff)}"`), "hero button points at first live relay");
 assert.ok(hero.includes('data-umami-event="register"'));
@@ -46,6 +46,35 @@ assert.ok(!FAQ.some(item => item.q.includes("倍率")));
 if (SITE.umamiId) assert.ok(html.includes(`data-website-id="${esc(SITE.umamiId)}"`));
 const sitemap = read("sitemap.xml");
 assert.deepEqual(graph(html).map(node => node["@type"]), ["WebSite", "Person", "WebPage", "HowTo", "ItemList", "FAQPage"]);
+const itemList = graph(html).find(node => node["@type"] === "ItemList");
+assert.equal(itemList.numberOfItems, live.length, "recommendation schema counts verified, available relays only");
+assert.deepEqual(itemList.itemListElement.map(item => item.url), live.map(relay => `${SITE.url}#relay-${relay.id}`));
+assert.ok(html.includes(`${RELAYS.length} 条站点记录`), "inventory count is labeled as records");
+assert.ok(html.includes("已实测站最近测试于"), "latest-test date is scoped to verified stations");
+assert.ok(html.includes('class="pick-pending"'), "pending submissions have a separate directory section");
+const pendingSection = html.match(/<div class="pick-pending">([\s\S]*?)(?=<p class="pick-foot">)/)?.[1] ?? "";
+for (const relay of RELAYS.filter(relay => relay.pendingVerification)) {
+  assert.ok(!("verifiedAt" in relay), `${relay.id}: no test date before verification`);
+  assert.ok(relay.recordedAt, `${relay.id}: listing date is recorded`);
+  assert.ok(pendingSection.includes(esc(relay.host)), `${relay.id}: appears in pending section`);
+  assert.ok(pendingSection.includes(`href="${esc(relay.aff)}"`), `${relay.id}: full signup URL retained`);
+  assert.ok(!mainList.includes(esc(relay.host)), `${relay.id}: excluded from verified recommendation rows`);
+}
+const pendingEnglishCards = RELAYS.filter(relay => relay.pendingVerification).map(relay => {
+  const start = htmlEn.indexOf(`<li class="card pending" id="relay-${relay.id}"`);
+  assert.notEqual(start, -1, `${relay.id}: English card exists`);
+  const next = htmlEn.indexOf('\n        <li class="card', start + 1);
+  const end = next === -1 ? htmlEn.indexOf("\n      </ul>", start) : next;
+  return htmlEn.slice(start, end === -1 ? undefined : end);
+});
+for (const card of pendingEnglishCards) assert.ok(!/[\u4e00-\u9fff]/.test(card), "pending card is translated in English");
+const pendingEnglishRows = htmlEn.match(/<div class="pick-pending">([\s\S]*?)(?=<p class="pick-foot">)/)?.[1] ?? "";
+assert.ok(pendingEnglishRows, "English page has a separate pending section");
+assert.ok(!/[\u4e00-\u9fff]/.test(pendingEnglishRows), "pending directory rows are translated in English");
+const og = read("og.html");
+for (const relay of RELAYS.filter(relay => relay.pendingVerification)) {
+  assert.ok(!og.includes(relay.host), `${relay.id}: excluded from share preview`);
+}
 assert.equal(graph(html).find(node => node["@type"] === "FAQPage").mainEntity.length, FAQ.length);
 assert.ok(!html.includes("<dialog"), "No forced risk popup");
 assert.ok(!html.includes('class="risk-strip"'), "No defensive strip on first screen");
@@ -61,7 +90,12 @@ for (const relay of RELAYS) {
   for (const model of relay.models) {
     assert.ok(html.includes(`<option value="${esc(model)}">`));
   }
-  assert.ok(html.includes(`datetime="${relay.verifiedAt}"`));
+  if (relay.pendingVerification) {
+    assert.ok(html.includes(`datetime="${relay.recordedAt}"`), `${relay.id}: uses listing date, not test date`);
+  } else {
+    assert.ok(relay.verifiedAt, `${relay.id}: verified records retain a test date`);
+    assert.ok(html.includes(`datetime="${relay.verifiedAt}"`));
+  }
 }
 for (const step of SETUP.steps) assert.ok(html.includes(esc(step.code)), "Preserve API setup code verbatim");
 for (const section of GUIDE.sections.filter(section => section.code)) assert.ok(read(GUIDE.slug).includes(esc(section.code)));

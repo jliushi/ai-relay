@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { SITE, RELAYS, RISKS, FAQ, SETUP, OFFICIAL_FREE, GUIDE, EXPLAINER, COMPARISON } from "./data.js";
 
 const PAGES = [GUIDE, EXPLAINER, COMPARISON];
-const liveRelays = RELAYS.filter((r) => !r.unavailable);
+const liveRelays = RELAYS.filter((r) => !r.unavailable && !r.pendingVerification);
 
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) =>
@@ -56,7 +56,7 @@ function relayCredit(r) {
 const rankRelays = () => RELAYS.map(relayCredit);
 /* H1 第二行跟着数据走：站点增减、赠额变化都不用改文案。只数可用的站。 */
 function heroSub() {
-  const live = RELAYS.filter((r) => !r.unavailable);
+  const live = liveRelays;
   const credits = live.map((r) => relayCredit(r).credit).filter((c) => c !== null);
   if (!credits.length) return tr(`${live.length} 个可用公益站`, `${live.length} available relays`);
   const lo = Math.min(...credits), hi = Math.max(...credits);
@@ -67,22 +67,36 @@ function heroSub() {
 /* 重要须知常驻，不再使用悬停覆盖层。邀请奖励和实测原文保留在原生 details 中。 */
 function cardHTML(r, i) {
   const paid = isPaid(r.aff);
+  const pending = Boolean(r.pendingVerification);
   const { credit } = relayCredit(r);
   const notes = r.notes?.length ? `<div class="restrictions"><p class="block-head">使用条件与限制</p><ul class="list">${r.notes.map(note => `<li>${esc(note)}</li>`).join("")}</ul></div>` : "";
   const tips = r.tips?.length ? `<ul class="list">${r.tips.map(tip => `<li>${esc(tip)}</li>`).join("")}</ul>` : "";
-  return `        <li class="card${r.unavailable ? " unavailable" : r.id === "agentrouter" ? " featured" : ""}" id="relay-${esc(r.id)}" data-verified="${esc(r.verifiedAt)}" data-models="${esc(JSON.stringify(r.models))}">
+  const recordDate = pending ? r.recordedAt : r.verifiedAt;
+  const recordMeta = pending
+    ? `${tr("收录于", "Listed on")} <time datetime="${esc(recordDate)}">${esc(recordDate)}</time><br>${tr("用户提交 · 待实测", "User-submitted · pending test")}`
+    : `实测于 <time datetime="${esc(recordDate)}">${esc(recordDate)}</time>`;
+  const inviteText = r.invite || (pending ? tr("邀请奖励规则尚未核验。", "Referral rewards have not been verified.") : "没有邀请奖励。");
+  const disclosure = pending
+    ? tr("信息来源与实测状态", "Source and verification status")
+    : tr("邀请规则与实测记录", "Referral rules and test records");
+  const record = pending
+    ? `<p class="tested">${esc(r.tested)}</p>`
+    : `<p class="tested">实测记录：${esc(r.tested)}</p>`;
+  const cta = r.unavailable
+    ? `<span class="cta" aria-disabled="true">不可用</span>`
+    : `<a class="cta" ${registerAttrs(r, "card")}>${esc(pending ? tr(`查看 ${shortName(r)} 注册页`, `Open ${shortName(r)} signup`) : credit === null ? tr(`注册 ${shortName(r)}`, `Register ${shortName(r)}`) : tr(`领 ${money(credit)} · 注册 ${shortName(r)}`, `Get ${money(credit)} · Register ${shortName(r)}`))} <span aria-hidden="true">↗</span></a>`;
+  return `        <li class="card${r.unavailable ? " unavailable" : pending ? " pending" : r.id === "agentrouter" ? " featured" : ""}" id="relay-${esc(r.id)}" data-verified="${esc(r.verifiedAt || "")}" data-models="${esc(JSON.stringify(r.models))}">
           <div class="card-main">
-            <header class="card-head"><div><h3 class="name">${esc(r.name)}</h3><p class="host">${esc(r.host)}</p></div><span class="card-index" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span></header>
-            ${r.fit && !r.unavailable ? `<p class="card-fit">${esc(r.fit)}</p>` : ""}
+            <header class="card-head"><div><h3 class="name">${esc(r.name)}</h3><p class="host">${esc(r.host)}</p></div>${pending ? `<span class="card-status">${tr("待实测", "Pending test")}</span>` : `<span class="card-index" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>`}</header>
+${r.fit && !r.unavailable && !pending ? `            <p class="card-fit">${esc(r.fit)}</p>` : ""}
             <ul class="models" aria-label="记录中的模型">${r.models.map(model => `<li class="model">${esc(model)}</li>`).join("")}</ul>
-            <div class="credit-line"><span class="credit-value">${credit === null ? "未记录" : esc(money(credit))}</span><span class="credit-label">注册赠额</span><span class="rate">${esc(r.rate)}</span></div>
+            <div class="credit-line"><span class="credit-value">${credit === null ? "未记录" : esc(money(credit))}</span><span class="credit-label">${pending ? tr("用户提交额度 · 待核验", "Submitted credit · unverified") : "注册赠额"}</span><span class="rate">${esc(r.rate)}</span></div>
             <p class="signup-note">${r.unavailable ? "不可用 · 以下为历史记录" : esc(r.signup)}</p>
             <dl class="card-facts"><div><dt>工具接入</dt><dd>${esc(r.tools)}</dd></div><div><dt>注册条件</dt><dd>${esc(r.eligibility)}</dd></div></dl>
-${notes}
-${tips}
-            <details class="card-details"><summary>邀请规则与实测记录</summary><p>${r.invite ? esc(r.invite) : "没有邀请奖励。"}</p><p class="tested">实测记录：${esc(r.tested)}</p></details>
+${[notes, tips].filter(Boolean).join("\n")}
+            <details class="card-details"><summary>${disclosure}</summary><p>${esc(inviteText)}</p>${record}</details>
           </div>
-          <footer class="foot"><div class="card-footer-row"><p class="meta">实测于 <time datetime="${esc(r.verifiedAt)}">${esc(r.verifiedAt)}</time><br>${paid ? "邀请链接 · 注册可能给邀请人带来额度" : "不含邀请参数"}</p>${r.unavailable ? `<span class="cta" aria-disabled="true">不可用</span>` : `<a class="cta" ${registerAttrs(r, "card")}>${esc(credit === null ? tr(`注册 ${shortName(r)}`, `Register ${shortName(r)}`) : tr(`领 ${money(credit)} · 注册 ${shortName(r)}`, `Get ${money(credit)} · Register ${shortName(r)}`))} <span aria-hidden="true">↗</span></a>`}</div></footer>
+          <footer class="foot"><div class="card-footer-row"><p class="meta">${recordMeta}<br>${paid ? "邀请链接 · 注册可能给邀请人带来额度" : "不含邀请参数"}</p>${cta}</div></footer>
         </li>`;
 }
 
@@ -94,36 +108,49 @@ const needsProxy = (r) => (r.notes || []).some((note) => note.includes("科学�
 function pickRowHTML({ r, mult, credit }, i) {
   const tags = [
     ...r.models.map((m) => `<li class="tag">${esc(m)}</li>`),
+    r.pendingVerification ? `<li class="tag tag-pending">${esc(tr("用户提交 · 待实测", "User-submitted · pending test"))}</li>` : "",
     r.newAccountOk ? `<li class="tag tag-ok">${esc(tr("新账号可用", "New accounts OK"))}</li>` : "",
     claudeOnly(r) ? `<li class="tag tag-warn">仅 Claude Code</li>` : "",
     needsProxy(r) ? `<li class="tag tag-warn">需科学上网</li>` : "",
   ].join("");
-  const rate = mult === null ? "倍率未记录" : `${mult}x 倍率`;
+  const rate = r.pendingVerification ? tr("倍率待核验", "Rate unverified") : mult === null ? "倍率未记录" : `${mult}x 倍率`;
   const cta = credit === null ? "注册" : tr(`注册领 ${money(credit)}`, `Register for ${money(credit)}`);
-  return `          <li class="pick-row${r.unavailable ? " unavailable" : r.id === "agentrouter" ? " featured" : ""}">
+  const rowCta = r.unavailable
+    ? `<span class="pick-cta" aria-disabled="true">不可用</span>`
+    : `<a class="pick-cta" ${registerAttrs(r, "pick")}>${esc(r.pendingVerification ? tr("查看注册页", "Open signup page") : cta)} <span aria-hidden="true">↗</span></a>`;
+  const condition = r.unavailable
+    ? "不可用 · 以下为历史记录"
+    : r.pendingVerification
+      ? tr("用户提供信息，尚未完成注册与调用实测", "User-submitted information; signup and API calls not tested")
+      : r.fit || r.eligibility;
+  return `          <li class="pick-row${r.unavailable ? " unavailable" : r.pendingVerification ? " pending" : r.id === "agentrouter" ? " featured" : ""}">
             <span class="pick-rank" aria-hidden="true">${i + 1}</span>
             <div class="pick-info">
               <h3 class="pick-name"><a href="#relay-${esc(r.id)}">${esc(shortName(r))}</a><span class="pick-host">${esc(r.host)}</span></h3>
               <ul class="pick-tags" aria-label="模型与限制">${tags}</ul>
-              <p class="pick-cond">${r.unavailable ? "不可用 · 以下为历史记录" : esc(r.fit || r.eligibility)}</p>
+              <p class="pick-cond">${esc(condition)}</p>
             </div>
-            <p class="pick-credit"><strong class="numeric">${credit === null ? "—" : esc(money(credit))}</strong><span>注册送 · ${esc(rate)}</span>${/邀请/.test(r.signup) ? `<span>需走邀请链接</span>` : ""}</p>
-            ${r.unavailable ? `<span class="pick-cta" aria-disabled="true">不可用</span>` : `<a class="pick-cta" ${registerAttrs(r, "pick")}>${esc(cta)} <span aria-hidden="true">↗</span></a>`}
+            <p class="pick-credit"><strong class="numeric">${credit === null ? "—" : esc(money(credit))}</strong><span>${r.pendingVerification ? tr("用户提交额度 · 待核验", "Submitted credit · unverified") : `注册送 · ${esc(rate)}`}</span>${!r.pendingVerification && /邀请/.test(r.signup) ? `<span>需走邀请链接</span>` : ""}</p>
+            ${rowCta}
           </li>`;
 }
 
 /* 可用的站排在前面，已不可用的收进折叠的「历史记录」，首屏只剩真正能点的选项。 */
 function pickHTML() {
   const ranked = rankRelays();
-  const live = ranked.filter((x) => !x.r.unavailable);
+  const live = ranked.filter((x) => !x.r.unavailable && !x.r.pendingVerification);
+  const pending = ranked.filter((x) => x.r.pendingVerification);
   const gone = ranked.filter((x) => x.r.unavailable);
   const rows = (list, offset) => list.map((x, i) => pickRowHTML(x, offset + i)).join("\n");
+  const pendingSection = pending.length
+    ? `<div class="pick-pending"><h3 class="pick-pending-title">${esc(tr(`用户提交 · 待实测（${pending.length} 个）`, `User-submitted · pending test (${pending.length})`))}</h3><p class="pick-pending-lead">${esc(tr("以下注册链接可打开；额度、模型与使用条件尚未由本站独立核验。", "Signup links are available; credits, models and requirements have not been independently verified."))}</p><ol class="pick-rows">${rows(pending, live.length)}</ol></div>`
+    : "";
   const history = gone.length
     ? `
         <details class="pick-history">
           <summary>${esc(tr(`历史记录（${gone.length} 个已不可用）`, `History (${gone.length} unavailable)`))}</summary>
           <ol class="pick-rows">
-${rows(gone, live.length)}
+${rows(gone, live.length + pending.length)}
           </ol>
         </details>`
     : "";
@@ -131,13 +158,13 @@ ${rows(gone, live.length)}
   return `        <div class="pick-head"><h2 class="pick-title" id="pick-title">${esc(tr(`${live.length} 个可用站点`, `${live.length} available stations`))}</h2></div>
         <ol class="pick-rows">
 ${rows(live, 0)}
-        </ol>${history}
+        </ol>${pendingSection}${history}
         <p class="pick-foot">${paid}<a href="#stations">看每个站的详细条件 ↓</a></p>`;
 }
 
 /* 首屏主按钮：直达排第一的可用站。第一名对账号有门槛时，再给一个「新账号可用」的备选。 */
 function heroCtaHTML() {
-  const live = RELAYS.filter((r) => !r.unavailable);
+  const live = liveRelays;
   const main = live[0];
   if (!main) return "";
   const { credit } = relayCredit(main);
@@ -392,21 +419,21 @@ ${RISKS.lead}
 
 ${RISKS.items.map((r) => `- **${r.head}**：${r.body}`).join("\n")}
 
-页面内每条注册链接都含邀请参数（返利），卡片页脚已标注。
+部分注册链接含邀请参数，卡片页脚已标注。待实测条目的资料来源与状态会单独注明。
 
 ## 站点清单（共 ${RELAYS.length} 个）
 
 ${RELAYS.map((r) => `### ${r.name}
 
-- 状态：${r.unavailable ? "不可用；以下为历史记录，不作为当前注册建议" : "列入可用清单；以实测日期与当前公告为准"}
+- 状态：${r.unavailable ? "不可用；以下为历史记录，不作为当前注册建议" : r.pendingVerification ? "待实测；推广信息来自用户提交或注册页提示，不作为本站实测结论" : "列入已实测清单；以实测日期与当前公告为准"}
 - 域名：${r.host}
 - 工具接入：${r.tools}
 - 注册条件：${r.eligibility}
 - 倍率：${r.rate}
-- ${r.unavailable ? "历史赠额" : "注册赠额"}：${r.signup}${r.invite ? `\n- 邀请奖励：${r.invite}` : ""}
+- ${r.unavailable ? "历史赠额" : r.pendingVerification ? "用户提交的赠额/宣传" : "注册赠额"}：${r.signup}${r.invite ? `\n- 邀请奖励：${r.invite}` : ""}
 - 记录中的模型：${r.models.join("、")}
-- 实测：${r.tested}
-- 实测日期：${r.verifiedAt}${r.notes?.length ? `\n- 须知：${r.notes.join("；")}` : ""}${
+- ${r.pendingVerification ? "收录说明" : "实测"}：${r.tested}
+- ${r.pendingVerification ? "收录日期" : "实测日期"}：${r.pendingVerification ? r.recordedAt : r.verifiedAt}${r.notes?.length ? `\n- 须知：${r.notes.join("；")}` : ""}${
       r.tips?.length ? `\n- 使用提示：${r.tips.join("；")}` : ""
     }`).join("\n\n")}
 
@@ -487,7 +514,7 @@ function ogHTML() {
     <p class="eyebrow">${esc(SITE.brand)} · 实测清单</p>
     <h1>${esc(SITE.heroTitle)}</h1>
     <p class="lead">${esc(heroSub())}</p>
-    <div class="row">${rankRelays().filter(({ r }) => !r.unavailable).map(({ r, credit }) => `<span class="chip">${esc(shortName(r))}${credit === null ? "" : ` · ${esc(money(credit))}`}</span>`).join("")}</div>
+    <div class="row">${rankRelays().filter(({ r }) => !r.unavailable && !r.pendingVerification).map(({ r, credit }) => `<span class="chip">${esc(shortName(r))}${credit === null ? "" : ` · ${esc(money(credit))}`}</span>`).join("")}</div>
     <div class="foot">
       <span>${esc(SITE.url.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</span>
       <span>实测于 ${esc(fmtDate(latest))}</span>
@@ -514,8 +541,8 @@ function comparisonHTML(ids) {
     ["工具接入记录", (r) => r.tools],
     ["注册赠额记录", (r) => r.signup],
     ["模型记录", (r) => r.models.join("、")],
-    ["最后实测", (r) => r.verifiedAt],
-    ["实测说明", (r) => r.tested],
+    ["最后实测 / 收录日期", (r) => r.pendingVerification ? `待实测 · 收录于 ${r.recordedAt}` : r.verifiedAt],
+    ["实测 / 收录说明", (r) => r.tested],
   ];
   return `<p class="comparison-hint">左右滑动表格，查看两个站点的完整记录 →</p>
         <div class="comparison-scroll" role="region" aria-label="站点对照表，可横向滚动" tabindex="0">
@@ -682,6 +709,8 @@ const FILLS = {
   HERO_CTA: heroCtaHTML(),
   CONTACT: esc(SITE.contactText),
   COUNT: String(RELAYS.length),
+  COUNT_NOTE: esc(tr(`共 ${RELAYS.length} 条站点记录 · 已实测站最近测试于 ${latestDate}`, `${RELAYS.length} station records · Latest verified test ${latestDate}`)),
+  RESULT_ALL: esc(tr(`显示全部 ${RELAYS.length} 条记录`, `Showing all ${RELAYS.length} records`)),
   LATEST_DATE: esc(latestDate),
   MODEL_OPTIONS: [...new Set(RELAYS.flatMap(r => r.models))].map(model => `<option value="${esc(model)}">${esc(model)}</option>`).join(""),
   AFF_DISCLOSURE: RELAYS.some(r => isPaid(r.aff)) ? "部分注册链接含邀请参数，注册可能给邀请人带来额度；已在相应卡片标注。" : "注册链接不含邀请参数。",
@@ -782,10 +811,10 @@ for (const page of PAGES) {
    仓库第二个入口，手抄一份迟早和页面对不上。 */
 const readme = readFileSync("README.md", "utf8");
 const table = [
-  "| 站点 | 状态 | 域名 | 倍率 | 赠额记录 | 模型记录 | 实测日期 |",
+  "| 站点 | 状态 | 域名 | 倍率 | 赠额记录 | 模型记录 | 实测/收录日期 |",
   "| --- | --- | --- | --- | --- | --- | --- |",
   ...RELAYS.map((r) =>
-    `| ${r.unavailable ? r.name : `[${r.name}](${r.aff})`} | ${r.unavailable ? "已不可用（历史记录）" : "列入可用清单"} | \`${r.host}\` | ${r.rate} | ${r.signup} | ${r.models.join("、")} | ${r.verifiedAt} |`
+    `| ${r.unavailable ? r.name : `[${r.name}](${r.aff})`} | ${r.unavailable ? "已不可用（历史记录）" : r.pendingVerification ? "待实测（用户提交信息）" : "列入已实测清单"} | \`${r.host}\` | ${r.rate} | ${r.signup} | ${r.models.join("、")} | ${r.pendingVerification ? `待实测 · ${r.recordedAt}` : r.verifiedAt} |`
   ),
 ].join("\n");
 
