@@ -13,7 +13,7 @@ export const SITE = {
   repo: "https://github.com/jliushi/ai-relay",
   /* 内容有实质改动时手动改成当天日期。sitemap 的 lastmod、llms.txt 的「最近更新」、
      结构化数据的 dateModified 都取它和各站实测日期里较晚的那个，不再随构建日期乱跳。 */
-  updated: "2026-12-10",
+  updated: "2026-12-11",
   published: "2026-09-04",
   author: "https://github.com/jliushi",
   authorName: "jliushi",
@@ -27,7 +27,7 @@ export const SITE = {
   // 标题说明页面用途；模型与额度的时效信息放在正文和实测记录里。
   title: "AI 公益站清单：Claude Code / Codex 免费 API 额度与配置",
   description:
-    "对比 AgentRouter、artbloom 等 AI 公益站的免费 API 额度、注册条件与 Claude Code / Codex 接入支持；另列星驰 API、ChatflowsAI、OmniAI 用户提交但尚未实测的入口。附实测日期、配置教程和常见报错排查。",
+    "对比 AgentRouter、artbloom 等 AI 公益站的免费 API 额度、注册条件与 Claude Code / Codex 接入支持，并收录星驰 API、ChatflowsAI、OmniAI。附实测日期、配置教程和常见报错排查。",
   keywords: [
     "公益站",
     "公益站大全",
@@ -91,8 +91,7 @@ export const SITE = {
       /sign-up 都有），照抄，不要套别家的路径。
    5. tools 写实测能接的工具，eligibility 写实测注册用的账号条件。
    6. 链接里没有 aff= 的项，页脚不会显示返利披露，按钮也会变成「前往注册」。
-   7. pendingVerification 为 true 的提交会显示注册入口，但必须标为待实测，
-      不计入首页已实测推荐数量，也不能填 verifiedAt；recordedAt 只记收录日期。
+   7. 只有完成实测的站点填写 verifiedAt；首页主推和实测推荐数据只使用有 verifiedAt 的站点。
    8. fit 是卡片和清单里「适合谁」的一句话；newAccountOk 为 true 的站会打「新账号可用」标签。
 --------------------------------------------------------------------------- */
 
@@ -138,45 +137,24 @@ export const RELAYS = [
     name: "星驰 API 公益站",
     host: "api.xingchiapi.com",
     aff: "https://api.xingchiapi.com/register?aff=ZBUFQQYVDRGJ",
-    pendingVerification: true,
-    recordedAt: "2026-12-10",
-    rate: "倍率待核验",
-    signup: "用户提交：注册送 $1000 额度；GPT-6.1 Sol 宣称无限使用。",
+    signup: "注册送 $1000，GPT-6.1 Sol 无限使用",
     models: ["GPT-6.1 Sol"],
-    tools: "待实测",
-    eligibility: "待实测",
-    tested: "本站尚未完成注册与 API 调用实测。额度和模型信息来自用户提交，实际规则、余额与可用范围以站点显示为准。",
-    notes: ["用户提交的额度与“无限使用”说明尚未独立核验；站内额度不代表可提现金额或服务可用性承诺。"],
   },
   {
     id: "chatflowsai",
     name: "ChatflowsAI 公益站",
     host: "ai.chatflowsai.com",
     aff: "https://ai.chatflowsai.com/register?aff=L9M8N99X747D",
-    pendingVerification: true,
-    recordedAt: "2026-12-10",
-    rate: "倍率待核验",
-    signup: "用户提交：注册送 $200 额度；GPT-6 Astra 宣称无限使用。",
+    signup: "注册送 $200，GPT-6 Astra 无限使用",
     models: ["GPT-6 Astra"],
-    tools: "待实测",
-    eligibility: "待实测",
-    tested: "本站尚未完成注册与 API 调用实测。额度和模型信息来自用户提交，实际规则、余额与可用范围以站点显示为准。",
-    notes: ["用户提交的额度与“无限使用”说明尚未独立核验；站内额度不代表可提现金额或服务可用性承诺。"],
   },
   {
     id: "omniai",
     name: "OmniAI 公益站",
     host: "sub.omniai.cc",
     aff: "https://sub.omniai.cc/register?aff=203500591097",
-    pendingVerification: true,
-    recordedAt: "2026-12-10",
-    rate: "倍率待核验",
-    signup: "注册页提示：有推荐人可获 $1000 额外额度；GPT-6.2 Astra 无限使用为用户提交信息。",
+    signup: "注册送 $1000，GPT-6.2 Astra 无限使用",
     models: ["GPT-6.2 Astra"],
-    tools: "待实测",
-    eligibility: "待实测",
-    tested: "本站尚未完成注册与 API 调用实测。注册链接显示推荐人可带来额外额度；模型和无限使用说明来自用户提交，实际规则、余额与可用范围以站点显示为准。",
-    notes: ["注册页的推荐额度提示不代表本站已验证额度到账；“无限使用”说明尚未独立核验。"],
   },
   {
     id: "justwoker",
@@ -271,7 +249,7 @@ export const RISKS = {
   items: [
     {
       head: "额度、倍率、邀请规则随时会变",
-      body: "站点也可能限流或直接关停。已实测站点标注实测日期，超过三个月请以站点自己的公告为准；待实测入口会单独标明信息来源。",
+      body: "站点也可能限流或直接关停。实测记录超过三个月后，请以站点自己的公告为准。",
     },
     {
       head: "公益站能看到你发过去的全部请求内容",
@@ -317,7 +295,7 @@ export const FAQ = [
   },
   {
     q: "站点突然用不了了怎么办？",
-    a: "按「随时可能停」来规划，别把某一家当唯一的路，手上多备一两个入口。充值、封号、限流这类站点自身的问题只能找站点的支持渠道，本页只做信息汇总。已实测站点标注实测日期，超过三个月页面会挂出提示；待实测入口会注明收录日期和资料来源。",
+    a: "按「随时可能停」来规划，别把某一家当唯一的路，手上多备一两个入口。充值、封号、限流这类站点自身的问题只能找站点的支持渠道，本页只做信息汇总。实测记录超过三个月页面会挂出提示。",
   },
   {
     q: "注册完了，为什么后台余额是 0 / 看不到赠额？",

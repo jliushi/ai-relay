@@ -25,7 +25,7 @@ for (const lang of ["zh-CN", "en", "x-default"]) assert.ok(html.includes(`hrefla
 assert.ok(read("index-zh.html").includes('http-equiv="refresh"'), "old zh URL redirects to root");
 
 // 首屏主按钮直达第一个可用站，且带统计属性
-const live = RELAYS.filter(relay => !relay.unavailable && !relay.pendingVerification);
+const live = RELAYS.filter(relay => !relay.unavailable && Boolean(relay.verifiedAt));
 const hero = html.match(/<a class="btn-hero"[^>]*>/)?.[0] ?? "";
 assert.ok(hero.includes(`href="${esc(live[0].aff)}"`), "hero button points at first live relay");
 assert.ok(hero.includes('data-umami-event="register"'));
@@ -38,6 +38,9 @@ if (!live[0].newAccountOk) {
 // 不可用的站收进折叠的历史记录，不占清单主体
 const mainList = html.match(/<ol class="pick-rows">([\s\S]*?)<\/ol>/)[1];
 for (const relay of RELAYS.filter(relay => relay.unavailable)) assert.ok(!mainList.includes(esc(relay.host)), `${relay.id} not in main pick list`);
+const listed = RELAYS.filter(relay => !relay.unavailable);
+for (const relay of listed) assert.ok(mainList.includes(esc(relay.host)), `${relay.id} appears in the directory list`);
+assert.ok(html.includes(`${listed.length} 个公益站`), "directory count includes all listed stations");
 assert.ok(html.includes('class="pick-history"'));
 // 倍率解释已删除
 for (const gone of ["倍率是什么", "等效额度", "等效可用量"]) for (const [name, source] of [["index", html], ["llms", read("llms.txt")]]) assert.ok(!source.includes(gone), `${name}: ${gone}`);
@@ -51,29 +54,34 @@ assert.equal(itemList.numberOfItems, live.length, "recommendation schema counts 
 assert.deepEqual(itemList.itemListElement.map(item => item.url), live.map(relay => `${SITE.url}#relay-${relay.id}`));
 assert.ok(html.includes(`${RELAYS.length} 条站点记录`), "inventory count is labeled as records");
 assert.ok(html.includes("已实测站最近测试于"), "latest-test date is scoped to verified stations");
-assert.ok(html.includes('class="pick-pending"'), "pending submissions have a separate directory section");
-const pendingSection = html.match(/<div class="pick-pending">([\s\S]*?)(?=<p class="pick-foot">)/)?.[1] ?? "";
-for (const relay of RELAYS.filter(relay => relay.pendingVerification)) {
-  assert.ok(!("verifiedAt" in relay), `${relay.id}: no test date before verification`);
-  assert.ok(relay.recordedAt, `${relay.id}: listing date is recorded`);
-  assert.ok(pendingSection.includes(esc(relay.host)), `${relay.id}: appears in pending section`);
-  assert.ok(pendingSection.includes(`href="${esc(relay.aff)}"`), `${relay.id}: full signup URL retained`);
-  assert.ok(!mainList.includes(esc(relay.host)), `${relay.id}: excluded from verified recommendation rows`);
+assert.ok(!html.includes('class="pick-pending"'), "directory has no separate status section");
+const removedCopy = [
+  "用户提交 · 待实测",
+  "待实测",
+  "用户提供信息，尚未完成注册与调用实测",
+  "用户提交额度 · 待核验",
+  "倍率待核验",
+  "尚未由本站独立核验",
+  "User-submitted · pending test",
+  "Pending test",
+  "Submitted credit · unverified",
+  "not been independently verified",
+];
+for (const source of [html, htmlEn]) {
+  for (const phrase of removedCopy) assert.ok(!source.includes(phrase), `removed copy is absent: ${phrase}`);
 }
-const pendingEnglishCards = RELAYS.filter(relay => relay.pendingVerification).map(relay => {
-  const start = htmlEn.indexOf(`<li class="card pending" id="relay-${relay.id}"`);
-  assert.notEqual(start, -1, `${relay.id}: English card exists`);
-  const next = htmlEn.indexOf('\n        <li class="card', start + 1);
-  const end = next === -1 ? htmlEn.indexOf("\n      </ul>", start) : next;
-  return htmlEn.slice(start, end === -1 ? undefined : end);
-});
-for (const card of pendingEnglishCards) assert.ok(!/[\u4e00-\u9fff]/.test(card), "pending card is translated in English");
-const pendingEnglishRows = htmlEn.match(/<div class="pick-pending">([\s\S]*?)(?=<p class="pick-foot">)/)?.[1] ?? "";
-assert.ok(pendingEnglishRows, "English page has a separate pending section");
-assert.ok(!/[\u4e00-\u9fff]/.test(pendingEnglishRows), "pending directory rows are translated in English");
-const og = read("og.html");
-for (const relay of RELAYS.filter(relay => relay.pendingVerification)) {
-  assert.ok(!og.includes(relay.host), `${relay.id}: excluded from share preview`);
+for (const relay of listed.filter(relay => !relay.verifiedAt)) {
+  assert.ok(mainList.includes(`href="${esc(relay.aff)}"`), `${relay.id}: signup link is in the main list`);
+  assert.ok(html.includes(esc(relay.signup)), `${relay.id}: requested promotional text is shown`);
+  assert.ok(htmlEn.includes(esc(relay.aff)), `${relay.id}: English signup link is retained`);
+}
+const englishClaims = {
+  xingchi: "$1,000 signup credit and unlimited GPT-6.1 Sol access",
+  chatflowsai: "$200 signup credit and unlimited GPT-6 Astra access",
+  omniai: "$1,000 signup credit and unlimited GPT-6.2 Astra access",
+};
+for (const relay of listed.filter(relay => !relay.verifiedAt)) {
+  assert.ok(htmlEn.includes(englishClaims[relay.id]), `${relay.id}: English promotional text is shown`);
 }
 assert.equal(graph(html).find(node => node["@type"] === "FAQPage").mainEntity.length, FAQ.length);
 assert.ok(!html.includes("<dialog"), "No forced risk popup");
@@ -84,17 +92,22 @@ assert.ok(!html.includes("可以确认不存在掺水"));
 for (const relay of RELAYS) {
   assert.ok(html.includes(`id="relay-${esc(relay.id)}"`));
   assert.equal(html.includes(`href="${esc(relay.aff)}"`), !relay.unavailable, `${relay.id}: preserve full invitation URL`);
-  for (const text of [relay.name, relay.tested, relay.tools, relay.eligibility, ...(relay.unavailable ? [] : [relay.signup]), ...(relay.notes || []), ...(relay.tips || [])]) {
+  for (const text of [relay.name, relay.tested, relay.tools, relay.eligibility, ...(relay.unavailable ? [] : [relay.signup]), ...(relay.notes || []), ...(relay.tips || [])].filter(Boolean)) {
     assert.ok(html.includes(esc(text)), `${relay.id}: static content missing: ${text}`);
   }
   for (const model of relay.models) {
     assert.ok(html.includes(`<option value="${esc(model)}">`));
   }
-  if (relay.pendingVerification) {
-    assert.ok(html.includes(`datetime="${relay.recordedAt}"`), `${relay.id}: uses listing date, not test date`);
-  } else {
-    assert.ok(relay.verifiedAt, `${relay.id}: verified records retain a test date`);
+  if (relay.verifiedAt) {
     assert.ok(html.includes(`datetime="${relay.verifiedAt}"`));
+  } else if (!relay.unavailable) {
+    const idIndex = html.indexOf(`id="relay-${relay.id}"`);
+    const cardStart = html.lastIndexOf('<li class="card', idIndex);
+    const nextCard = html.indexOf('\n        <li class="card', idIndex + 1);
+    const listEnd = html.indexOf('\n      </ul>', idIndex);
+    const card = html.slice(cardStart, nextCard === -1 ? listEnd : nextCard);
+    assert.ok(card.includes('data-verified=""'), `${relay.id}: no fabricated test date`);
+    assert.ok(!card.includes('待实测') && !card.includes('pending test'), `${relay.id}: no added test-status copy`);
   }
 }
 for (const step of SETUP.steps) assert.ok(html.includes(esc(step.code)), "Preserve API setup code verbatim");

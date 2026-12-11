@@ -67,7 +67,7 @@ test("language variants self-canonicalize and reference each other", () => {
 });
 
 test("search and machine summaries recommend only verified, available relays", () => {
-  const live = RELAYS.filter((relay) => !relay.unavailable && !relay.pendingVerification);
+  const live = RELAYS.filter((relay) => !relay.unavailable && Boolean(relay.verifiedAt));
   for (const name of ["index.html", "index-en.html"]) {
     const list = schema(read(name)).find((node) => node["@type"] === "ItemList");
     assert.equal(list.numberOfItems, live.length);
@@ -78,11 +78,12 @@ test("search and machine summaries recommend only verified, available relays", (
     assert.ok(summary.includes("状态：不可用"));
     assert.ok(!read("README.md").includes(`](${relay.aff})`));
   }
-  for (const relay of RELAYS.filter((r) => r.pendingVerification)) {
+  for (const relay of RELAYS.filter((r) => !r.unavailable && !r.verifiedAt)) {
     const summary = read("llms.txt").split(`### ${relay.name}\n`)[1].split("\n###")[0];
-    assert.ok(summary.includes("状态：待实测"));
-    assert.ok(summary.includes(`收录日期：${relay.recordedAt}`));
-    assert.ok(!summary.includes("实测日期："));
+    assert.ok(summary.includes("列入站点清单"));
+    assert.ok(summary.includes(relay.signup));
+    assert.ok(!summary.includes("待实测") && !summary.includes("用户提交"));
+    assert.ok(read("README.md").includes(`](${relay.aff})`));
   }
 });
 
