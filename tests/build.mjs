@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { RELAYS, SETUP, GUIDE, EXPLAINER, FAQ, SITE } from "../data.js";
+import { SUBPAGE_GROUPS } from "../subpages.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 execFileSync(process.execPath, ["build.mjs"], { cwd: root, stdio: "inherit" });
@@ -131,7 +132,15 @@ for (const relay of RELAYS) {
 }
 for (const step of SETUP.steps) assert.ok(html.includes(esc(step.code)), "Preserve API setup code verbatim");
 for (const section of GUIDE.sections.filter(section => section.code)) assert.ok(read(GUIDE.slug).includes(esc(section.code)));
-assert.equal((sitemap.match(/<loc>/g) || []).length, 5);
+assert.equal((sitemap.match(/<loc>/g) || []).length, 12);
+for (const g of SUBPAGE_GROUPS) {
+  for (const [lang, page] of Object.entries(g.pages)) {
+    const src = read(page.slug);
+    assert.ok(src.includes(`<link rel="canonical" href="${SITE.url}${page.slug}">`), `${page.slug}: canonical`);
+    assert.ok(src.includes(`<html lang="${lang === "zh" ? "zh-CN" : lang}">`), `${page.slug}: html lang`);
+    for (const code of ["zh-CN", "en", "ru", "x-default"]) assert.ok(src.includes(`hreflang="${code}"`), `${page.slug}: hreflang ${code}`);
+  }
+}
 assert.ok(sitemap.includes("hreflang"), "sitemap carries hreflang alternates");
 assert.ok(read("robots.txt").includes("Allow: /"));
 console.log("PASS: static content, invitation URLs, model options, API code, all schemas, verification and sitemap.");

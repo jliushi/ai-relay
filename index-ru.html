@@ -494,7 +494,7 @@ html.dark .cta { color: #1b1410; }
 .comparison-hint { display: none; margin-top: 15px; font-size: 12px; color: var(--muted); }
 .relay-compare { margin: 0 0 24px; }
 .relay-compare .comparison-scroll { margin-top: 8px; }
-.relay-compare .comparison-table { min-width: 720px; }
+.relay-compare .comparison-table { min-width: 860px; }
 .relay-compare .comparison-table th[scope="row"] { width: 16%; white-space: nowrap; }
 .relay-compare .comparison-table td { width: auto; }
 .relay-compare .comparison-table td code, .relay-compare .comparison-table td time { white-space: nowrap; }
@@ -575,7 +575,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
       <a class="nav-link desktop-nav" href="#pick">Сервисы</a>
       <a class="nav-link desktop-nav" href="#setup">Быстрый старт</a>
       <a class="nav-link desktop-nav" href="#faq">Вопросы</a>
-      <a class="nav-link" href="guide.html">Инструкция (кит.)</a>
+      <a class="nav-link" href="guide-ru.html">Инструкция</a>
       <div class="lang-switch" role="group" aria-label="Язык"><a class="nav-link" href="./" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a><a class="nav-link" href="index-en.html" lang="en" hreflang="en" title="English">EN</a><a class="nav-link" href="index-ru.html" lang="ru" hreflang="ru" aria-current="page" title="Русский">RU</a></div>
       <button class="theme-btn" type="button" id="theme-toggle" aria-label="Включить тёмную тему" aria-pressed="false" hidden><span aria-hidden="true">◐</span></button>
     </nav>
@@ -656,7 +656,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
           <li><span class="step-n">2</span><div><strong>Создайте ключ в разделе токенов (API Keys)</strong><small>Заодно скопируйте адрес API (Base URL).</small></div></li>
           <li><span class="step-n">3</span><div><strong>Задайте две переменные окружения и запустите <code>claude</code></strong><small><code>ANTHROPIC_BASE_URL</code> + <code>ANTHROPIC_AUTH_TOKEN</code>; для Codex отредактируйте config.toml.</small></div></li>
         </ol>
-        <div class="hero-actions"><a class="btn btn-primary" href="#setup">Скопировать конфиг <span aria-hidden="true">↓</span></a><a class="btn" href="what-is-ai-relay.html">Что такое AI-прокси? (кит.)</a></div>
+        <div class="hero-actions"><a class="btn btn-primary" href="#setup">Скопировать конфиг <span aria-hidden="true">↓</span></a><a class="btn" href="what-is-ai-relay-ru.html">Что такое AI-прокси?</a></div>
       </div>
     </div>
   </section>
@@ -668,13 +668,13 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
         <div class="comparison-scroll" role="region" aria-label="Сводная таблица сервисов (горизонтальная прокрутка)" tabindex="0">
           <table class="comparison-table">
             <caption>Сравнение кредитов, моделей, условий регистрации и дат обновления</caption>
-            <thead><tr><th scope="col">Сервис</th><th scope="col">Домен</th><th scope="col">Кредиты и чек-ин</th><th scope="col">Указанные модели</th><th scope="col">Условия регистрации</th><th scope="col">Обновлено</th></tr></thead>
+            <thead><tr><th scope="col">Сервис</th><th scope="col">Домен</th><th scope="col">Кредиты и чек-ин</th><th scope="col">Указанные модели</th><th scope="col">Условия регистрации</th><th scope="col">Проверка</th><th scope="col">Обновлено</th></tr></thead>
             <tbody>
-          <tr><th scope="row"><a href="#relay-agentrouter">AgentRouter</a></th><td><code>agentrouter.org</code></td><td>$100 при регистрации</td><td>gpt-6-astra、opus 5.5、deepseek v4.1 flash</td><td>Аккаунт GitHub, созданный до 2026 года</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
-          <tr><th scope="row"><a href="#relay-chatflowsai">ChatflowsAI</a></th><td><code>ai.chatflowsai.com</code></td><td>$200 при регистрации · Бесплатный сервис, $100 за ежедневный чек-ин</td><td>GPT-6.1 Sol、GPT-6.3 Astra、GPT-6 Astra</td><td>Без особых требований к аккаунту</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
-          <tr><th scope="row"><a href="#relay-omniai">OmniAI</a></th><td><code>sub.omniai.cc</code></td><td>$1,000 при регистрации · Бесплатный сервис, $100 за ежедневный чек-ин</td><td>GPT-6.1 Sol、GPT-6.3 Astra、GPT-6.2 Astra</td><td>Без особых требований к аккаунту</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
-          <tr><th scope="row"><a href="#relay-12zx">12ZX API</a></th><td><code>api.12zx.net</code></td><td>Бесплатный сервис · $100 за ежедневный чек-ин</td><td>GPT-6.1 Sol、GPT-6.3 Astra</td><td>Свободная регистрация (нужно подтверждение почты)</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
-          <tr><th scope="row"><a href="#relay-openminds">OpenMinds</a></th><td><code>openminds.one</code></td><td>Бесплатный сервис · $100 за ежедневный чек-ин</td><td>GPT-6.1 Sol、GPT-6.3 Astra</td><td>Свободная регистрация (нужна популярная почта с подтверждением)</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+          <tr><th scope="row"><a href="#relay-agentrouter">AgentRouter</a></th><td><code>agentrouter.org</code></td><td>$100 при регистрации</td><td>gpt-6-astra、opus 5.5、deepseek v4.1 flash</td><td>Аккаунт GitHub, созданный до 2026 года</td><td>HTTP 200 · 1979 ms (2026-12-20)</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+          <tr><th scope="row"><a href="#relay-chatflowsai">ChatflowsAI</a></th><td><code>ai.chatflowsai.com</code></td><td>$200 при регистрации · Бесплатный сервис, $100 за ежедневный чек-ин</td><td>GPT-6.1 Sol、GPT-6.3 Astra、GPT-6 Astra</td><td>Без особых требований к аккаунту</td><td>HTTP 200 · 1930 ms · регистрация открыта (2026-12-20)</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+          <tr><th scope="row"><a href="#relay-omniai">OmniAI</a></th><td><code>sub.omniai.cc</code></td><td>$1,000 при регистрации · Бесплатный сервис, $100 за ежедневный чек-ин</td><td>GPT-6.1 Sol、GPT-6.3 Astra、GPT-6.2 Astra</td><td>Без особых требований к аккаунту</td><td>HTTP 200 · 956 ms · регистрация открыта (2026-12-20)</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+          <tr><th scope="row"><a href="#relay-12zx">12ZX API</a></th><td><code>api.12zx.net</code></td><td>Бесплатный сервис · $100 за ежедневный чек-ин</td><td>GPT-6.1 Sol、GPT-6.3 Astra</td><td>Свободная регистрация (нужно подтверждение почты)</td><td>HTTP 200 · 1737 ms · регистрация открыта (2026-12-20)</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+          <tr><th scope="row"><a href="#relay-openminds">OpenMinds</a></th><td><code>openminds.one</code></td><td>Бесплатный сервис · $100 за ежедневный чек-ин</td><td>GPT-6.1 Sol、GPT-6.3 Astra</td><td>Свободная регистрация (нужна популярная почта с подтверждением)</td><td>HTTP 200 · 1388 ms · регистрация открыта (2026-12-20)</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
             </tbody>
           </table>
         </div>
@@ -698,7 +698,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
 <ul class="list"><li>Автоматическая загрузка списка моделей может не сработать. Скопируйте точный ID модели со страницы сервиса с учётом регистра и дефисов.</li><li>Для ежедневного бонуса (25 кредитов) нужно заново войти в аккаунт.</li></ul>
             <details class="card-details"><summary>Реферальные правила и история проверок</summary><p>За каждого приглашённого: новый пользователь получает $50, пригласивший — $100.</p><p class="tested">Запись проверки: регистрация прошла с аккаунтом GitHub, созданным до 2026 года. (проверено 2026-10-10）</p></details>
           </div>
-          <footer class="foot"><div class="card-footer-row"><p class="meta">Обновлено <time datetime="2026-12-20">2026-12-20</time><br>Реферальная ссылка · Регистрация может дать бонус пригласившему</p><a class="cta" href="https://agentrouter.org/register?aff=76NE" target="_blank" rel="noopener nofollow sponsored" aria-label="AgentRouter: регистрация по реферальной ссылке (в новом окне)" data-umami-event="register" data-umami-event-site="agentrouter" data-umami-event-place="card">Получить $100 · AgentRouter <span aria-hidden="true">↗</span></a></div></footer>
+          <footer class="foot"><div class="card-footer-row"><p class="meta">Обновлено <time datetime="2026-12-20">2026-12-20</time><br>Проверка: HTTP 200 · 1979 ms (2026-12-20)<br>Реферальная ссылка · Регистрация может дать бонус пригласившему</p><a class="cta" href="https://agentrouter.org/register?aff=76NE" target="_blank" rel="noopener nofollow sponsored" aria-label="AgentRouter: регистрация по реферальной ссылке (в новом окне)" data-umami-event="register" data-umami-event-site="agentrouter" data-umami-event-place="card">Получить $100 · AgentRouter <span aria-hidden="true">↗</span></a></div></footer>
         </li>
         <li class="card" id="relay-chatflowsai" data-verified="" data-models="[&quot;GPT-6.1 Sol&quot;,&quot;GPT-6.3 Astra&quot;,&quot;GPT-6 Astra&quot;]">
           <div class="card-main">
@@ -711,7 +711,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
 <div class="restrictions"><p class="block-head">Условия и ограничения</p><ul class="list"><li>Полностью бесплатный</li><li>$100 за ежедневный чек-ин</li><li>Поддерживается вход через Linux.do и Telegram</li></ul></div>
 
           </div>
-          <footer class="foot"><div class="card-footer-row"><p class="meta">Обновлено <time datetime="2026-12-20">2026-12-20</time><br>Реферальная ссылка · Регистрация может дать бонус пригласившему</p><a class="cta" href="https://ai.chatflowsai.com/register?aff=L9M8N99X747D" target="_blank" rel="noopener nofollow sponsored" aria-label="ChatflowsAI: регистрация по реферальной ссылке (в новом окне)" data-umami-event="register" data-umami-event-site="chatflowsai" data-umami-event-place="card">Получить $200 · ChatflowsAI <span aria-hidden="true">↗</span></a></div></footer>
+          <footer class="foot"><div class="card-footer-row"><p class="meta">Обновлено <time datetime="2026-12-20">2026-12-20</time><br>Проверка: HTTP 200 · 1930 ms · регистрация открыта (2026-12-20)<br>Реферальная ссылка · Регистрация может дать бонус пригласившему</p><a class="cta" href="https://ai.chatflowsai.com/register?aff=L9M8N99X747D" target="_blank" rel="noopener nofollow sponsored" aria-label="ChatflowsAI: регистрация по реферальной ссылке (в новом окне)" data-umami-event="register" data-umami-event-site="chatflowsai" data-umami-event-place="card">Получить $200 · ChatflowsAI <span aria-hidden="true">↗</span></a></div></footer>
         </li>
         <li class="card" id="relay-omniai" data-verified="" data-models="[&quot;GPT-6.1 Sol&quot;,&quot;GPT-6.3 Astra&quot;,&quot;GPT-6.2 Astra&quot;]">
           <div class="card-main">
@@ -724,7 +724,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
 <div class="restrictions"><p class="block-head">Условия и ограничения</p><ul class="list"><li>Полностью бесплатный</li><li>$100 за ежедневный чек-ин</li></ul></div>
 
           </div>
-          <footer class="foot"><div class="card-footer-row"><p class="meta">Обновлено <time datetime="2026-12-20">2026-12-20</time><br>Реферальная ссылка · Регистрация может дать бонус пригласившему</p><a class="cta" href="https://sub.omniai.cc/register?aff=203500591097" target="_blank" rel="noopener nofollow sponsored" aria-label="OmniAI: регистрация по реферальной ссылке (в новом окне)" data-umami-event="register" data-umami-event-site="omniai" data-umami-event-place="card">Получить $1000 · OmniAI <span aria-hidden="true">↗</span></a></div></footer>
+          <footer class="foot"><div class="card-footer-row"><p class="meta">Обновлено <time datetime="2026-12-20">2026-12-20</time><br>Проверка: HTTP 200 · 956 ms · регистрация открыта (2026-12-20)<br>Реферальная ссылка · Регистрация может дать бонус пригласившему</p><a class="cta" href="https://sub.omniai.cc/register?aff=203500591097" target="_blank" rel="noopener nofollow sponsored" aria-label="OmniAI: регистрация по реферальной ссылке (в новом окне)" data-umami-event="register" data-umami-event-site="omniai" data-umami-event-place="card">Получить $1000 · OmniAI <span aria-hidden="true">↗</span></a></div></footer>
         </li>
         <li class="card" id="relay-12zx" data-verified="" data-models="[&quot;GPT-6.1 Sol&quot;,&quot;GPT-6.3 Astra&quot;]">
           <div class="card-main">
@@ -737,7 +737,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
 <div class="restrictions"><p class="block-head">Условия и ограничения</p><ul class="list"><li>Полностью бесплатный</li><li>$100 за ежедневный чек-ин</li><li>Требуется подтверждение почты и капча</li></ul></div>
 
           </div>
-          <footer class="foot"><div class="card-footer-row"><p class="meta">Обновлено <time datetime="2026-12-20">2026-12-20</time><br>Реферальная ссылка · Регистрация может дать бонус пригласившему</p><a class="cta" href="https://api.12zx.net/register?ref=JP9ULFXC" target="_blank" rel="noopener nofollow sponsored" aria-label="12ZX API: регистрация по реферальной ссылке (в новом окне)" data-umami-event="register" data-umami-event-site="12zx" data-umami-event-place="card">Регистрация: 12ZX API <span aria-hidden="true">↗</span></a></div></footer>
+          <footer class="foot"><div class="card-footer-row"><p class="meta">Обновлено <time datetime="2026-12-20">2026-12-20</time><br>Проверка: HTTP 200 · 1737 ms · регистрация открыта (2026-12-20)<br>Реферальная ссылка · Регистрация может дать бонус пригласившему</p><a class="cta" href="https://api.12zx.net/register?ref=JP9ULFXC" target="_blank" rel="noopener nofollow sponsored" aria-label="12ZX API: регистрация по реферальной ссылке (в новом окне)" data-umami-event="register" data-umami-event-site="12zx" data-umami-event-place="card">Регистрация: 12ZX API <span aria-hidden="true">↗</span></a></div></footer>
         </li>
         <li class="card" id="relay-openminds" data-verified="" data-models="[&quot;GPT-6.1 Sol&quot;,&quot;GPT-6.3 Astra&quot;]">
           <div class="card-main">
@@ -751,7 +751,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
 <ul class="list"><li>Базовый URL API: https://openminds.one/v1. Лимит контекста — 320 тыс. токенов на сессию; на сайте есть инструкция по автосжатию для Codex.</li></ul>
 
           </div>
-          <footer class="foot"><div class="card-footer-row"><p class="meta">Обновлено <time datetime="2026-12-20">2026-12-20</time><br>Реферальная ссылка · Регистрация может дать бонус пригласившему</p><a class="cta" href="https://openminds.one/register?aff=U79KLQTCUU5Z" target="_blank" rel="noopener nofollow sponsored" aria-label="OpenMinds: регистрация по реферальной ссылке (в новом окне)" data-umami-event="register" data-umami-event-site="openminds" data-umami-event-place="card">Регистрация: OpenMinds <span aria-hidden="true">↗</span></a></div></footer>
+          <footer class="foot"><div class="card-footer-row"><p class="meta">Обновлено <time datetime="2026-12-20">2026-12-20</time><br>Проверка: HTTP 200 · 1388 ms · регистрация открыта (2026-12-20)<br>Реферальная ссылка · Регистрация может дать бонус пригласившему</p><a class="cta" href="https://openminds.one/register?aff=U79KLQTCUU5Z" target="_blank" rel="noopener nofollow sponsored" aria-label="OpenMinds: регистрация по реферальной ссылке (в новом окне)" data-umami-event="register" data-umami-event-site="openminds" data-umami-event-place="card">Регистрация: OpenMinds <span aria-hidden="true">↗</span></a></div></footer>
         </li>
       </ul>
       <div class="empty-state" id="empty-state" hidden><h3>Подходящие сервисы не найдены</h3><p>Попробуйте ввести название сервиса или модели либо сбросьте фильтры.</p><button type="button" class="filter-reset" id="clear-filters">Сбросить фильтры</button></div>
@@ -759,7 +759,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
   </section>
   <section class="setup-band" id="setup" aria-labelledby="setup-title">
     <div class="wrap">
-      <div class="section-head"><div><p class="section-kicker">QUICK START / ПОДКЛЮЧЕНИЕ</p><h2 class="h2" id="setup-title">Получили ключ — как подключить</h2></div><a class="section-note" href="guide.html">Полная инструкция (кит.) ↗</a></div>
+      <div class="section-head"><div><p class="section-kicker">QUICK START / ПОДКЛЮЧЕНИЕ</p><h2 class="h2" id="setup-title">Получили ключ — как подключить</h2></div><a class="section-note" href="guide-ru.html">Полная инструкция ↗</a></div>
       <p class="pick-lead">После получения ключа нужно перенаправить запросы на адрес прокси. В Claude Code это делается переменными окружения, в Codex — через config.toml. Ниже минимальные рабочие примеры.</p>
       <ol class="setup-list">
         <li class="setup-step">
@@ -800,7 +800,7 @@ wire_api = &quot;chat&quot;</code></pre>
         <li>401 / 403 обычно означают неверный ключ или исчерпанный баланс; 429 — ограничение частоты запросов. Подождите или выберите другой сервис вместо бесконечных повторов.</li>
         <li>Не храните ключи в репозитории или отслеживаемых конфигах. Используйте переменные окружения или системное хранилище ключей.</li>
       </ul>
-      <p class="read-more">Нужен полный разбор от регистрации до устранения ошибок?<a href="guide.html">Открыть инструкцию (кит.) →</a></p>
+      <p class="read-more">Нужен полный разбор от регистрации до устранения ошибок?<a href="guide-ru.html">Открыть инструкцию →</a> · <a href="troubleshooting-ru.html">Разбор ошибок →</a></p>
     </div>
   </section>
   <section class="faq-band" id="faq" aria-labelledby="faq-title">
@@ -913,7 +913,7 @@ wire_api = &quot;chat&quot;</code></pre>
   </section>
 </main>
 <footer class="site-foot">
-  <div class="wrap"><div class="footer-top"><strong>Каталог AI-прокси · Независимая подборка</strong><nav class="foot-nav" aria-label="Навигация в подвале"><a href="what-is-ai-relay.html">Что такое AI-прокси? (кит.)</a><a href="guide.html">Инструкция (кит.)</a><a href="https://github.com/jliushi" target="_blank" rel="noopener">Связаться с автором ↗</a><a href="https://github.com/jliushi/ai-relay" target="_blank" rel="noopener">Исходный код на GitHub ↗</a></nav></div><p>Страница собирает открытую информацию и личные записи без гарантий. Часть ссылок содержит реферальные параметры — это отмечено на карточках.</p></div>
+  <div class="wrap"><div class="footer-top"><strong>Каталог AI-прокси · Независимая подборка</strong><nav class="foot-nav" aria-label="Навигация в подвале"><a href="what-is-ai-relay-ru.html">Что такое AI-прокси?</a><a href="guide-ru.html">Инструкция</a><a href="troubleshooting-ru.html">Ошибки</a><a href="https://github.com/jliushi" target="_blank" rel="noopener">Связаться с автором ↗</a><a href="https://github.com/jliushi/ai-relay" target="_blank" rel="noopener">Исходный код на GitHub ↗</a></nav></div><p>Страница собирает открытую информацию и личные записи без гарантий. Часть ссылок содержит реферальные параметры — это отмечено на карточках.</p></div>
 </footer>
 <script>
 // Progressive enhancement: cards and all content remain readable without JavaScript.

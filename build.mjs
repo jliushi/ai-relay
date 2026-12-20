@@ -9,11 +9,13 @@
    源码里就只有一个空 <ul>，四个站点的名字、倍率、额度一个字都进不去。
 =========================================================================== */
 
-import { readFileSync, writeFileSync } from "node:fs";
-import { SITE, RELAYS, RISKS, FAQ, SETUP, OFFICIAL_FREE, GUIDE, EXPLAINER } from "./data.js";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { SITE, RELAYS, RISKS, FAQ, SETUP, OFFICIAL_FREE } from "./data.js";
+import { SUBPAGE_GROUPS } from "./subpages.js";
 
-const PAGES = [GUIDE, EXPLAINER];
+const HEALTH = existsSync("status.json") ? JSON.parse(readFileSync("status.json", "utf8")) : null;
 const liveRelays = RELAYS.filter((r) => !r.unavailable && Boolean(r.verifiedAt));
+const ALL_SUBPAGES = SUBPAGE_GROUPS.flatMap((g) => Object.entries(g.pages).map(([lang, page]) => ({ group: g, lang, page })));
 
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) =>
@@ -105,6 +107,19 @@ function heroSub() {
   return tr(`${live.length} 个可用公益站，注册送 ${amount}`, `${live.length} available ${enUnit} · ${amount} signup credit`, `${ruCount} · ${amount} при регистрации`);
 }
 
+function healthSummary(id) {
+  const s = HEALTH?.stations?.[id];
+  if (!s) return "";
+  const date = HEALTH.checkedDate || "";
+  if (s.reachable) {
+    const reg = s.registrationOpen === true ? tr("开放注册", "open signup", "регистрация открыта") : "";
+    const parts = [`HTTP ${s.httpStatus}`, `${s.latencyMs} ms`, ...(reg ? [reg] : [])];
+    return tr(`${parts.join(" · ")}（${date}）`, `${parts.join(" · ")} (${date})`, `${parts.join(" · ")} (${date})`);
+  }
+  const err = s.httpStatus ? `HTTP ${s.httpStatus}` : (s.error || "unreachable");
+  return tr(`异常：${err}（${date}）`, `Down: ${err} (${date})`, `Сбой: ${err} (${date})`);
+}
+
 /* 重要须知常驻，不再使用悬停覆盖层。邀请奖励和实测原文保留在原生 details 中。 */
 function cardHTML(r, i) {
   const paid = isPaid(r.aff);
@@ -116,6 +131,8 @@ function cardHTML(r, i) {
     : r.verifiedAt
       ? `实测于 <time datetime="${esc(r.verifiedAt)}">${esc(r.verifiedAt)}</time>`
       : "";
+  const health = healthSummary(r.id);
+  const healthLine = health ? `${tr("连通检测：", "Health: ", "Проверка: ")}${esc(health)}` : "";
   const record = r.tested
     ? `<p class="tested">实测记录：${esc(r.tested)}${r.verifiedAt ? `（实测日期：${esc(r.verifiedAt)}）` : ""}</p>`
     : "";
@@ -142,7 +159,7 @@ ${facts ? `            <dl class="card-facts">${facts}</dl>` : ""}
 ${[notes, tips].filter(Boolean).join("\n")}
 ${details ? `            ${details}` : ""}
           </div>
-          <footer class="foot"><div class="card-footer-row"><p class="meta">${[recordMeta, footerNote].filter(Boolean).join("<br>")}</p>${cta}</div></footer>
+          <footer class="foot"><div class="card-footer-row"><p class="meta">${[recordMeta, healthLine, footerNote].filter(Boolean).join("<br>")}</p>${cta}</div></footer>
         </li>`;
 }
 
@@ -220,15 +237,16 @@ function heroCtaHTML() {
 }
 
 function compareTableHTML() {
-  const rows = RELAYS.filter((r) => !r.unavailable).map((r) =>
-    `          <tr><th scope="row"><a href="#relay-${esc(r.id)}">${esc(shortName(r))}</a></th><td><code>${esc(r.host)}</code></td><td>${esc(r.signup)}</td><td>${esc(r.models.join("、"))}</td><td>${esc(r.eligibility || "")}</td><td><time datetime="${esc(r.updatedAt || r.verifiedAt || "")}">${esc(r.updatedAt || r.verifiedAt || "")}</time></td></tr>`
-  ).join("\n");
+  const rows = RELAYS.filter((r) => !r.unavailable).map((r) => {
+    const h = healthSummary(r.id) || "—";
+    return `          <tr><th scope="row"><a href="#relay-${esc(r.id)}">${esc(shortName(r))}</a></th><td><code>${esc(r.host)}</code></td><td>${esc(r.signup)}</td><td>${esc(r.models.join("、"))}</td><td>${esc(r.eligibility || "")}</td><td>${esc(h)}</td><td><time datetime="${esc(r.updatedAt || r.verifiedAt || "")}">${esc(r.updatedAt || r.verifiedAt || "")}</time></td></tr>`;
+  }).join("\n");
   return `      <div class="relay-compare">
         <p class="comparison-hint">左右滑动查看完整表格 →</p>
         <div class="comparison-scroll" role="region" aria-label="站点快速对照表，可横向滚动" tabindex="0">
           <table class="comparison-table">
             <caption>各公益站额度、模型、注册条件与更新日期对照</caption>
-            <thead><tr><th scope="col">站点</th><th scope="col">域名</th><th scope="col">额度与签到</th><th scope="col">记录中的模型</th><th scope="col">注册条件</th><th scope="col">更新日期</th></tr></thead>
+            <thead><tr><th scope="col">站点</th><th scope="col">域名</th><th scope="col">额度与签到</th><th scope="col">记录中的模型</th><th scope="col">注册条件</th><th scope="col">连通检测</th><th scope="col">更新日期</th></tr></thead>
             <tbody>
 ${rows}
             </tbody>
@@ -438,6 +456,11 @@ const alternates = `    <xhtml:link rel="alternate" hreflang="zh-CN" href="${SIT
     <xhtml:link rel="alternate" hreflang="ru" href="${RU_URL}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE.url}"/>`;
 
+const groupAlternates = (group) => `    <xhtml:link rel="alternate" hreflang="zh-CN" href="${SITE.url}${group.pages.zh.slug}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE.url}${group.pages.en.slug}"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="${SITE.url}${group.pages.ru.slug}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE.url}${group.pages.zh.slug}"/>`;
+
 const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${[SITE.url, EN_URL, RU_URL].map((loc) => `  <url>
@@ -447,11 +470,12 @@ ${[SITE.url, EN_URL, RU_URL].map((loc) => `  <url>
     <priority>${loc === SITE.url ? "1.0" : "0.9"}</priority>
 ${alternates}
   </url>`).join("\n")}
-${PAGES.map((p) => `  <url>
-    <loc>${SITE.url}${p.slug}</loc>
-    <lastmod>${pageModified(p)}</lastmod>
+${ALL_SUBPAGES.map(({ group, page }) => `  <url>
+    <loc>${SITE.url}${page.slug}</loc>
+    <lastmod>${pageModified(page)}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+${groupAlternates(group)}
   </url>`).join("\n")}
 </urlset>
 `;
@@ -466,16 +490,23 @@ Sitemap: ${SITE.url}sitemap.xml
 
 /* llms.txt：给大模型读的站点摘要（llmstxt.org 的约定）。抓取器拿它当索引，
    比让模型自己从 HTML 里猜要准。内容从同一份 data.js 出，不会和页面对不上。 */
-const llmsTxt = () => `# ${SITE.brand}
+const llmsTxt = () => {
+  const byKey = (k) => SUBPAGE_GROUPS.find((g) => g.key === k).pages;
+  const g = byKey("guide");
+  const e = byKey("explainer");
+  const t = byKey("troubleshooting");
+  return `# ${SITE.brand}
 
 > ${SITE.description}
 
 页面地址：${SITE.url}
-配置教程：${SITE.url}${GUIDE.slug}
-公益站是什么（科普）：${SITE.url}${EXPLAINER.slug}
-英文版：${EN_URL}
-俄文版：${RU_URL}
-最近更新：${modified}
+配置教程：${SITE.url}${g.zh.slug}
+公益站是什么（科普）：${SITE.url}${e.zh.slug}
+常见报错排查：${SITE.url}${t.zh.slug}
+英文版：${EN_URL}（教程 ${SITE.url}${g.en.slug} / 科普 ${SITE.url}${e.en.slug} / 排查 ${SITE.url}${t.en.slug}）
+俄文版：${RU_URL}（教程 ${SITE.url}${g.ru.slug} / 科普 ${SITE.url}${e.ru.slug} / 排查 ${SITE.url}${t.ru.slug}）
+自动连通性检测 JSON：${SITE.url}status.json
+最近更新：${modified}${HEALTH?.checkedDate ? `\n最近连通检测：${HEALTH.checkedDate}` : ""}
 
 ## 收录标准与免责
 
@@ -487,16 +518,24 @@ ${RISKS.items.map((r) => `- **${r.head}**：${r.body}`).join("\n")}
 
 ## 站点清单（共 ${RELAYS.length} 个）
 
-| 站点 | 域名 | 额度与签到 | 记录中的模型 | 注册条件 | 更新日期 |
-| --- | --- | --- | --- | --- | --- |
-${RELAYS.filter((r) => !r.unavailable).map((r) => `| ${shortName(r)} | ${r.host} | ${r.signup} | ${r.models.join(", ")} | ${r.eligibility || ""} | ${r.updatedAt || r.verifiedAt || ""} |`).join("\n")}
+| 站点 | 域名 | 额度与签到 | 记录中的模型 | 注册条件 | 连通检测 | 更新日期 |
+| --- | --- | --- | --- | --- | --- | --- |
+${RELAYS.filter((r) => !r.unavailable).map((r) => {
+  const s = HEALTH?.stations?.[r.id];
+  const h = s ? (s.reachable ? `HTTP ${s.httpStatus} · ${s.latencyMs} ms (${HEALTH.checkedDate})` : `error (${HEALTH.checkedDate})`) : "";
+  return `| ${shortName(r)} | ${r.host} | ${r.signup} | ${r.models.join(", ")} | ${r.eligibility || ""} | ${h} | ${r.updatedAt || r.verifiedAt || ""} |`;
+}).join("\n")}
 
-${RELAYS.map((r) => `### ${r.name}
+${RELAYS.map((r) => {
+  const s = HEALTH?.stations?.[r.id];
+  const h = s ? `\n- 连通检测：${s.reachable ? `HTTP ${s.httpStatus} · ${s.latencyMs} ms${s.registrationOpen === true ? " · 开放注册" : ""}` : `异常（${s.httpStatus || s.error}）`}（${HEALTH.checkedDate}）` : "";
+  return `### ${r.name}
 
 - 状态：${r.unavailable ? "不可用；以下为历史记录，不作为当前注册建议" : r.verifiedAt ? "列入实测清单；以实测日期与当前公告为准" : "列入站点清单"}
 - 域名：${r.host}
 ${r.tools ? `- 工具接入：${r.tools}\n` : ""}${r.eligibility ? `- 注册条件：${r.eligibility}\n` : ""}${r.rate ? `- 倍率：${r.rate}\n` : ""}- ${r.unavailable ? "历史赠额" : "注册赠额"}：${r.signup}${r.invite ? `\n- 邀请奖励：${r.invite}` : ""}
-- 记录中的模型：${r.models.join("、")}${r.tested ? `\n- 实测：${r.tested}` : ""}${r.verifiedAt ? `\n- 实测日期：${r.verifiedAt}` : ""}${r.updatedAt ? `\n- 更新日期：${r.updatedAt}` : ""}${r.notes?.length ? `\n- 须知：${r.notes.join("；")}` : ""}${r.tips?.length ? `\n- 使用提示：${r.tips.join("；")}` : ""}`).join("\n\n")}
+- 记录中的模型：${r.models.join("、")}${r.tested ? `\n- 实测：${r.tested}` : ""}${r.verifiedAt ? `\n- 实测日期：${r.verifiedAt}` : ""}${r.updatedAt ? `\n- 更新日期：${r.updatedAt}` : ""}${h}${r.notes?.length ? `\n- 须知：${r.notes.join("；")}` : ""}${r.tips?.length ? `\n- 使用提示：${r.tips.join("；")}` : ""}`;
+}).join("\n\n")}
 
 ## 配置方法
 
@@ -530,13 +569,12 @@ ${OFFICIAL_FREE.source}（${OFFICIAL_FREE.sourceUrl}）
 
 ## English Summary
 
-AI Relay Directory compares free API credits, daily check-in bonuses, model coverage, and signup rules for third-party relays used with Claude Code and Codex.
+AI Relay Directory compares free API credits, daily check-in bonuses, model coverage, signup rules, and weekly automated health checks for third-party relays used with Claude Code and Codex.
 
-- Chinese (default): ${SITE.url}
-- English: ${EN_URL}
-- Russian: ${RU_URL}
-- Setup guide (Chinese): ${SITE.url}${GUIDE.slug}
-- Concept explainer (Chinese): ${SITE.url}${EXPLAINER.slug}
+- Chinese (default): ${SITE.url} | Setup: ${SITE.url}${g.zh.slug} | Explainer: ${SITE.url}${e.zh.slug} | Troubleshooting: ${SITE.url}${t.zh.slug}
+- English: ${EN_URL} | Setup: ${SITE.url}${g.en.slug} | Explainer: ${SITE.url}${e.en.slug} | Troubleshooting: ${SITE.url}${t.en.slug}
+- Russian: ${RU_URL} | Setup: ${SITE.url}${g.ru.slug} | Explainer: ${SITE.url}${e.ru.slug} | Troubleshooting: ${SITE.url}${t.ru.slug}
+- Health check JSON: ${SITE.url}status.json
 - Updated: ${modified}
 
 Key facts:
@@ -548,14 +586,18 @@ Key facts:
 
 ## Краткое описание (RU)
 
-Каталог бесплатных AI-прокси (шлюзов API) для Claude Code и Codex: бонусы при регистрации, ежедневный чек-ин ($100), модели GPT-6.1 Sol / GPT-6.3 Astra и условия регистрации.
+Каталог бесплатных AI-прокси (шлюзов API) для Claude Code и Codex: бонусы при регистрации, ежедневный чек-ин ($100), модели GPT-6.1 Sol / GPT-6.3 Astra, условия регистрации и еженедельная автоматическая проверка доступности.
 
 - Китайская версия (основная): ${SITE.url}
 - Английская версия: ${EN_URL}
 - Русская версия: ${RU_URL}
-- Инструкция по настройке (кит.): ${SITE.url}${GUIDE.slug}
+- Инструкция по настройке (RU): ${SITE.url}${g.ru.slug}
+- Что такое AI-прокси (RU): ${SITE.url}${e.ru.slug}
+- Разбор ошибок 401/403/404/429/400 (RU): ${SITE.url}${t.ru.slug}
+- JSON проверки доступности: ${SITE.url}status.json
 - Дата обновления: ${modified}
 `;
+};
 /* ---------- og.html ----------
    社交分享和部分 AI 抓取器要一张 1200x630 的预览图。这里生成的是那张图的
    HTML 源，内容跟着 data.js 走，所以站点增减之后图不会和页面对不上。
@@ -621,12 +663,50 @@ function ogHTML() {
    复用主页的 <style> 和首屏主题 bootstrap（都从 template.html 抽出来传进来），
    外观和暗色模式跟主页一致；不带切换按钮，跟随已保存 / 系统的主题。
    专吃「Claude Code / Codex 中转站怎么配」这类长尾词，和首页两头互链。 */
-function pageHTML(page, sharedStyle, bootstrap) {
+const PAGE_CHROME = {
+  zh: {
+    htmlLang: "zh-CN", schemaLang: "zh-CN", ogLocale: "zh_CN", homeHref: "./", homeUrl: SITE.url,
+    brand: SITE.brand, skip: "跳到主要内容", back: "← 返回清单", switchLabel: "切换语言",
+    breadcrumbLabel: "面包屑", author: "作者", published: "发布于", updated: "内容更新于",
+    viewList: "去看清单 →", tocLabel: "本文目录", relatedLabel: "相关阅读",
+    footer: `本页仅汇总公开信息与个人实测结果，不代表任何形式的担保或推荐承诺。源码在 <a href="${esc(SITE.repo)}" target="_blank" rel="noopener">GitHub</a>。`,
+    kwSep: "，",
+    howToName: "在 Claude Code / Codex 中配置 AI 公益站",
+  },
+  en: {
+    htmlLang: "en", schemaLang: "en", ogLocale: "en_US", homeHref: "index-en.html", homeUrl: EN_URL,
+    brand: "AI Relay Directory", skip: "Skip to main content", back: "← Back to directory", switchLabel: "Language",
+    breadcrumbLabel: "Breadcrumb", author: "By", published: "Published", updated: "Updated",
+    viewList: "View directory →", tocLabel: "Contents", relatedLabel: "Related reading",
+    footer: `Public information and test records without guarantees. Source on <a href="${esc(SITE.repo)}" target="_blank" rel="noopener">GitHub</a>.`,
+    kwSep: ", ",
+    howToName: "Configure an AI relay in Claude Code or Codex",
+  },
+  ru: {
+    htmlLang: "ru", schemaLang: "ru", ogLocale: "ru_RU", homeHref: "index-ru.html", homeUrl: RU_URL,
+    brand: "Каталог AI-прокси", skip: "Перейти к основному содержимому", back: "← К каталогу", switchLabel: "Язык",
+    breadcrumbLabel: "Навигационная цепочка", author: "Автор", published: "Опубликовано", updated: "Обновлено",
+    viewList: "К списку сервисов →", tocLabel: "Содержание", relatedLabel: "По теме",
+    footer: `Открытая информация и результаты проверок без гарантий. Исходный код на <a href="${esc(SITE.repo)}" target="_blank" rel="noopener">GitHub</a>.`,
+    kwSep: ", ",
+    howToName: "Настройка AI-прокси в Claude Code или Codex",
+  },
+};
+
+function pageHTML(page, sharedStyle, bootstrap, group, langKey) {
+  const c = PAGE_CHROME[langKey];
   const url = SITE.url + page.slug;
+  const zhUrl = SITE.url + group.pages.zh.slug;
+  const enUrl = SITE.url + group.pages.en.slug;
+  const ruUrl = SITE.url + group.pages.ru.slug;
   const img = SITE.url + "og.png";
   const dMod = pageModified(page);
   const dPub = page.published;
   const sectionId = (s, i) => s.id || `section-${i + 1}`;
+  const altLocales = ["zh_CN", "en_US", "ru_RU"].filter((loc) => loc !== c.ogLocale);
+  const cur = (k) => k === langKey ? ' aria-current="page"' : "";
+  const switcher = `<div class="lang-switch" role="group" aria-label="${esc(c.switchLabel)}"><a class="nav-link" href="${esc(group.pages.zh.slug)}" lang="zh-CN" hreflang="zh-CN"${cur("zh")} title="中文">中文</a><a class="nav-link" href="${esc(group.pages.en.slug)}" lang="en" hreflang="en"${cur("en")} title="English">EN</a><a class="nav-link" href="${esc(group.pages.ru.slug)}" lang="ru" hreflang="ru"${cur("ru")} title="Русский">RU</a></div>`;
+  const siblings = SUBPAGE_GROUPS.filter((g) => g !== group).map((g) => g.pages[langKey]);
 
   const sections = page.sections
     .map((s, i) => {
@@ -645,19 +725,24 @@ function pageHTML(page, sharedStyle, bootstrap) {
     .filter((s) => s.code)
     .map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.h, text: [...(s.body || []), s.after].filter(Boolean).join(" ") }));
 
+  const wpNode = {
+    "@type": "WebPage", "@id": url, url, name: page.title,
+    inLanguage: c.schemaLang, datePublished: dPub, dateModified: dMod, lastReviewed: dMod,
+    isPartOf: { "@id": SITE.url + "#website" },
+    mainEntity: { "@id": url + "#article" }, breadcrumb: { "@id": url + "#breadcrumb" },
+  };
+  if (langKey === "zh") wpNode.workTranslation = [{ "@id": enUrl }, { "@id": ruUrl }];
+  else wpNode.translationOfWork = { "@id": zhUrl };
+
   const graph = [
-    { "@type": "WebSite", "@id": SITE.url + "#website", url: SITE.url, name: SITE.brand, inLanguage: ["zh-CN", "en", "ru"] },
-    {
-      "@type": "WebPage", "@id": url, url, name: page.title,
-      inLanguage: "zh-CN", datePublished: dPub, dateModified: dMod, isPartOf: { "@id": SITE.url + "#website" },
-      mainEntity: { "@id": url + "#article" }, breadcrumb: { "@id": url + "#breadcrumb" },
-    },
+    { "@type": "WebSite", "@id": SITE.url + "#website", url: SITE.url, name: c.brand, inLanguage: ["zh-CN", "en", "ru"] },
+    wpNode,
     {
       "@type": page.articleType || "TechArticle",
       "@id": url + "#article",
       headline: page.title,
       description: page.description,
-      inLanguage: "zh-CN",
+      inLanguage: c.schemaLang,
       datePublished: dPub,
       dateModified: dMod,
       author: { "@type": "Person", name: SITE.authorName, url: SITE.author },
@@ -667,13 +752,13 @@ function pageHTML(page, sharedStyle, bootstrap) {
       isPartOf: { "@id": SITE.url + "#website" },
     },
     ...(howToSteps.length
-      ? [{ "@type": "HowTo", name: "在 Claude Code / Codex 中配置 AI 公益站", inLanguage: "zh-CN", step: howToSteps }]
+      ? [{ "@type": "HowTo", name: c.howToName, inLanguage: c.schemaLang, step: howToSteps }]
       : []),
     {
       "@type": "BreadcrumbList",
       "@id": url + "#breadcrumb",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: SITE.brand, item: SITE.url },
+        { "@type": "ListItem", position: 1, name: c.brand, item: c.homeUrl },
         { "@type": "ListItem", position: 2, name: page.breadcrumb, item: url },
       ],
     },
@@ -681,35 +766,40 @@ function pageHTML(page, sharedStyle, bootstrap) {
   const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2);
 
   return `<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="${c.htmlLang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
-<meta name="keywords" content="${esc(page.keywords.join("，"))}">
+<meta name="keywords" content="${esc(page.keywords.join(c.kwSep))}">
 <meta name="author" content="${esc(SITE.authorName)}">
 <meta name="theme-color" content="#f7f5ef">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="${esc(url)}">
+<link rel="alternate" hreflang="zh-CN" href="${esc(zhUrl)}">
+<link rel="alternate" hreflang="en" href="${esc(enUrl)}">
+<link rel="alternate" hreflang="ru" href="${esc(ruUrl)}">
+<link rel="alternate" hreflang="x-default" href="${esc(zhUrl)}">
 <link rel="alternate" type="text/plain" href="${esc(SITE.url)}llms.txt" title="LLMs summary">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="${esc(SITE.brand)}">
-<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="${esc(c.brand)}">
+<meta property="og:locale" content="${c.ogLocale}">
+${altLocales.map((loc) => `<meta property="og:locale:alternate" content="${loc}">`).join("\n")}
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:title" content="${esc(page.title)}">
 <meta property="og:description" content="${esc(page.description)}">
 <meta property="og:image" content="${esc(img)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(SITE.brand)}">
+<meta property="og:image:alt" content="${esc(c.brand)}">
 <meta property="article:published_time" content="${dPub}">
 <meta property="article:modified_time" content="${dMod}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(page.title)}">
 <meta name="twitter:description" content="${esc(page.description)}">
 <meta name="twitter:image" content="${esc(img)}">
-<meta name="twitter:image:alt" content="${esc(SITE.brand)}">
+<meta name="twitter:image:alt" content="${esc(c.brand)}">
 <script type="application/ld+json">
 ${ld}
 </script>
@@ -719,17 +809,16 @@ ${bootstrap}
 ${umamiTag()}
 </head>
 <body>
-<a class="skip" href="#main">跳到主要内容</a>
+<a class="skip" href="#main">${esc(c.skip)}</a>
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="./">
+    <a class="brand" href="${esc(c.homeHref)}">
       ${BRAND_MARK}
-      ${esc(SITE.brand)}
+      ${esc(c.brand)}
     </a>
     <div class="topbar-right">
-      <a class="nav-link" href="./">← 返回清单</a>
-      <a class="nav-link" href="index-en.html" lang="en" hreflang="en">EN</a>
-      <a class="nav-link" href="index-ru.html" lang="ru" hreflang="ru">RU</a>
+      <a class="nav-link" href="${esc(c.homeHref)}">${esc(c.back)}</a>
+      ${switcher}
       <a class="nav-link desktop-nav" href="${esc(SITE.author)}" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
@@ -737,25 +826,25 @@ ${umamiTag()}
 <main id="main">
   <section class="hero">
     <div class="wrap guide-body">
-      <nav class="breadcrumbs" aria-label="面包屑"><a href="./">${esc(SITE.brand)}</a><span aria-hidden="true"> / </span><span aria-current="page">${esc(page.breadcrumb)}</span></nav>
+      <nav class="breadcrumbs" aria-label="${esc(c.breadcrumbLabel)}"><a href="${esc(c.homeHref)}">${esc(c.brand)}</a><span aria-hidden="true"> / </span><span aria-current="page">${esc(page.breadcrumb)}</span></nav>
       <p class="eyebrow">${esc(page.eyebrow)}</p>
       <h1 class="hero-title">${esc(page.title)}</h1>
-      <p class="article-meta">作者 <a href="${esc(SITE.author)}">${esc(SITE.authorName)}</a> · 发布于 <time datetime="${dPub}">${dPub}</time> · 内容更新于 <time datetime="${dMod}">${dMod}</time></p>
-      <p class="hero-lead">${esc(page.intro)} <a href="./#stations">去看清单 →</a></p>
-      <nav class="article-toc" aria-label="本文目录"><p class="block-head">本文目录</p><ol>${page.sections.map((s, i) => `<li><a href="#${esc(sectionId(s, i))}">${esc(s.h)}</a></li>`).join("")}</ol></nav>
+      <p class="article-meta">${esc(c.author)} <a href="${esc(SITE.author)}">${esc(SITE.authorName)}</a> · ${esc(c.published)} <time datetime="${dPub}">${dPub}</time> · ${esc(c.updated)} <time datetime="${dMod}">${dMod}</time></p>
+      <p class="hero-lead">${esc(page.intro)} <a href="${esc(c.homeHref)}#stations">${esc(c.viewList)}</a></p>
+      <nav class="article-toc" aria-label="${esc(c.tocLabel)}"><p class="block-head">${esc(c.tocLabel)}</p><ol>${page.sections.map((s, i) => `<li><a href="#${esc(sectionId(s, i))}">${esc(s.h)}</a></li>`).join("")}</ol></nav>
     </div>
   </section>
   <section class="pick-band">
     <div class="wrap guide-body">
 ${sections}
       <p class="guide-p" style="margin-top:28px">${page.outro}</p>
-      <nav class="related-pages" aria-label="相关阅读"><h2 class="h2">相关阅读</h2><ul class="pick-list">${PAGES.filter((p) => p !== page).map((p) => `<li><a href="${esc(p.slug)}">${esc(p.title)}</a></li>`).join("")}</ul></nav>
+      <nav class="related-pages" aria-label="${esc(c.relatedLabel)}"><h2 class="h2">${esc(c.relatedLabel)}</h2><ul class="pick-list">${siblings.map((p) => `<li><a href="${esc(p.slug)}">${esc(p.title)}</a></li>`).join("")}</ul></nav>
     </div>
   </section>
 </main>
 <footer class="site-foot">
   <div class="wrap">
-    <p>本页仅汇总公开信息与个人实测结果，不代表任何形式的担保或推荐承诺。源码在 <a href="${esc(SITE.repo)}" target="_blank" rel="noopener">GitHub</a>。</p>
+    <p>${c.footer}</p>
   </div>
 </footer>
 </body>
@@ -850,6 +939,9 @@ function localizeHome(sourceHtml, cfg) {
     .replace(`<link rel="canonical" href="${esc(SITE.url)}">`, `<link rel="canonical" href="${esc(cfg.url)}">`)
     .replace(`<meta property="og:url" content="${esc(SITE.url)}">`, `<meta property="og:url" content="${esc(cfg.url)}">`)
     .replaceAll('"inLanguage": "zh-CN"', `"inLanguage": "${cfg.schemaLang}"`)
+    .replaceAll('href="guide.html"', `href="guide-${cfg.key}.html"`)
+    .replaceAll('href="what-is-ai-relay.html"', `href="what-is-ai-relay-${cfg.key}.html"`)
+    .replaceAll('href="troubleshooting.html"', `href="troubleshooting-${cfg.key}.html"`)
     .replace(/<meta property="og:locale" content="zh_CN">\n<meta property="og:locale:alternate" content="en_US">\n<meta property="og:locale:alternate" content="ru_RU">/, ogBlock)
     .replace('`显示 ${count} / ${cards.length} 个站点`', cfg.resultTemplate)
     .replace('距上次实测已超过三个月，信息可能已变化，请以站点为准。', cfg.staleNotice)
@@ -896,19 +988,21 @@ if (!styleMatch || !bootMatch) {
   console.error("从 template.html 抽 <style> / 首屏 bootstrap 失败，子页面没生成");
   process.exit(1);
 }
-for (const page of PAGES) {
-  writeFileSync(page.slug, pageHTML(page, styleMatch[1], bootMatch[0]));
+for (const { group, lang, page } of ALL_SUBPAGES) {
+  writeFileSync(page.slug, pageHTML(page, styleMatch[1], bootMatch[0], group, lang));
 }
 
 /* README 里的清单表格也从这份数据出。GitHub 的 README 会被 Google 索引，是这个
    仓库第二个入口，手抄一份迟早和页面对不上。 */
 const readme = readFileSync("README.md", "utf8");
 const table = [
-  "| 站点 | 状态 | 域名 | 倍率 | 赠额记录 | 模型记录 | 更新日期 |",
-  "| --- | --- | --- | --- | --- | --- | --- |",
-  ...RELAYS.map((r) =>
-    `| ${r.unavailable ? r.name : `[${r.name}](${r.aff})`} | ${r.unavailable ? "已不可用（历史记录）" : r.verifiedAt ? "列入实测清单" : "已收录"} | \`${r.host}\` | ${r.rate || ""} | ${r.signup} | ${r.models.join("、")} | ${r.updatedAt || r.verifiedAt || ""} |`
-  ),
+  "| 站点 | 状态 | 域名 | 倍率 | 赠额记录 | 模型记录 | 连通检测 | 更新日期 |",
+  "| --- | --- | --- | --- | --- | --- | --- | --- |",
+  ...RELAYS.map((r) => {
+    const s = HEALTH?.stations?.[r.id];
+    const h = s ? (s.reachable ? `HTTP ${s.httpStatus} · ${s.latencyMs}ms (${HEALTH.checkedDate})` : `异常 (${HEALTH.checkedDate})`) : "";
+    return `| ${r.unavailable ? r.name : `[${r.name}](${r.aff})`} | ${r.unavailable ? "已不可用（历史记录）" : r.verifiedAt ? "列入实测清单" : "已收录"} | \`${r.host}\` | ${r.rate || ""} | ${r.signup} | ${r.models.join("、")} | ${h} | ${r.updatedAt || r.verifiedAt || ""} |`;
+  }),
 ].join("\n");
 
 const marked = readme.replace(
@@ -932,8 +1026,8 @@ const text = out
   .trim();
 
 console.log(`index.html    ${RELAYS.length} 张卡片 · ${FAQ.length} 条问答`);
-console.log(`子页面        ${PAGES.map((p) => p.slug).join(" · ")}`);
-console.log(`sitemap.xml   ${PAGES.length + LOCALES.length + 1} 条 URL`);
+console.log(`子页面        ${ALL_SUBPAGES.map((x) => x.page.slug).join(" · ")}`);
+console.log(`sitemap.xml   ${ALL_SUBPAGES.length + LOCALES.length + 1} 条 URL`);
 console.log(`robots.txt    放行全部抓取器`);
 console.log(`llms.txt      ${llmsTxt().length} 字`);
 console.log(`og.html       预览图源（截图命令见 README）`);

@@ -13,13 +13,13 @@
 ## 清单
 
 <!-- RELAYS:START -->
-| 站点 | 状态 | 域名 | 倍率 | 赠额记录 | 模型记录 | 更新日期 |
-| --- | --- | --- | --- | --- | --- | --- |
-| [AgentRouter 公益站](https://agentrouter.org/register?aff=76NE) | 列入实测清单 | `agentrouter.org` | 1x 倍率 | 注册即得 $100 额度 | gpt-6-astra、opus 5.5、deepseek v4.1 flash | 2026-12-20 |
-| [ChatflowsAI 公益站](https://ai.chatflowsai.com/register?aff=L9M8N99X747D) | 已收录 | `ai.chatflowsai.com` |  | 注册送 $200 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra、GPT-6 Astra | 2026-12-20 |
-| [OmniAI 公益站](https://sub.omniai.cc/register?aff=203500591097) | 已收录 | `sub.omniai.cc` |  | 注册送 $1000 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra、GPT-6.2 Astra | 2026-12-20 |
-| [12ZX API 公益站](https://api.12zx.net/register?ref=JP9ULFXC) | 已收录 | `api.12zx.net` |  | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra | 2026-12-20 |
-| [OpenMinds 公益站](https://openminds.one/register?aff=U79KLQTCUU5Z) | 已收录 | `openminds.one` |  | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra | 2026-12-20 |
+| 站点 | 状态 | 域名 | 倍率 | 赠额记录 | 模型记录 | 连通检测 | 更新日期 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [AgentRouter 公益站](https://agentrouter.org/register?aff=76NE) | 列入实测清单 | `agentrouter.org` | 1x 倍率 | 注册即得 $100 额度 | gpt-6-astra、opus 5.5、deepseek v4.1 flash | HTTP 200 · 1979ms (2026-12-20) | 2026-12-20 |
+| [ChatflowsAI 公益站](https://ai.chatflowsai.com/register?aff=L9M8N99X747D) | 已收录 | `ai.chatflowsai.com` |  | 注册送 $200 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra、GPT-6 Astra | HTTP 200 · 1930ms (2026-12-20) | 2026-12-20 |
+| [OmniAI 公益站](https://sub.omniai.cc/register?aff=203500591097) | 已收录 | `sub.omniai.cc` |  | 注册送 $1000 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra、GPT-6.2 Astra | HTTP 200 · 956ms (2026-12-20) | 2026-12-20 |
+| [12ZX API 公益站](https://api.12zx.net/register?ref=JP9ULFXC) | 已收录 | `api.12zx.net` |  | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra | HTTP 200 · 1737ms (2026-12-20) | 2026-12-20 |
+| [OpenMinds 公益站](https://openminds.one/register?aff=U79KLQTCUU5Z) | 已收录 | `openminds.one` |  | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra | HTTP 200 · 1388ms (2026-12-20) | 2026-12-20 |
 <!-- RELAYS:END -->
 
 上面的表格由 `node build.mjs` 从 `data.js` 生成，不要手改。
@@ -103,7 +103,9 @@ favicon.svg
 
 ## 首页语言与状态
 
-首页默认中文（根地址 `index.html`），英文版是 `index-en.html`，俄文版是 `index-ru.html`，顶部语言切换栏可三语互跳，无 JavaScript 也可使用。三页互相带 `hreflang`（`zh-CN` / `en` / `ru` / `x-default`），英文与俄文页的 canonical 各自指向自己。旧地址 `index-zh.html` 只留一个跳转到根地址的页面。`en.json` 和 `ru.json` 分别维护英文与俄文翻译；构建期才知道的文案（数量、金额、站名）在 `build.mjs` 里用 `tr(中文, 英文, 俄文)` 登记。独立教程仍为中文。
+首页默认中文（根地址 `index.html`），英文版是 `index-en.html`，俄文版是 `index-ru.html`，顶部语言切换栏可三语互跳，无 JavaScript 也可使用。配置教程（`guide*.html`）、概念科普（`what-is-ai-relay*.html`）和常见报错排查（`troubleshooting*.html`）均已提供中 / 英 / 俄三语版本，全部 12 个页面互相带 `hreflang`（`zh-CN` / `en` / `ru` / `x-default`），各自指向自己的 canonical。旧地址 `index-zh.html` 只留一个跳转到根地址的页面。`en.json` 和 `ru.json` 分别维护英文与俄文首页翻译；`subpages.js` 维护三语子页面内容；构建期才知道的文案在 `build.mjs` 里用 `tr(中文, 英文, 俄文)` 登记。
+
+每周一自动运行 `.github/workflows/health-check.yml` 调用 `scripts/health-check.mjs` 探测公开注册页与公开状态接口，将真实状态码与延迟写入 `status.json` 并重新构建页面。
 
 清单顺序由 `RELAYS` 决定。`unavailable: true` 的站不进首屏清单，收进折叠的「历史记录」，并移除注册链接。没有实测日期的站点会显示在清单里，但不会计入首页实测可用站数量、主推额度或 JSON-LD 推荐清单。首屏主按钮指向第一个已实测可用站；它对账号有门槛（没有 `newAccountOk: true`）时，下面会再给一个 `newAccountOk` 的备选。`fit` 是卡片和清单里「适合谁」的一句话。AgentRouter 单独高亮。历史实测日期不因状态调整而更改。
 

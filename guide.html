@@ -10,10 +10,16 @@
 <meta name="theme-color" content="#f7f5ef">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://jliushi.github.io/ai-relay/guide.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/guide.html">
+<link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/guide-en.html">
+<link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/guide-ru.html">
+<link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/guide.html">
 <link rel="alternate" type="text/plain" href="https://jliushi.github.io/ai-relay/llms.txt" title="LLMs summary">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI 公益站清单">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:url" content="https://jliushi.github.io/ai-relay/guide.html">
 <meta property="og:title" content="Claude Code / Codex 中转站配置教程：API Key、Base URL 与报错排查">
 <meta property="og:description" content="手把手教你用 AI 公益站 / 中转站的 key 配置 Claude Code 和 Codex：环境变量、settings.json、config.toml 的最小可用配置，以及 401/404、base_url 要不要加 /v1、content blocked、怎么切回官方订阅这些常见报错怎么排查。">
@@ -51,6 +57,7 @@
       "inLanguage": "zh-CN",
       "datePublished": "2026-09-28",
       "dateModified": "2026-12-20",
+      "lastReviewed": "2026-12-20",
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       },
@@ -59,7 +66,15 @@
       },
       "breadcrumb": {
         "@id": "https://jliushi.github.io/ai-relay/guide.html#breadcrumb"
-      }
+      },
+      "workTranslation": [
+        {
+          "@id": "https://jliushi.github.io/ai-relay/guide-en.html"
+        },
+        {
+          "@id": "https://jliushi.github.io/ai-relay/guide-ru.html"
+        }
+      ]
     },
     {
       "@type": "TechArticle",
@@ -346,7 +361,7 @@ html.dark .cta { color: #1b1410; }
 .comparison-hint { display: none; margin-top: 15px; font-size: 12px; color: var(--muted); }
 .relay-compare { margin: 0 0 24px; }
 .relay-compare .comparison-scroll { margin-top: 8px; }
-.relay-compare .comparison-table { min-width: 720px; }
+.relay-compare .comparison-table { min-width: 860px; }
 .relay-compare .comparison-table th[scope="row"] { width: 16%; white-space: nowrap; }
 .relay-compare .comparison-table td { width: auto; }
 .relay-compare .comparison-table td code, .relay-compare .comparison-table td time { white-space: nowrap; }
@@ -426,8 +441,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
     </a>
     <div class="topbar-right">
       <a class="nav-link" href="./">← 返回清单</a>
-      <a class="nav-link" href="index-en.html" lang="en" hreflang="en">EN</a>
-      <a class="nav-link" href="index-ru.html" lang="ru" hreflang="ru">RU</a>
+      <div class="lang-switch" role="group" aria-label="切换语言"><a class="nav-link" href="guide.html" lang="zh-CN" hreflang="zh-CN" aria-current="page" title="中文">中文</a><a class="nav-link" href="guide-en.html" lang="en" hreflang="en" title="English">EN</a><a class="nav-link" href="guide-ru.html" lang="ru" hreflang="ru" title="Русский">RU</a></div>
       <a class="nav-link desktop-nav" href="https://github.com/jliushi" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
@@ -493,7 +507,7 @@ wire_api = &quot;chat&quot;</code></pre>
         </ul>
       </section>
       <p class="guide-p" style="margin-top:28px">配好了就回<a href="./#stations">首页清单</a>挑个站开跑；拿不准挑哪个，首页顶部的<a href="./#pick">清单</a>已按可用状态排好序。公益站随时可能变，别把某一家当唯一入口。</p>
-      <nav class="related-pages" aria-label="相关阅读"><h2 class="h2">相关阅读</h2><ul class="pick-list"><li><a href="what-is-ai-relay.html">AI 公益站是什么？和官方 API、中转站的区别与风险讲清楚</a></li></ul></nav>
+      <nav class="related-pages" aria-label="相关阅读"><h2 class="h2">相关阅读</h2><ul class="pick-list"><li><a href="what-is-ai-relay.html">AI 公益站是什么？和官方 API、中转站的区别与风险讲清楚</a></li><li><a href="troubleshooting.html">Claude Code / Codex 报错排查：401、403、404、429 与 content blocked</a></li></ul></nav>
     </div>
   </section>
 </main>

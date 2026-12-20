@@ -1,0 +1,56 @@
+{
+  "checkedAt": "2026-12-20T11:54:45.884Z",
+  "checkedDate": "2026-12-20",
+  "stations": {
+    "agentrouter": {
+      "host": "agentrouter.org",
+      "reachable": true,
+      "httpStatus": 200,
+      "latencyMs": 1979,
+      "registrationOpen": null,
+      "checkinEnabled": null,
+      "apiType": "new-api",
+      "error": null
+    },
+    "chatflowsai": {
+      "host": "ai.chatflowsai.com",
+      "reachable": true,
+      "httpStatus": 200,
+      "latencyMs": 1930,
+      "registrationOpen": true,
+      "checkinEnabled": true,
+      "apiType": "sub2api",
+      "error": null
+    },
+    "omniai": {
+      "host": "sub.omniai.cc",
+      "reachable": true,
+      "httpStatus": 200,
+      "latencyMs": 956,
+      "registrationOpen": true,
+      "checkinEnabled": true,
+      "apiType": "sub2api",
+      "error": null
+    },
+    "12zx": {
+      "host": "api.12zx.net",
+      "reachable": true,
+      "httpStatus": 200,
+      "latencyMs": 1737,
+      "registrationOpen": true,
+      "checkinEnabled": true,
+      "apiType": "new-api",
+      "error": null
+    },
+    "openminds": {
+      "host": "openminds.one",
+      "reachable": true,
+      "httpStatus": 200,
+      "latencyMs": 1388,
+      "registrationOpen": true,
+      "checkinEnabled": true,
+      "apiType": "sub2api",
+      "error": null
+    }
+  }
+}

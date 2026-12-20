@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Is an AI Relay? Differences vs Official API &amp; Safety Risks</title>
+<meta name="description" content="Plain-language overview of third-party AI API relays, how they differ from official APIs and reverse proxies, how long free credits last, and what not to send through them.">
+<meta name="keywords" content="what is AI relay, AI API relay vs official API, are AI relays safe, Claude Code third-party API">
+<meta name="author" content="jliushi">
+<meta name="theme-color" content="#f7f5ef">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://jliushi.github.io/ai-relay/what-is-ai-relay-en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/what-is-ai-relay.html">
+<link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/what-is-ai-relay-en.html">
+<link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/what-is-ai-relay-ru.html">
+<link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/what-is-ai-relay.html">
+<link rel="alternate" type="text/plain" href="https://jliushi.github.io/ai-relay/llms.txt" title="LLMs summary">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Relay Directory">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:url" content="https://jliushi.github.io/ai-relay/what-is-ai-relay-en.html">
+<meta property="og:title" content="What Is an AI Relay? Differences vs Official API &amp; Safety Risks">
+<meta property="og:description" content="Plain-language overview of third-party AI API relays, how they differ from official APIs and reverse proxies, how long free credits last, and what not to send through them.">
+<meta property="og:image" content="https://jliushi.github.io/ai-relay/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Relay Directory">
+<meta property="article:published_time" content="2026-09-28">
+<meta property="article:modified_time" content="2026-12-20">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Is an AI Relay? Differences vs Official API &amp; Safety Risks">
+<meta name="twitter:description" content="Plain-language overview of third-party AI API relays, how they differ from official APIs and reverse proxies, how long free credits last, and what not to send through them.">
+<meta name="twitter:image" content="https://jliushi.github.io/ai-relay/og.png">
+<meta name="twitter:image:alt" content="AI Relay Directory">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://jliushi.github.io/ai-relay/#website",
+      "url": "https://jliushi.github.io/ai-relay/",
+      "name": "AI Relay Directory",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "ru"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://jliushi.github.io/ai-relay/what-is-ai-relay-en.html",
+      "url": "https://jliushi.github.io/ai-relay/what-is-ai-relay-en.html",
+      "name": "What Is an AI Relay? Differences vs Official API & Safety Risks",
+      "inLanguage": "en",
+      "datePublished": "2026-09-28",
+      "dateModified": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "isPartOf": {
+        "@id": "https://jliushi.github.io/ai-relay/#website"
+      },
+      "mainEntity": {
+        "@id": "https://jliushi.github.io/ai-relay/what-is-ai-relay-en.html#article"
+      },
+      "breadcrumb": {
+        "@id": "https://jliushi.github.io/ai-relay/what-is-ai-relay-en.html#breadcrumb"
+      },
+      "translationOfWork": {
+        "@id": "https://jliushi.github.io/ai-relay/what-is-ai-relay.html"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://jliushi.github.io/ai-relay/what-is-ai-relay-en.html#article",
+      "headline": "What Is an AI Relay? Differences vs Official API & Safety Risks",
+      "description": "Plain-language overview of third-party AI API relays, how they differ from official APIs and reverse proxies, how long free credits last, and what not to send through them.",
+      "inLanguage": "en",
+      "datePublished": "2026-09-28",
+      "dateModified": "2026-12-20",
+      "author": {
+        "@type": "Person",
+        "name": "jliushi",
+        "url": "https://github.com/jliushi"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "jliushi",
+        "url": "https://github.com/jliushi"
+      },
+      "image": "https://jliushi.github.io/ai-relay/og.png",
+      "mainEntityOfPage": {
+        "@id": "https://jliushi.github.io/ai-relay/what-is-ai-relay-en.html"
+      },
+      "isPartOf": {
+        "@id": "https://jliushi.github.io/ai-relay/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://jliushi.github.io/ai-relay/what-is-ai-relay-en.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI Relay Directory",
+          "item": "https://jliushi.github.io/ai-relay/index-en.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "What Is an AI Relay?",
+          "item": "https://jliushi.github.io/ai-relay/what-is-ai-relay-en.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+// Light first; only an explicit saved preference enables dark mode.
+try { if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark"); } catch (_) {}
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f7f5ef; --panel: #fffefa; --bg-alt: #efeee7;
+  --ink: #20344a; --muted: #5c6670; --line: #d8dbd7;
+  --brand-1: #a83d20; --brand-2: #a83d20; --brand-soft: #f9e9df;
+  --navy: #20344a; --warn-1: #8e401b; --warn-soft: #fff0df;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+html.dark {
+  color-scheme: dark;
+  --bg: #121d29; --panel: #1b2a39; --bg-alt: #233343;
+  --ink: #f3f1e9; --muted: #b3bfca; --line: #41505e;
+  --brand-1: #ffb08b; --brand-2: #ffb08b; --brand-soft: #3c2e29;
+  --warn-1: #ffc29d; --warn-soft: #352c26;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 90px; }
+body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; line-height: 1.6; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: var(--brand-1); text-underline-offset: 4px; }
+button, input, select { font: inherit; }
+button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--brand-1); outline-offset: 4px; }
+::selection { background: var(--panel); color: var(--ink); }
+.wrap { width: min(100% - 64px, 1180px); margin-inline: auto; }
+.skip { position: fixed; z-index: 100; top: 8px; left: 12px; padding: 12px 18px; background: var(--panel); transform: translateY(-160%); }
+.skip:focus { transform: none; }
+.topbar { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.topbar-inner { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font-size: 17px; font-weight: 750; white-space: nowrap; }
+.brand-mark { width: 32px; height: 32px; flex: none; }
+.topbar-right { display: flex; align-items: center; gap: 8px; }
+.nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; color: var(--muted); text-decoration: none; font-size: 14px; border-radius: 6px; }
+.nav-link:hover { color: var(--ink); background: var(--bg-alt); }
+.theme-btn { min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--ink); font-size: 19px; }
+.hero { padding: 40px 0 8px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); grid-template-areas: "intro pick" "steps pick"; grid-template-rows: auto 1fr; gap: 0 56px; }
+.hero-intro { grid-area: intro; }
+.pick { grid-area: pick; align-self: start; min-width: 0; scroll-margin-top: 90px; }
+.hero-steps { grid-area: steps; }
+.eyebrow { font: 12px var(--mono); letter-spacing: .04em; color: var(--muted); margin-bottom: 14px; }
+.hero-intro .eyebrow::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #3f9b62; vertical-align: 1px; }
+.hero-title { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.2; letter-spacing: -.035em; font-weight: 800; }
+.hero-title .nw { white-space: nowrap; }
+.hero-sub { display: block; margin-top: 8px; font-size: .62em; line-height: 1.35; letter-spacing: -.02em; color: var(--brand-1); }
+.hero-lead { margin-top: 18px; font-size: 16px; line-height: 1.85; max-width: 65ch; color: var(--muted); }
+.hero-intro .hero-lead { max-width: 46ch; }
+.steps-title { margin-top: 30px; font-size: 13px; font-weight: 700; }
+.steps { margin-top: 10px; display: grid; gap: 4px; }
+.steps li { display: flex; gap: 14px; padding: 9px 0; }
+.step-n { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--panel); color: var(--brand-1); font: 700 13px var(--mono); }
+.steps strong { display: block; font-size: 15px; line-height: 1.6; }
+.steps small { display: block; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.steps code { font: 12px var(--mono); padding: 1px 5px; border-radius: 4px; background: var(--bg-alt); color: var(--ink); overflow-wrap: anywhere; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 46px; padding: 9px 19px; font-size: 14px; font-weight: 650; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; background: var(--panel); color: var(--ink); }
+.btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+html.dark .btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn:hover { box-shadow: 0 3px 0 var(--line); }
+.pick { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 34px rgba(32, 52, 74, .07); }
+.pick-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 22px 14px; border-bottom: 1px solid var(--line); }
+.pick-title { font-size: 17px; font-weight: 750; }
+.pick-sort { font-size: 12px; color: var(--muted); }
+.pick-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto auto; align-items: center; gap: 4px 16px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+.pick-row:hover { background: var(--bg); }
+.pick-rank { align-self: start; padding-top: 3px; font: 700 13px var(--mono); color: var(--muted); }
+.pick-row:first-child .pick-rank { color: var(--brand-1); }
+.pick-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; font-size: 17px; line-height: 1.4; }
+.pick-name a { color: var(--ink); text-decoration: none; }
+.pick-name a:hover { text-decoration: underline; }
+.pick-host { font: 400 12px var(--mono); color: var(--muted); }
+.pick-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.tag { padding: 1px 7px; border: 1px solid var(--line); border-radius: 4px; font: 11px/1.7 var(--mono); color: var(--muted); }
+.tag-warn { border-color: transparent; background: var(--warn-soft); color: var(--warn-1); font-family: var(--sans); font-weight: 600; }
+.pick-cond { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.pick-credit { display: grid; justify-items: end; text-align: right; font-size: 12px; line-height: 1.55; color: var(--muted); white-space: nowrap; }
+.pick-credit strong { font-size: 26px; line-height: 1.15; letter-spacing: -.04em; color: var(--ink); }
+.pick-eff { color: var(--ink); font-weight: 600; }
+.pick-cta { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 16px; border-radius: 6px; background: var(--brand-1); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+html.dark .pick-cta { color: #1b1410; }
+.pick-cta:hover { filter: brightness(1.08); box-shadow: 0 3px 0 var(--line); }
+.pick-foot { padding: 13px 22px 15px; font-size: 12px; line-height: 1.8; color: var(--muted); }
+.pick-foot a { margin-left: 6px; white-space: nowrap; }
+.hero-cta { margin-top: 24px; display: grid; justify-items: start; gap: 10px; }
+.btn-hero { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 12px 24px; border-radius: 8px; background: var(--brand-1); color: #fff; font-size: 17px; font-weight: 750; text-decoration: none; box-shadow: 0 4px 0 rgba(32, 52, 74, .16); }
+html.dark .btn-hero { color: #1b1410; }
+.btn-hero:hover { filter: brightness(1.08); }
+.hero-alt { font-size: 13px; color: var(--muted); }
+.card-fit { margin-top: 12px; font-size: 13px; line-height: 1.7; color: var(--ink); }
+.tag-ok { border-color: transparent; background: #e3f3e8; color: #1f6b3b; font-family: var(--sans); font-weight: 600; }
+html.dark .tag-ok { background: #1f3a2a; color: #9be0b3; }
+.pick-history { border-top: 1px solid var(--line); }
+.pick-history summary { cursor: pointer; padding: 12px 22px; font-size: 13px; color: var(--muted); }
+.pick-history .pick-row:last-child { border-bottom: 0; }
+.risk-strip { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 28px; padding: 13px 18px; border: 1px solid var(--line); border-left: 3px solid var(--brand-1); background: var(--panel); font-size: 13px; }
+.risk-strip p { flex: 1 1 440px; color: var(--muted); }
+.risk-strip strong { color: var(--ink); }
+.risk-strip a { flex: none; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 15px; }
+.section-kicker { color: var(--brand-1); font: 11px var(--mono); letter-spacing: .12em; margin-bottom: 8px; }
+.h2 { font-size: 26px; line-height: 1.4; font-weight: 750; letter-spacing: -.02em; }
+.section-note, .hint { color: var(--muted); font-size: 13px; }
+.pick-band, .band, .setup-band, .faq-band, .of-band, .risk-band { padding: 38px 0 48px; scroll-margin-top: 16px; }
+.band, .setup-band, .faq-band, .of-band, .risk-band { border-top: 1px solid var(--line); }
+.pick-lead { color: var(--muted); font-size: 14px; line-height: 1.85; max-width: 90ch; }
+.numeric { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.filter-bar { display: flex; align-items: end; gap: 12px; margin-top: 20px; padding: 16px; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 8px; }
+.filter-field { display: grid; gap: 6px; flex: 1; font-size: 12px; font-weight: 650; min-width: 0; }
+.filter-field:first-child { flex: 2; }
+.filter-field input, .filter-field select { width: 100%; min-height: 45px; border: 1px solid #a4adb3; border-radius: 5px; padding: 10px 12px; background: var(--panel); color: var(--ink); font-size: 14px; }
+.filter-field input::placeholder { color: var(--muted); }
+.filter-reset { min-height: 45px; padding: 9px 15px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); color: var(--ink); font-size: 13px; }
+.result-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 13px 0; font-size: 12px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.card { min-width: 0; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 95px; }
+.card:target { border-color: var(--brand-1); box-shadow: 0 0 0 2px var(--brand-soft); }
+.card-main { padding: 25px 26px 18px; flex: 1; }
+.card-head { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; }
+.card-index { font: 12px var(--mono); color: var(--brand-1); padding-top: 7px; }
+.name { font-size: 22px; letter-spacing: -.025em; line-height: 1.4; }
+.host { margin-top: 4px; font: 12px/1.7 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.models { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 17px; }
+.model { border: 1px solid var(--line); border-radius: 4px; padding: 3px 8px; font: 11px/1.5 var(--mono); color: var(--muted); }
+.credit-line { display: flex; align-items: baseline; gap: 13px; margin-top: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.credit-value { font: 700 30px/1 var(--mono); letter-spacing: -.05em; }
+.credit-label { font-size: 12px; color: var(--muted); }
+.rate { font: 12px var(--mono); margin-left: auto; padding: 6px 8px; border-radius: 4px; background: var(--panel); color: var(--brand-1); white-space: nowrap; }
+.signup-note { margin-top: 9px; font-size: 12px; color: var(--muted); }
+.card-facts { display: grid; gap: 11px; margin-top: 19px; }
+.card-facts div { display: grid; grid-template-columns: 66px 1fr; gap: 13px; font-size: 13px; }
+.card-facts dt { color: var(--muted); }
+.card-facts dd { margin: 0; }
+.restrictions { margin-top: 18px; padding: 12px 14px; background: var(--bg-alt); border-radius: 5px; }
+.block-head { color: var(--ink); font-size: 12px; font-weight: 700; }
+.list { margin-top: 6px; padding-left: 17px; list-style: disc; font-size: 13px; line-height: 1.85; color: var(--muted); }
+.card-details { margin-top: 15px; font-size: 13px; border-top: 1px solid var(--line); }
+.card-details summary { cursor: pointer; min-height: 44px; padding: 11px 0; font-weight: 600; }
+.card-details p { color: var(--muted); line-height: 1.8; }
+.card-details .tested { margin-top: 9px; font-size: 12px; }
+.foot { padding: 15px 26px 20px; border-top: 1px solid var(--line); }
+.card-footer-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.meta { color: var(--muted); font-size: 11px; }
+.meta time { font-family: var(--mono); font-size: 12px; }
+.cta { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; font-size: 14px; font-weight: 700; text-decoration: none; color: #fff; background: var(--brand-1); border-radius: 6px; padding: 8px 16px; }
+html.dark .cta { color: #1b1410; }
+.cta:hover { filter: brightness(1.08); }
+.stale { margin-top: 12px; color: var(--warn-1); background: var(--warn-soft); border-radius: 4px; padding: 8px 10px; font-size: 12px; }
+.empty-state { text-align: center; border: 1px dashed var(--line); padding: 40px 20px; border-radius: 8px; }
+.empty-state p { margin-top: 7px; color: var(--muted); font-size: 14px; }
+.empty-state button { margin-top: 18px; }
+.setup-band, .of-band { background: var(--panel); }
+.setup-list { margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.setup-step { min-width: 0; padding: 22px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+.setup-head { display: flex; align-items: center; gap: 12px; }
+.setup-n { color: var(--brand-1); font: 12px var(--mono); }
+.setup-title { font-size: 18px; }
+.setup-body, .setup-note { margin-top: 12px; font-size: 13px; line-height: 1.85; color: var(--muted); }
+.setup-note { font-size: 12px; }
+.setup-code { margin: 16px 0 0; padding: 16px; border-radius: 5px; overflow-x: auto; border: 1px solid var(--line); background: var(--panel); }
+.setup-code code { font: 12px/1.9 var(--mono); color: var(--ink); white-space: pre; }
+.setup-pit-head { font-size: 16px; margin-top: 27px; }
+.pick-list { list-style: disc; padding-left: 20px; margin-top: 14px; max-width: 92ch; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.pick-list li + li { margin-top: 8px; }
+.read-more { margin-top: 24px; font-size: 14px; }
+.faq-list { margin-top: 24px; }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item:first-child { border-top: 1px solid var(--line); }
+.faq-item summary { list-style: none; padding: 20px 4px; display: flex; align-items: baseline; justify-content: space-between; gap: 18px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font: 20px var(--mono); color: var(--brand-1); }
+.faq-item[open] summary::after { content: "−"; }
+.faq-a { padding: 0 36px 20px 4px; max-width: 98ch; font-size: 14px; color: var(--muted); line-height: 1.9; }
+.of-list { margin-top: 23px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.of-item { border-top: 2px solid var(--line); padding: 17px 0; }
+.of-name { color: var(--ink); font-weight: 650; font-size: 15px; text-decoration: none; }
+.of-name:hover { text-decoration: underline; }
+.of-note { display: block; margin-top: 8px; font-size: 13px; line-height: 1.8; color: var(--muted); }
+.of-source { margin-top: 10px; font-size: 12px; color: var(--muted); }
+.rd-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px 45px; margin-top: 25px; }
+.rd-item-head { display: block; font-size: 14px; font-weight: 700; }
+.rd-item-body { display: block; margin-top: 7px; font-size: 13px; line-height: 1.9; color: var(--muted); }
+.site-foot { border-top: 1px solid var(--line); padding: 27px 0 35px; font-size: 12px; color: var(--muted); }
+.footer-top { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 19px; font-size: 13px; }
+.foot-nav a { color: var(--ink); }
+.guide-body { max-width: 820px; }
+.guide-body .eyebrow { color: var(--brand-1); font-weight: 700; }
+.guide-body .hero-lead { max-width: none; }
+.guide-body .hero-title { text-wrap: balance; }
+.guide-sec { margin-top: 38px; }
+.guide-sec:first-child { margin-top: 10px; }
+.guide-p { margin-top: 15px; font-size: 15px; line-height: 1.95; color: var(--muted); }
+.breadcrumbs { margin-bottom: 22px; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.article-meta { margin-top: 18px; color: var(--muted); font-size: 12px; line-height: 1.9; }
+.article-meta time { white-space: nowrap; }
+.article-toc { margin-top: 24px; padding: 18px 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.article-toc ol { list-style: decimal; padding-left: 22px; margin-top: 10px; font-size: 14px; }
+.article-toc li + li { margin-top: 8px; }
+.related-pages { margin-top: 32px; padding-top: 26px; border-top: 1px solid var(--line); }
+.comparison-scroll { max-width: 100%; overflow-x: auto; margin-top: 20px; border: 1px solid var(--line); border-radius: 8px; }
+.comparison-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; line-height: 1.8; }
+.comparison-table caption { padding: 12px 16px; text-align: left; font-size: 13px; color: var(--muted); }
+.comparison-table th, .comparison-table td { padding: 12px 16px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.comparison-table thead { background: var(--bg-alt); }
+.comparison-table th[scope="row"] { width: 24%; }
+.comparison-table td { width: 38%; color: var(--muted); }
+.comparison-hint { display: none; margin-top: 15px; font-size: 12px; color: var(--muted); }
+.relay-compare { margin: 0 0 24px; }
+.relay-compare .comparison-scroll { margin-top: 8px; }
+.relay-compare .comparison-table { min-width: 860px; }
+.relay-compare .comparison-table th[scope="row"] { width: 16%; white-space: nowrap; }
+.relay-compare .comparison-table td { width: auto; }
+.relay-compare .comparison-table td code, .relay-compare .comparison-table td time { white-space: nowrap; }
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; grid-template-areas: "intro" "pick" "steps"; grid-template-rows: none; gap: 0; }
+  .hero-intro .hero-lead { max-width: 65ch; }
+  .pick { margin-top: 26px; }
+  .topbar-right { gap: 0; }
+  .nav-link { padding-inline: 8px; }
+  .of-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  html { scroll-padding-top: 75px; }
+  .wrap { width: calc(100% - 36px); }
+  .topbar-inner { min-height: 64px; gap: 10px; }
+  .brand { font-size: 15px; gap: 8px; }
+  .brand-mark { width: 28px; height: 28px; }
+  .desktop-nav { display: none; }
+  .hero { padding: 26px 0 4px; }
+  .hero-title { font-size: clamp(25px, 7.5vw, 30px); overflow-wrap: anywhere; }
+  .hero-lead { margin-top: 14px; font-size: 15px; line-height: 1.8; }
+  .pick { margin-top: 22px; }
+  .pick-head { padding: 14px 16px 12px; }
+  .pick-row { grid-template-columns: 18px minmax(0, 1fr) auto; grid-template-areas: "rank info credit" "rank cta cta"; gap: 12px; padding: 16px; }
+  .pick-rank { grid-area: rank; }
+  .pick-info { grid-area: info; }
+  .pick-credit { grid-area: credit; align-self: start; white-space: normal; }
+  .pick-credit strong { font-size: 23px; }
+  .pick-cta { grid-area: cta; width: 100%; }
+  .btn-hero { width: 100%; }
+  .pick-foot { padding: 12px 16px 14px; }
+  .pick-foot a { display: inline-block; margin-left: 0; white-space: normal; }
+  .risk-strip { margin-top: 22px; font-size: 12px; padding: 12px 14px; gap: 7px; }
+  .risk-strip p { flex-basis: 100%; }
+  .h2 { font-size: 23px; }
+  .pick-band, .band, .setup-band, .faq-band, .of-band, .risk-band { padding: 30px 0 36px; }
+  .pick-band { padding-top: 8px; }
+  .filter-bar { flex-wrap: wrap; padding: 12px; gap: 10px; }
+  .filter-field:first-child { flex-basis: 100%; }
+  .filter-field { flex-basis: calc(100% - 85px); }
+  .grid, .setup-list, .rd-list { grid-template-columns: 1fr; }
+  .card-main { padding: 21px 20px 16px; }
+  .foot { padding: 15px 20px 18px; }
+  .name { font-size: 21px; }
+  .of-list { column-gap: 18px; }
+  .of-name { font-size: 14px; }
+  .setup-step { padding: 18px; }
+  .guide-body { width: calc(100% - 36px); }
+  .guide-sec .h2 { font-size: 21px; }
+  .comparison-hint { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+
+.pick-row.featured, .card.featured { background: var(--brand-soft); border: 2px solid var(--brand-1); }
+.unavailable { filter: grayscale(1); color: var(--muted); background: var(--bg); }
+.unavailable .pick-name, .unavailable .credit-value, .unavailable .numeric { color: var(--muted); }
+.unavailable .cta, .unavailable .pick-cta { background: #777; color: #fff; cursor: not-allowed; }
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.lang-switch .nav-link { min-height: 34px; padding: 4px 8px; font-size: 13px; border-radius: 4px; white-space: nowrap; }
+.lang-switch .nav-link[aria-current="page"] { background: var(--navy); color: #fff; font-weight: 700; }
+html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); color: var(--bg); }
+@media (max-width: 480px) {
+  .pick-row { grid-template-columns: 18px minmax(0, 1fr); grid-template-areas: "rank info" "rank credit" "rank cta"; gap: 10px 12px; }
+  .pick-credit { display: flex; flex-wrap: wrap; align-items: baseline; justify-items: start; text-align: left; gap: 4px 10px; }
+}
+@media(max-width: 600px) { .topbar-inner { gap: 8px; flex-wrap: wrap; padding-block: 12px; } .topbar-right { gap: 10px; } }
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index-en.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#20344a"/><path d="M8 11h10M8 16h7M8 21h5" stroke="#fffefa" stroke-width="2" stroke-linecap="round"/><path d="m20 12-4 10h5l4-10z" fill="#ed9c72"/></svg>
+      AI Relay Directory
+    </a>
+    <div class="topbar-right">
+      <a class="nav-link" href="index-en.html">← Back to directory</a>
+      <div class="lang-switch" role="group" aria-label="Language"><a class="nav-link" href="what-is-ai-relay.html" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a><a class="nav-link" href="what-is-ai-relay-en.html" lang="en" hreflang="en" aria-current="page" title="English">EN</a><a class="nav-link" href="what-is-ai-relay-ru.html" lang="ru" hreflang="ru" title="Русский">RU</a></div>
+      <a class="nav-link desktop-nav" href="https://github.com/jliushi" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap guide-body">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index-en.html">AI Relay Directory</a><span aria-hidden="true"> / </span><span aria-current="page">What Is an AI Relay?</span></nav>
+      <p class="eyebrow">Explainer</p>
+      <h1 class="hero-title">What Is an AI Relay? Differences vs Official API &amp; Safety Risks</h1>
+      <p class="article-meta">By <a href="https://github.com/jliushi">jliushi</a> · Published <time datetime="2026-09-28">2026-09-28</time> · Updated <time datetime="2026-12-20">2026-12-20</time></p>
+      <p class="hero-lead">This short guide explains what third-party AI relays are, how they compare to official APIs, and what risks matter before you send code through them. Looking for setup commands? Open the setup guide instead. <a href="index-en.html#stations">View directory →</a></p>
+      <nav class="article-toc" aria-label="Contents"><p class="block-head">Contents</p><ol><li><a href="#section-1">What is an AI API relay?</a></li><li><a href="#section-2">Relay vs official API vs mirror</a></li><li><a href="#section-3">How long do free credits last, and are relays safe?</a></li><li><a href="#section-4">How to judge a relay before using it</a></li></ol></nav>
+    </div>
+  </section>
+  <section class="pick-band">
+    <div class="wrap guide-body">
+      <section class="guide-sec" id="section-1">
+        <h2 class="h2">What is an AI API relay?</h2>
+        <p class="guide-p">An AI relay is a third-party gateway that receives requests from your coding tool, forwards them to upstream LLM APIs (such as Claude or GPT), and returns the response. Operators commonly offer free starter balances or daily check-in credits without needing overseas payment cards.</p>
+        <p class="guide-p">Because it is not an official provider channel, the operator controls available models, rate limits, credit rules, and service longevity. Shutdowns and sudden rule changes are common.</p>
+      </section>
+      <section class="guide-sec" id="section-2">
+        <h2 class="h2">Relay vs official API vs mirror</h2>
+        <p class="guide-p">Official APIs connect straight to the model vendor with official pricing, published data policies, and higher reliability. A mirror typically reverse-proxies the official endpoint to solve connectivity while keeping official billing. A relay adds its own account system, credit balance, and routing layer.</p>
+      </section>
+      <section class="guide-sec" id="section-3">
+        <h2 class="h2">How long do free credits last, and are relays safe?</h2>
+        <p class="guide-p">Credits are metered by tokens. Long-context sessions in Claude Code can consume tens of dollars in a few days; daily check-ins help extend light personal use.</p>
+        <p class="guide-p">Security rule of thumb: assume every relay operator can inspect your prompts and code. Never send confidential repositories, API secrets, passwords, or customer data through third-party relays.</p>
+      </section>
+      <section class="guide-sec" id="section-4">
+        <h2 class="h2">How to judge a relay before using it</h2>
+        <ul class="pick-list">
+          <li>Clear rules for signup, daily check-in, and supported clients rather than vague rumors.</li>
+          <li>Verify recent availability checks instead of trusting outdated posts.</li>
+          <li>Read the station&#39;s terms—some free relays explicitly permit training on authorized requests.</li>
+          <li>Never rely on a single relay as your only path; keep alternatives ready.</li>
+        </ul>
+      </section>
+      <p class="guide-p" style="margin-top:28px">Ready to try one? Browse the <a href="index-en.html#stations">relay directory</a> and follow the <a href="guide-en.html">setup guide</a>. Always keep a backup endpoint or official free tier handy.</p>
+      <nav class="related-pages" aria-label="Related reading"><h2 class="h2">Related reading</h2><ul class="pick-list"><li><a href="guide-en.html">Claude Code &amp; Codex Relay Setup Guide: API Key, Base URL &amp; Fixes</a></li><li><a href="troubleshooting-en.html">Claude Code &amp; Codex Relay Troubleshooting: 401, 403, 404, 429 &amp; 400</a></li></ul></nav>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Public information and test records without guarantees. Source on <a href="https://github.com/jliushi/ai-relay" target="_blank" rel="noopener">GitHub</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

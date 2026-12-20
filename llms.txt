@@ -5,9 +5,12 @@
 页面地址：https://jliushi.github.io/ai-relay/
 配置教程：https://jliushi.github.io/ai-relay/guide.html
 公益站是什么（科普）：https://jliushi.github.io/ai-relay/what-is-ai-relay.html
-英文版：https://jliushi.github.io/ai-relay/index-en.html
-俄文版：https://jliushi.github.io/ai-relay/index-ru.html
+常见报错排查：https://jliushi.github.io/ai-relay/troubleshooting.html
+英文版：https://jliushi.github.io/ai-relay/index-en.html（教程 https://jliushi.github.io/ai-relay/guide-en.html / 科普 https://jliushi.github.io/ai-relay/what-is-ai-relay-en.html / 排查 https://jliushi.github.io/ai-relay/troubleshooting-en.html）
+俄文版：https://jliushi.github.io/ai-relay/index-ru.html（教程 https://jliushi.github.io/ai-relay/guide-ru.html / 科普 https://jliushi.github.io/ai-relay/what-is-ai-relay-ru.html / 排查 https://jliushi.github.io/ai-relay/troubleshooting-ru.html）
+自动连通性检测 JSON：https://jliushi.github.io/ai-relay/status.json
 最近更新：2026-12-20
+最近连通检测：2026-12-20
 
 ## 收录标准与免责
 
@@ -22,13 +25,13 @@
 
 ## 站点清单（共 5 个）
 
-| 站点 | 域名 | 额度与签到 | 记录中的模型 | 注册条件 | 更新日期 |
-| --- | --- | --- | --- | --- | --- |
-| AgentRouter | agentrouter.org | 注册即得 $100 额度 | gpt-6-astra, opus 5.5, deepseek v4.1 flash | 用 2026 年前注册的 GitHub 老账号 | 2026-12-20 |
-| ChatflowsAI | ai.chatflowsai.com | 注册送 $200 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra, GPT-6 Astra | 注册即可用 | 2026-12-20 |
-| OmniAI | sub.omniai.cc | 注册送 $1000 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra, GPT-6.2 Astra | 注册即可用 | 2026-12-20 |
-| 12ZX API | api.12zx.net | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra | 注册即可用（需邮箱验证） | 2026-12-20 |
-| OpenMinds | openminds.one | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra | 注册即可用（需常用邮箱验证） | 2026-12-20 |
+| 站点 | 域名 | 额度与签到 | 记录中的模型 | 注册条件 | 连通检测 | 更新日期 |
+| --- | --- | --- | --- | --- | --- | --- |
+| AgentRouter | agentrouter.org | 注册即得 $100 额度 | gpt-6-astra, opus 5.5, deepseek v4.1 flash | 用 2026 年前注册的 GitHub 老账号 | HTTP 200 · 1979 ms (2026-12-20) | 2026-12-20 |
+| ChatflowsAI | ai.chatflowsai.com | 注册送 $200 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra, GPT-6 Astra | 注册即可用 | HTTP 200 · 1930 ms (2026-12-20) | 2026-12-20 |
+| OmniAI | sub.omniai.cc | 注册送 $1000 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra, GPT-6.2 Astra | 注册即可用 | HTTP 200 · 956 ms (2026-12-20) | 2026-12-20 |
+| 12ZX API | api.12zx.net | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra | 注册即可用（需邮箱验证） | HTTP 200 · 1737 ms (2026-12-20) | 2026-12-20 |
+| OpenMinds | openminds.one | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra | 注册即可用（需常用邮箱验证） | HTTP 200 · 1388 ms (2026-12-20) | 2026-12-20 |
 
 ### AgentRouter 公益站
 
@@ -43,6 +46,7 @@
 - 实测：用 2026 年之前注册的 GitHub 老账号注册通过。
 - 实测日期：2026-10-10
 - 更新日期：2026-12-20
+- 连通检测：HTTP 200 · 1979 ms（2026-12-20）
 - 须知：不需要加群，注册完就能用；使用 GitHub 账号注册
 - 使用提示：拉取模型列表可能失败。取不到就从站点的模型列表里复制原始字符串手填，大小写和连字符别自己改。；每日签到需要重新登录一次，可领 25 额度。
 
@@ -54,6 +58,7 @@
 - 注册赠额：注册送 $200 · 完全公益，每天签到送 $100 额度
 - 记录中的模型：GPT-6.1 Sol、GPT-6.3 Astra、GPT-6 Astra
 - 更新日期：2026-12-20
+- 连通检测：HTTP 200 · 1930 ms · 开放注册（2026-12-20）
 - 须知：完全公益；每天签到送 $100 额度；支持 Linux.do / Telegram 登录
 
 ### OmniAI 公益站
@@ -64,6 +69,7 @@
 - 注册赠额：注册送 $1000 · 完全公益，每天签到送 $100 额度
 - 记录中的模型：GPT-6.1 Sol、GPT-6.3 Astra、GPT-6.2 Astra
 - 更新日期：2026-12-20
+- 连通检测：HTTP 200 · 956 ms · 开放注册（2026-12-20）
 - 须知：完全公益；每天签到送 $100 额度
 
 ### 12ZX API 公益站
@@ -74,6 +80,7 @@
 - 注册赠额：完全公益，每天签到送 $100 额度
 - 记录中的模型：GPT-6.1 Sol、GPT-6.3 Astra
 - 更新日期：2026-12-20
+- 连通检测：HTTP 200 · 1737 ms · 开放注册（2026-12-20）
 - 须知：完全公益；每天签到送 $100 额度；需邮箱验证和人机验证
 
 ### OpenMinds 公益站
@@ -84,6 +91,7 @@
 - 注册赠额：完全公益，每天签到送 $100 额度
 - 记录中的模型：GPT-6.1 Sol、GPT-6.3 Astra
 - 更新日期：2026-12-20
+- 连通检测：HTTP 200 · 1388 ms · 开放注册（2026-12-20）
 - 须知：完全公益；每天签到送 $100 额度；需常用邮箱验证和人机验证；站点协议允许将授权的请求与结果用于模型训练及商业化，请勿提交敏感内容
 - 使用提示：接口地址为 https://openminds.one/v1；会话上下文上限 32 万 token，站内提供 Codex 自动压缩教程。
 
@@ -199,13 +207,12 @@ Claude Code 里环境变量的优先级高于订阅登录，所以只要设了 A
 
 ## English Summary
 
-AI Relay Directory compares free API credits, daily check-in bonuses, model coverage, and signup rules for third-party relays used with Claude Code and Codex.
+AI Relay Directory compares free API credits, daily check-in bonuses, model coverage, signup rules, and weekly automated health checks for third-party relays used with Claude Code and Codex.
 
-- Chinese (default): https://jliushi.github.io/ai-relay/
-- English: https://jliushi.github.io/ai-relay/index-en.html
-- Russian: https://jliushi.github.io/ai-relay/index-ru.html
-- Setup guide (Chinese): https://jliushi.github.io/ai-relay/guide.html
-- Concept explainer (Chinese): https://jliushi.github.io/ai-relay/what-is-ai-relay.html
+- Chinese (default): https://jliushi.github.io/ai-relay/ | Setup: https://jliushi.github.io/ai-relay/guide.html | Explainer: https://jliushi.github.io/ai-relay/what-is-ai-relay.html | Troubleshooting: https://jliushi.github.io/ai-relay/troubleshooting.html
+- English: https://jliushi.github.io/ai-relay/index-en.html | Setup: https://jliushi.github.io/ai-relay/guide-en.html | Explainer: https://jliushi.github.io/ai-relay/what-is-ai-relay-en.html | Troubleshooting: https://jliushi.github.io/ai-relay/troubleshooting-en.html
+- Russian: https://jliushi.github.io/ai-relay/index-ru.html | Setup: https://jliushi.github.io/ai-relay/guide-ru.html | Explainer: https://jliushi.github.io/ai-relay/what-is-ai-relay-ru.html | Troubleshooting: https://jliushi.github.io/ai-relay/troubleshooting-ru.html
+- Health check JSON: https://jliushi.github.io/ai-relay/status.json
 - Updated: 2026-12-20
 
 Key facts:
@@ -217,10 +224,13 @@ Key facts:
 
 ## Краткое описание (RU)
 
-Каталог бесплатных AI-прокси (шлюзов API) для Claude Code и Codex: бонусы при регистрации, ежедневный чек-ин ($100), модели GPT-6.1 Sol / GPT-6.3 Astra и условия регистрации.
+Каталог бесплатных AI-прокси (шлюзов API) для Claude Code и Codex: бонусы при регистрации, ежедневный чек-ин ($100), модели GPT-6.1 Sol / GPT-6.3 Astra, условия регистрации и еженедельная автоматическая проверка доступности.
 
 - Китайская версия (основная): https://jliushi.github.io/ai-relay/
 - Английская версия: https://jliushi.github.io/ai-relay/index-en.html
 - Русская версия: https://jliushi.github.io/ai-relay/index-ru.html
-- Инструкция по настройке (кит.): https://jliushi.github.io/ai-relay/guide.html
+- Инструкция по настройке (RU): https://jliushi.github.io/ai-relay/guide-ru.html
+- Что такое AI-прокси (RU): https://jliushi.github.io/ai-relay/what-is-ai-relay-ru.html
+- Разбор ошибок 401/403/404/429/400 (RU): https://jliushi.github.io/ai-relay/troubleshooting-ru.html
+- JSON проверки доступности: https://jliushi.github.io/ai-relay/status.json
 - Дата обновления: 2026-12-20

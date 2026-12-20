@@ -501,7 +501,7 @@ html.dark .cta { color: #1b1410; }
 .comparison-hint { display: none; margin-top: 15px; font-size: 12px; color: var(--muted); }
 .relay-compare { margin: 0 0 24px; }
 .relay-compare .comparison-scroll { margin-top: 8px; }
-.relay-compare .comparison-table { min-width: 720px; }
+.relay-compare .comparison-table { min-width: 860px; }
 .relay-compare .comparison-table th[scope="row"] { width: 16%; white-space: nowrap; }
 .relay-compare .comparison-table td { width: auto; }
 .relay-compare .comparison-table td code, .relay-compare .comparison-table td time { white-space: nowrap; }
@@ -675,13 +675,13 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
         <div class="comparison-scroll" role="region" aria-label="站点快速对照表，可横向滚动" tabindex="0">
           <table class="comparison-table">
             <caption>各公益站额度、模型、注册条件与更新日期对照</caption>
-            <thead><tr><th scope="col">站点</th><th scope="col">域名</th><th scope="col">额度与签到</th><th scope="col">记录中的模型</th><th scope="col">注册条件</th><th scope="col">更新日期</th></tr></thead>
+            <thead><tr><th scope="col">站点</th><th scope="col">域名</th><th scope="col">额度与签到</th><th scope="col">记录中的模型</th><th scope="col">注册条件</th><th scope="col">连通检测</th><th scope="col">更新日期</th></tr></thead>
             <tbody>
-          <tr><th scope="row"><a href="#relay-agentrouter">AgentRouter</a></th><td><code>agentrouter.org</code></td><td>注册即得 $100 额度</td><td>gpt-6-astra、opus 5.5、deepseek v4.1 flash</td><td>用 2026 年前注册的 GitHub 老账号</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
-          <tr><th scope="row"><a href="#relay-chatflowsai">ChatflowsAI</a></th><td><code>ai.chatflowsai.com</code></td><td>注册送 $200 · 完全公益，每天签到送 $100 额度</td><td>GPT-6.1 Sol、GPT-6.3 Astra、GPT-6 Astra</td><td>注册即可用</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
-          <tr><th scope="row"><a href="#relay-omniai">OmniAI</a></th><td><code>sub.omniai.cc</code></td><td>注册送 $1000 · 完全公益，每天签到送 $100 额度</td><td>GPT-6.1 Sol、GPT-6.3 Astra、GPT-6.2 Astra</td><td>注册即可用</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
-          <tr><th scope="row"><a href="#relay-12zx">12ZX API</a></th><td><code>api.12zx.net</code></td><td>完全公益，每天签到送 $100 额度</td><td>GPT-6.1 Sol、GPT-6.3 Astra</td><td>注册即可用（需邮箱验证）</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
-          <tr><th scope="row"><a href="#relay-openminds">OpenMinds</a></th><td><code>openminds.one</code></td><td>完全公益，每天签到送 $100 额度</td><td>GPT-6.1 Sol、GPT-6.3 Astra</td><td>注册即可用（需常用邮箱验证）</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+          <tr><th scope="row"><a href="#relay-agentrouter">AgentRouter</a></th><td><code>agentrouter.org</code></td><td>注册即得 $100 额度</td><td>gpt-6-astra、opus 5.5、deepseek v4.1 flash</td><td>用 2026 年前注册的 GitHub 老账号</td><td>HTTP 200 · 1979 ms（2026-12-20）</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+          <tr><th scope="row"><a href="#relay-chatflowsai">ChatflowsAI</a></th><td><code>ai.chatflowsai.com</code></td><td>注册送 $200 · 完全公益，每天签到送 $100 额度</td><td>GPT-6.1 Sol、GPT-6.3 Astra、GPT-6 Astra</td><td>注册即可用</td><td>HTTP 200 · 1930 ms · 开放注册（2026-12-20）</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+          <tr><th scope="row"><a href="#relay-omniai">OmniAI</a></th><td><code>sub.omniai.cc</code></td><td>注册送 $1000 · 完全公益，每天签到送 $100 额度</td><td>GPT-6.1 Sol、GPT-6.3 Astra、GPT-6.2 Astra</td><td>注册即可用</td><td>HTTP 200 · 956 ms · 开放注册（2026-12-20）</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+          <tr><th scope="row"><a href="#relay-12zx">12ZX API</a></th><td><code>api.12zx.net</code></td><td>完全公益，每天签到送 $100 额度</td><td>GPT-6.1 Sol、GPT-6.3 Astra</td><td>注册即可用（需邮箱验证）</td><td>HTTP 200 · 1737 ms · 开放注册（2026-12-20）</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+          <tr><th scope="row"><a href="#relay-openminds">OpenMinds</a></th><td><code>openminds.one</code></td><td>完全公益，每天签到送 $100 额度</td><td>GPT-6.1 Sol、GPT-6.3 Astra</td><td>注册即可用（需常用邮箱验证）</td><td>HTTP 200 · 1388 ms · 开放注册（2026-12-20）</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
             </tbody>
           </table>
         </div>
@@ -705,7 +705,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
 <ul class="list"><li>拉取模型列表可能失败。取不到就从站点的模型列表里复制原始字符串手填，大小写和连字符别自己改。</li><li>每日签到需要重新登录一次，可领 25 额度。</li></ul>
             <details class="card-details"><summary>邀请规则与实测记录</summary><p>每邀请一位新用户：新用户获得 $50 额度，邀请人获得 $100 额度。</p><p class="tested">实测记录：用 2026 年之前注册的 GitHub 老账号注册通过。（实测日期：2026-10-10）</p></details>
           </div>
-          <footer class="foot"><div class="card-footer-row"><p class="meta">更新于 <time datetime="2026-12-20">2026-12-20</time><br>邀请链接 · 注册可能给邀请人带来额度</p><a class="cta" href="https://agentrouter.org/register?aff=76NE" target="_blank" rel="noopener nofollow sponsored" aria-label="AgentRouter 公益站：通过邀请链接注册（新窗口）" data-umami-event="register" data-umami-event-site="agentrouter" data-umami-event-place="card">领 $100 · 注册 AgentRouter <span aria-hidden="true">↗</span></a></div></footer>
+          <footer class="foot"><div class="card-footer-row"><p class="meta">更新于 <time datetime="2026-12-20">2026-12-20</time><br>连通检测：HTTP 200 · 1979 ms（2026-12-20）<br>邀请链接 · 注册可能给邀请人带来额度</p><a class="cta" href="https://agentrouter.org/register?aff=76NE" target="_blank" rel="noopener nofollow sponsored" aria-label="AgentRouter 公益站：通过邀请链接注册（新窗口）" data-umami-event="register" data-umami-event-site="agentrouter" data-umami-event-place="card">领 $100 · 注册 AgentRouter <span aria-hidden="true">↗</span></a></div></footer>
         </li>
         <li class="card" id="relay-chatflowsai" data-verified="" data-models="[&quot;GPT-6.1 Sol&quot;,&quot;GPT-6.3 Astra&quot;,&quot;GPT-6 Astra&quot;]">
           <div class="card-main">
@@ -718,7 +718,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
 <div class="restrictions"><p class="block-head">使用条件与限制</p><ul class="list"><li>完全公益</li><li>每天签到送 $100 额度</li><li>支持 Linux.do / Telegram 登录</li></ul></div>
 
           </div>
-          <footer class="foot"><div class="card-footer-row"><p class="meta">更新于 <time datetime="2026-12-20">2026-12-20</time><br>邀请链接 · 注册可能给邀请人带来额度</p><a class="cta" href="https://ai.chatflowsai.com/register?aff=L9M8N99X747D" target="_blank" rel="noopener nofollow sponsored" aria-label="ChatflowsAI 公益站：通过邀请链接注册（新窗口）" data-umami-event="register" data-umami-event-site="chatflowsai" data-umami-event-place="card">领 $200 · 注册 ChatflowsAI <span aria-hidden="true">↗</span></a></div></footer>
+          <footer class="foot"><div class="card-footer-row"><p class="meta">更新于 <time datetime="2026-12-20">2026-12-20</time><br>连通检测：HTTP 200 · 1930 ms · 开放注册（2026-12-20）<br>邀请链接 · 注册可能给邀请人带来额度</p><a class="cta" href="https://ai.chatflowsai.com/register?aff=L9M8N99X747D" target="_blank" rel="noopener nofollow sponsored" aria-label="ChatflowsAI 公益站：通过邀请链接注册（新窗口）" data-umami-event="register" data-umami-event-site="chatflowsai" data-umami-event-place="card">领 $200 · 注册 ChatflowsAI <span aria-hidden="true">↗</span></a></div></footer>
         </li>
         <li class="card" id="relay-omniai" data-verified="" data-models="[&quot;GPT-6.1 Sol&quot;,&quot;GPT-6.3 Astra&quot;,&quot;GPT-6.2 Astra&quot;]">
           <div class="card-main">
@@ -731,7 +731,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
 <div class="restrictions"><p class="block-head">使用条件与限制</p><ul class="list"><li>完全公益</li><li>每天签到送 $100 额度</li></ul></div>
 
           </div>
-          <footer class="foot"><div class="card-footer-row"><p class="meta">更新于 <time datetime="2026-12-20">2026-12-20</time><br>邀请链接 · 注册可能给邀请人带来额度</p><a class="cta" href="https://sub.omniai.cc/register?aff=203500591097" target="_blank" rel="noopener nofollow sponsored" aria-label="OmniAI 公益站：通过邀请链接注册（新窗口）" data-umami-event="register" data-umami-event-site="omniai" data-umami-event-place="card">领 $1000 · 注册 OmniAI <span aria-hidden="true">↗</span></a></div></footer>
+          <footer class="foot"><div class="card-footer-row"><p class="meta">更新于 <time datetime="2026-12-20">2026-12-20</time><br>连通检测：HTTP 200 · 956 ms · 开放注册（2026-12-20）<br>邀请链接 · 注册可能给邀请人带来额度</p><a class="cta" href="https://sub.omniai.cc/register?aff=203500591097" target="_blank" rel="noopener nofollow sponsored" aria-label="OmniAI 公益站：通过邀请链接注册（新窗口）" data-umami-event="register" data-umami-event-site="omniai" data-umami-event-place="card">领 $1000 · 注册 OmniAI <span aria-hidden="true">↗</span></a></div></footer>
         </li>
         <li class="card" id="relay-12zx" data-verified="" data-models="[&quot;GPT-6.1 Sol&quot;,&quot;GPT-6.3 Astra&quot;]">
           <div class="card-main">
@@ -744,7 +744,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
 <div class="restrictions"><p class="block-head">使用条件与限制</p><ul class="list"><li>完全公益</li><li>每天签到送 $100 额度</li><li>需邮箱验证和人机验证</li></ul></div>
 
           </div>
-          <footer class="foot"><div class="card-footer-row"><p class="meta">更新于 <time datetime="2026-12-20">2026-12-20</time><br>邀请链接 · 注册可能给邀请人带来额度</p><a class="cta" href="https://api.12zx.net/register?ref=JP9ULFXC" target="_blank" rel="noopener nofollow sponsored" aria-label="12ZX API 公益站：通过邀请链接注册（新窗口）" data-umami-event="register" data-umami-event-site="12zx" data-umami-event-place="card">注册 12ZX API <span aria-hidden="true">↗</span></a></div></footer>
+          <footer class="foot"><div class="card-footer-row"><p class="meta">更新于 <time datetime="2026-12-20">2026-12-20</time><br>连通检测：HTTP 200 · 1737 ms · 开放注册（2026-12-20）<br>邀请链接 · 注册可能给邀请人带来额度</p><a class="cta" href="https://api.12zx.net/register?ref=JP9ULFXC" target="_blank" rel="noopener nofollow sponsored" aria-label="12ZX API 公益站：通过邀请链接注册（新窗口）" data-umami-event="register" data-umami-event-site="12zx" data-umami-event-place="card">注册 12ZX API <span aria-hidden="true">↗</span></a></div></footer>
         </li>
         <li class="card" id="relay-openminds" data-verified="" data-models="[&quot;GPT-6.1 Sol&quot;,&quot;GPT-6.3 Astra&quot;]">
           <div class="card-main">
@@ -758,7 +758,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
 <ul class="list"><li>接口地址为 https://openminds.one/v1；会话上下文上限 32 万 token，站内提供 Codex 自动压缩教程。</li></ul>
 
           </div>
-          <footer class="foot"><div class="card-footer-row"><p class="meta">更新于 <time datetime="2026-12-20">2026-12-20</time><br>邀请链接 · 注册可能给邀请人带来额度</p><a class="cta" href="https://openminds.one/register?aff=U79KLQTCUU5Z" target="_blank" rel="noopener nofollow sponsored" aria-label="OpenMinds 公益站：通过邀请链接注册（新窗口）" data-umami-event="register" data-umami-event-site="openminds" data-umami-event-place="card">注册 OpenMinds <span aria-hidden="true">↗</span></a></div></footer>
+          <footer class="foot"><div class="card-footer-row"><p class="meta">更新于 <time datetime="2026-12-20">2026-12-20</time><br>连通检测：HTTP 200 · 1388 ms · 开放注册（2026-12-20）<br>邀请链接 · 注册可能给邀请人带来额度</p><a class="cta" href="https://openminds.one/register?aff=U79KLQTCUU5Z" target="_blank" rel="noopener nofollow sponsored" aria-label="OpenMinds 公益站：通过邀请链接注册（新窗口）" data-umami-event="register" data-umami-event-site="openminds" data-umami-event-place="card">注册 OpenMinds <span aria-hidden="true">↗</span></a></div></footer>
         </li>
       </ul>
       <div class="empty-state" id="empty-state" hidden><h3>没有匹配的站点</h3><p>试试站点名称、模型名，或清除筛选查看全部记录。</p><button type="button" class="filter-reset" id="clear-filters">清除筛选</button></div>
@@ -807,7 +807,7 @@ wire_api = &quot;chat&quot;</code></pre>
         <li>401 / 403 通常是 key 写错或额度用完，429 是站点在限流 —— 后者换一个站就好，别反复重试。</li>
         <li>key 不要写进仓库，也不要写进会被提交的配置文件。用环境变量，或者站点支持的话用系统钥匙串。</li>
       </ul>
-      <p class="read-more">需要从注册到报错排查的完整步骤？<a href="guide.html">打开配置教程 →</a></p>
+      <p class="read-more">需要从注册到报错排查的完整步骤？<a href="guide.html">打开配置教程 →</a> · <a href="troubleshooting.html">常见报错排查 →</a></p>
     </div>
   </section>
   <section class="faq-band" id="faq" aria-labelledby="faq-title">
@@ -920,7 +920,7 @@ wire_api = &quot;chat&quot;</code></pre>
   </section>
 </main>
 <footer class="site-foot">
-  <div class="wrap"><div class="footer-top"><strong>AI 公益站清单 · 独立整理</strong><nav class="foot-nav" aria-label="页脚导航"><a href="what-is-ai-relay.html">公益站是什么</a><a href="guide.html">配置教程</a><a href="https://github.com/jliushi" target="_blank" rel="noopener">联系作者 ↗</a><a href="https://github.com/jliushi/ai-relay" target="_blank" rel="noopener">GitHub 源码 ↗</a></nav></div><p>本页仅汇总公开信息与个人实测结果，不代表任何形式的担保或推荐承诺。部分注册链接含邀请参数，注册可能给邀请人带来额度；已在相应卡片标注。</p></div>
+  <div class="wrap"><div class="footer-top"><strong>AI 公益站清单 · 独立整理</strong><nav class="foot-nav" aria-label="页脚导航"><a href="what-is-ai-relay.html">公益站是什么</a><a href="guide.html">配置教程</a><a href="troubleshooting.html">报错排查</a><a href="https://github.com/jliushi" target="_blank" rel="noopener">联系作者 ↗</a><a href="https://github.com/jliushi/ai-relay" target="_blank" rel="noopener">GitHub 源码 ↗</a></nav></div><p>本页仅汇总公开信息与个人实测结果，不代表任何形式的担保或推荐承诺。部分注册链接含邀请参数，注册可能给邀请人带来额度；已在相应卡片标注。</p></div>
 </footer>
 <script>
 // Progressive enhancement: cards and all content remain readable without JavaScript.

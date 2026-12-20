@@ -494,7 +494,7 @@ html.dark .cta { color: #1b1410; }
 .comparison-hint { display: none; margin-top: 15px; font-size: 12px; color: var(--muted); }
 .relay-compare { margin: 0 0 24px; }
 .relay-compare .comparison-scroll { margin-top: 8px; }
-.relay-compare .comparison-table { min-width: 720px; }
+.relay-compare .comparison-table { min-width: 860px; }
 .relay-compare .comparison-table th[scope="row"] { width: 16%; white-space: nowrap; }
 .relay-compare .comparison-table td { width: auto; }
 .relay-compare .comparison-table td code, .relay-compare .comparison-table td time { white-space: nowrap; }
@@ -575,7 +575,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
       <a class="nav-link desktop-nav" href="#pick">Stations</a>
       <a class="nav-link desktop-nav" href="#setup">Quick start</a>
       <a class="nav-link desktop-nav" href="#faq">FAQ</a>
-      <a class="nav-link" href="guide.html">Setup guide (中文)</a>
+      <a class="nav-link" href="guide-en.html">Setup guide</a>
       <div class="lang-switch" role="group" aria-label="Language"><a class="nav-link" href="./" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a><a class="nav-link" href="index-en.html" lang="en" hreflang="en" aria-current="page" title="English">EN</a><a class="nav-link" href="index-ru.html" lang="ru" hreflang="ru" title="Русский">RU</a></div>
       <button class="theme-btn" type="button" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" hidden><span aria-hidden="true">◐</span></button>
     </nav>
@@ -656,7 +656,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
           <li><span class="step-n">2</span><div><strong>Create a key under Tokens in the dashboard</strong><small>Also copy the station&#39;s API endpoint (Base URL).</small></div></li>
           <li><span class="step-n">3</span><div><strong>Set two environment variables, then run <code>claude</code></strong><small><code>ANTHROPIC_BASE_URL</code> + <code>ANTHROPIC_AUTH_TOKEN</code>; for Codex, edit config.toml.</small></div></li>
         </ol>
-        <div class="hero-actions"><a class="btn btn-primary" href="#setup">Copy setup <span aria-hidden="true">↓</span></a><a class="btn" href="what-is-ai-relay.html">What is an AI relay? (中文)</a></div>
+        <div class="hero-actions"><a class="btn btn-primary" href="#setup">Copy setup <span aria-hidden="true">↓</span></a><a class="btn" href="what-is-ai-relay-en.html">What is an AI relay?</a></div>
       </div>
     </div>
   </section>
@@ -668,13 +668,13 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
         <div class="comparison-scroll" role="region" aria-label="Quick comparison table (horizontally scrollable)" tabindex="0">
           <table class="comparison-table">
             <caption>Credits, models, signup requirements, and update dates across listed relays</caption>
-            <thead><tr><th scope="col">Station</th><th scope="col">Host</th><th scope="col">Credits &amp; check-in</th><th scope="col">Recorded models</th><th scope="col">Signup requirements</th><th scope="col">Updated</th></tr></thead>
+            <thead><tr><th scope="col">Station</th><th scope="col">Host</th><th scope="col">Credits &amp; check-in</th><th scope="col">Recorded models</th><th scope="col">Signup requirements</th><th scope="col">Health check</th><th scope="col">Updated</th></tr></thead>
             <tbody>
-          <tr><th scope="row"><a href="#relay-agentrouter">AgentRouter</a></th><td><code>agentrouter.org</code></td><td>$100 signup credit</td><td>gpt-6-astra、opus 5.5、deepseek v4.1 flash</td><td>GitHub account created before 2026</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
-          <tr><th scope="row"><a href="#relay-chatflowsai">ChatflowsAI</a></th><td><code>ai.chatflowsai.com</code></td><td>$200 signup credit · Free community relay, $100 daily check-in credit</td><td>GPT-6.1 Sol、GPT-6.3 Astra、GPT-6 Astra</td><td>No special signup requirements</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
-          <tr><th scope="row"><a href="#relay-omniai">OmniAI</a></th><td><code>sub.omniai.cc</code></td><td>$1,000 signup credit · Free community relay, $100 daily check-in credit</td><td>GPT-6.1 Sol、GPT-6.3 Astra、GPT-6.2 Astra</td><td>No special signup requirements</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
-          <tr><th scope="row"><a href="#relay-12zx">12ZX API</a></th><td><code>api.12zx.net</code></td><td>Free community relay · $100 daily check-in credit</td><td>GPT-6.1 Sol、GPT-6.3 Astra</td><td>Open registration (email verification required)</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
-          <tr><th scope="row"><a href="#relay-openminds">OpenMinds</a></th><td><code>openminds.one</code></td><td>Free community relay · $100 daily check-in credit</td><td>GPT-6.1 Sol、GPT-6.3 Astra</td><td>Open registration (common email verification required)</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+          <tr><th scope="row"><a href="#relay-agentrouter">AgentRouter</a></th><td><code>agentrouter.org</code></td><td>$100 signup credit</td><td>gpt-6-astra、opus 5.5、deepseek v4.1 flash</td><td>GitHub account created before 2026</td><td>HTTP 200 · 1979 ms (2026-12-20)</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+          <tr><th scope="row"><a href="#relay-chatflowsai">ChatflowsAI</a></th><td><code>ai.chatflowsai.com</code></td><td>$200 signup credit · Free community relay, $100 daily check-in credit</td><td>GPT-6.1 Sol、GPT-6.3 Astra、GPT-6 Astra</td><td>No special signup requirements</td><td>HTTP 200 · 1930 ms · open signup (2026-12-20)</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+          <tr><th scope="row"><a href="#relay-omniai">OmniAI</a></th><td><code>sub.omniai.cc</code></td><td>$1,000 signup credit · Free community relay, $100 daily check-in credit</td><td>GPT-6.1 Sol、GPT-6.3 Astra、GPT-6.2 Astra</td><td>No special signup requirements</td><td>HTTP 200 · 956 ms · open signup (2026-12-20)</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+          <tr><th scope="row"><a href="#relay-12zx">12ZX API</a></th><td><code>api.12zx.net</code></td><td>Free community relay · $100 daily check-in credit</td><td>GPT-6.1 Sol、GPT-6.3 Astra</td><td>Open registration (email verification required)</td><td>HTTP 200 · 1737 ms · open signup (2026-12-20)</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+          <tr><th scope="row"><a href="#relay-openminds">OpenMinds</a></th><td><code>openminds.one</code></td><td>Free community relay · $100 daily check-in credit</td><td>GPT-6.1 Sol、GPT-6.3 Astra</td><td>Open registration (common email verification required)</td><td>HTTP 200 · 1388 ms · open signup (2026-12-20)</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
             </tbody>
           </table>
         </div>
@@ -698,7 +698,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
 <ul class="list"><li>Model discovery may fail. Copy the exact model ID from the station&#39;s list, preserving case and hyphens.</li><li>Sign in again for the daily check-in to claim 25 credits.</li></ul>
             <details class="card-details"><summary>Referral rules and test records</summary><p>Each referral gives the new user $50 credit and the referrer $100 credit.</p><p class="tested">Test record: signup succeeded with a GitHub account created before 2026. (tested 2026-10-10）</p></details>
           </div>
-          <footer class="foot"><div class="card-footer-row"><p class="meta">Updated on <time datetime="2026-12-20">2026-12-20</time><br>Referral link · Registration may reward the referrer</p><a class="cta" href="https://agentrouter.org/register?aff=76NE" target="_blank" rel="noopener nofollow sponsored" aria-label="AgentRouter: register via referral link (new window)" data-umami-event="register" data-umami-event-site="agentrouter" data-umami-event-place="card">Get $100 · Register AgentRouter <span aria-hidden="true">↗</span></a></div></footer>
+          <footer class="foot"><div class="card-footer-row"><p class="meta">Updated on <time datetime="2026-12-20">2026-12-20</time><br>Health: HTTP 200 · 1979 ms (2026-12-20)<br>Referral link · Registration may reward the referrer</p><a class="cta" href="https://agentrouter.org/register?aff=76NE" target="_blank" rel="noopener nofollow sponsored" aria-label="AgentRouter: register via referral link (new window)" data-umami-event="register" data-umami-event-site="agentrouter" data-umami-event-place="card">Get $100 · Register AgentRouter <span aria-hidden="true">↗</span></a></div></footer>
         </li>
         <li class="card" id="relay-chatflowsai" data-verified="" data-models="[&quot;GPT-6.1 Sol&quot;,&quot;GPT-6.3 Astra&quot;,&quot;GPT-6 Astra&quot;]">
           <div class="card-main">
@@ -711,7 +711,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
 <div class="restrictions"><p class="block-head">Requirements and restrictions</p><ul class="list"><li>Free community relay</li><li>$100 daily check-in credit</li><li>Supports Linux.do and Telegram login</li></ul></div>
 
           </div>
-          <footer class="foot"><div class="card-footer-row"><p class="meta">Updated on <time datetime="2026-12-20">2026-12-20</time><br>Referral link · Registration may reward the referrer</p><a class="cta" href="https://ai.chatflowsai.com/register?aff=L9M8N99X747D" target="_blank" rel="noopener nofollow sponsored" aria-label="ChatflowsAI: register via referral link (new window)" data-umami-event="register" data-umami-event-site="chatflowsai" data-umami-event-place="card">Get $200 · Register ChatflowsAI <span aria-hidden="true">↗</span></a></div></footer>
+          <footer class="foot"><div class="card-footer-row"><p class="meta">Updated on <time datetime="2026-12-20">2026-12-20</time><br>Health: HTTP 200 · 1930 ms · open signup (2026-12-20)<br>Referral link · Registration may reward the referrer</p><a class="cta" href="https://ai.chatflowsai.com/register?aff=L9M8N99X747D" target="_blank" rel="noopener nofollow sponsored" aria-label="ChatflowsAI: register via referral link (new window)" data-umami-event="register" data-umami-event-site="chatflowsai" data-umami-event-place="card">Get $200 · Register ChatflowsAI <span aria-hidden="true">↗</span></a></div></footer>
         </li>
         <li class="card" id="relay-omniai" data-verified="" data-models="[&quot;GPT-6.1 Sol&quot;,&quot;GPT-6.3 Astra&quot;,&quot;GPT-6.2 Astra&quot;]">
           <div class="card-main">
@@ -724,7 +724,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
 <div class="restrictions"><p class="block-head">Requirements and restrictions</p><ul class="list"><li>Free community relay</li><li>$100 daily check-in credit</li></ul></div>
 
           </div>
-          <footer class="foot"><div class="card-footer-row"><p class="meta">Updated on <time datetime="2026-12-20">2026-12-20</time><br>Referral link · Registration may reward the referrer</p><a class="cta" href="https://sub.omniai.cc/register?aff=203500591097" target="_blank" rel="noopener nofollow sponsored" aria-label="OmniAI: register via referral link (new window)" data-umami-event="register" data-umami-event-site="omniai" data-umami-event-place="card">Get $1000 · Register OmniAI <span aria-hidden="true">↗</span></a></div></footer>
+          <footer class="foot"><div class="card-footer-row"><p class="meta">Updated on <time datetime="2026-12-20">2026-12-20</time><br>Health: HTTP 200 · 956 ms · open signup (2026-12-20)<br>Referral link · Registration may reward the referrer</p><a class="cta" href="https://sub.omniai.cc/register?aff=203500591097" target="_blank" rel="noopener nofollow sponsored" aria-label="OmniAI: register via referral link (new window)" data-umami-event="register" data-umami-event-site="omniai" data-umami-event-place="card">Get $1000 · Register OmniAI <span aria-hidden="true">↗</span></a></div></footer>
         </li>
         <li class="card" id="relay-12zx" data-verified="" data-models="[&quot;GPT-6.1 Sol&quot;,&quot;GPT-6.3 Astra&quot;]">
           <div class="card-main">
@@ -737,7 +737,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
 <div class="restrictions"><p class="block-head">Requirements and restrictions</p><ul class="list"><li>Free community relay</li><li>$100 daily check-in credit</li><li>Requires email verification and CAPTCHA</li></ul></div>
 
           </div>
-          <footer class="foot"><div class="card-footer-row"><p class="meta">Updated on <time datetime="2026-12-20">2026-12-20</time><br>Referral link · Registration may reward the referrer</p><a class="cta" href="https://api.12zx.net/register?ref=JP9ULFXC" target="_blank" rel="noopener nofollow sponsored" aria-label="12ZX API: register via referral link (new window)" data-umami-event="register" data-umami-event-site="12zx" data-umami-event-place="card">Register 12ZX API <span aria-hidden="true">↗</span></a></div></footer>
+          <footer class="foot"><div class="card-footer-row"><p class="meta">Updated on <time datetime="2026-12-20">2026-12-20</time><br>Health: HTTP 200 · 1737 ms · open signup (2026-12-20)<br>Referral link · Registration may reward the referrer</p><a class="cta" href="https://api.12zx.net/register?ref=JP9ULFXC" target="_blank" rel="noopener nofollow sponsored" aria-label="12ZX API: register via referral link (new window)" data-umami-event="register" data-umami-event-site="12zx" data-umami-event-place="card">Register 12ZX API <span aria-hidden="true">↗</span></a></div></footer>
         </li>
         <li class="card" id="relay-openminds" data-verified="" data-models="[&quot;GPT-6.1 Sol&quot;,&quot;GPT-6.3 Astra&quot;]">
           <div class="card-main">
@@ -751,7 +751,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
 <ul class="list"><li>API base URL: https://openminds.one/v1. Context limit is 320k tokens per session; a Codex auto-compaction guide is available on the site.</li></ul>
 
           </div>
-          <footer class="foot"><div class="card-footer-row"><p class="meta">Updated on <time datetime="2026-12-20">2026-12-20</time><br>Referral link · Registration may reward the referrer</p><a class="cta" href="https://openminds.one/register?aff=U79KLQTCUU5Z" target="_blank" rel="noopener nofollow sponsored" aria-label="OpenMinds: register via referral link (new window)" data-umami-event="register" data-umami-event-site="openminds" data-umami-event-place="card">Register OpenMinds <span aria-hidden="true">↗</span></a></div></footer>
+          <footer class="foot"><div class="card-footer-row"><p class="meta">Updated on <time datetime="2026-12-20">2026-12-20</time><br>Health: HTTP 200 · 1388 ms · open signup (2026-12-20)<br>Referral link · Registration may reward the referrer</p><a class="cta" href="https://openminds.one/register?aff=U79KLQTCUU5Z" target="_blank" rel="noopener nofollow sponsored" aria-label="OpenMinds: register via referral link (new window)" data-umami-event="register" data-umami-event-site="openminds" data-umami-event-place="card">Register OpenMinds <span aria-hidden="true">↗</span></a></div></footer>
         </li>
       </ul>
       <div class="empty-state" id="empty-state" hidden><h3>No matching stations</h3><p>Try a station or model name, or clear filters to see all records.</p><button type="button" class="filter-reset" id="clear-filters">Clear filters</button></div>
@@ -759,7 +759,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
   </section>
   <section class="setup-band" id="setup" aria-labelledby="setup-title">
     <div class="wrap">
-      <div class="section-head"><div><p class="section-kicker">QUICK START</p><h2 class="h2" id="setup-title">Got a key? Configure your tool</h2></div><a class="section-note" href="guide.html">Full setup guide (中文) ↗</a></div>
+      <div class="section-head"><div><p class="section-kicker">QUICK START</p><h2 class="h2" id="setup-title">Got a key? Configure your tool</h2></div><a class="section-note" href="guide-en.html">Full setup guide ↗</a></div>
       <p class="pick-lead">Point requests to the relay&#39;s endpoint. Claude Code uses environment variables; Codex uses config.toml. Minimal examples follow.</p>
       <ol class="setup-list">
         <li class="setup-step">
@@ -800,7 +800,7 @@ wire_api = &quot;chat&quot;</code></pre>
         <li>401 / 403 often indicate invalid keys or exhausted credits; 429 indicates rate limiting. Wait or use another station instead of repeatedly retrying.</li>
         <li>Never commit keys or key-containing configuration. Use environment variables or a supported system keychain.</li>
       </ul>
-      <p class="read-more">Need the complete signup and troubleshooting walkthrough?<a href="guide.html">Open the setup guide (中文) →</a></p>
+      <p class="read-more">Need the complete signup and troubleshooting walkthrough?<a href="guide-en.html">Open the setup guide →</a> · <a href="troubleshooting-en.html">Troubleshooting guide →</a></p>
     </div>
   </section>
   <section class="faq-band" id="faq" aria-labelledby="faq-title">
@@ -913,7 +913,7 @@ wire_api = &quot;chat&quot;</code></pre>
   </section>
 </main>
 <footer class="site-foot">
-  <div class="wrap"><div class="footer-top"><strong>AI Relay Directory · Independently maintained</strong><nav class="foot-nav" aria-label="Footer navigation"><a href="what-is-ai-relay.html">What is an AI relay? (中文)</a><a href="guide.html">Setup guide (中文)</a><a href="https://github.com/jliushi" target="_blank" rel="noopener">Contact author ↗</a><a href="https://github.com/jliushi/ai-relay" target="_blank" rel="noopener">Source on GitHub ↗</a></nav></div><p>This page summarizes public information and personal test records without guarantees. Some registration links include referral parameters and may reward the referrer; those links are labeled on their cards.</p></div>
+  <div class="wrap"><div class="footer-top"><strong>AI Relay Directory · Independently maintained</strong><nav class="foot-nav" aria-label="Footer navigation"><a href="what-is-ai-relay-en.html">What is an AI relay?</a><a href="guide-en.html">Setup guide</a><a href="troubleshooting-en.html">Troubleshooting</a><a href="https://github.com/jliushi" target="_blank" rel="noopener">Contact author ↗</a><a href="https://github.com/jliushi/ai-relay" target="_blank" rel="noopener">Source on GitHub ↗</a></nav></div><p>This page summarizes public information and personal test records without guarantees. Some registration links include referral parameters and may reward the referrer; those links are labeled on their cards.</p></div>
 </footer>
 <script>
 // Progressive enhancement: cards and all content remain readable without JavaScript.

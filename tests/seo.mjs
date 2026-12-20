@@ -95,7 +95,8 @@ test("search and machine summaries recommend only verified, available relays", (
 test("GEO summary, comparison table and multilingual metadata stay aligned", () => {
   const llms = read("llms.txt");
   assert.ok(llms.includes("## English Summary") && llms.includes("## Краткое описание (RU)"));
-  assert.ok(llms.includes("| 站点 | 域名 | 额度与签到 | 记录中的模型 | 注册条件 | 更新日期 |"));
+  assert.ok(llms.includes("| 站点 | 域名 | 额度与签到 | 记录中的模型 | 注册条件 | 连通检测 | 更新日期 |"));
+  assert.ok(llms.includes(`${SITE.url}status.json`), "llms.txt links health check JSON");
   for (const [name, expectedLocale, altLocales] of [
     ["index.html", "zh_CN", ["en_US", "ru_RU"]],
     ["index-en.html", "en_US", ["zh_CN", "ru_RU"]],
@@ -118,7 +119,14 @@ test("GEO summary, comparison table and multilingual metadata stay aligned", () 
 
 test("article navigation is visible and template files stay excluded", () => {
   for (const { html, url } of pages.filter((p) => !/index|\/$/.test(p.url))) {
-    for (const label of ["面包屑", "本文目录", "相关阅读"]) assert.ok(html.includes(`aria-label="${label}"`), `${url}: ${label}`);
+    const labels = /-en\.html$/.test(url)
+      ? ["Breadcrumb", "Contents", "Related reading"]
+      : /-ru\.html$/.test(url)
+        ? ["Навигационная цепочка", "Содержание", "По теме"]
+        : ["面包屑", "本文目录", "相关阅读"];
+    for (const label of labels) assert.ok(html.includes(`aria-label="${label}"`), `${url}: ${label}`);
+    for (const code of ["zh-CN", "en", "ru", "x-default"]) assert.ok(html.includes(`hreflang="${code}"`), `${url}: hreflang ${code}`);
   }
   assert.ok(read("_config.yml").includes("- template.html"), "exclude source template from Pages");
+  assert.ok(read("_config.yml").includes("- subpages.js"), "exclude subpages source from Pages");
 });
