@@ -3,6 +3,7 @@ exclude:
   - template.html
   - data.js
   - subpages.js
+  - generated-pages.js
   - en.json
   - ru.json
   - build.mjs

@@ -97,6 +97,7 @@ test("GEO summary, comparison table and multilingual metadata stay aligned", () 
   assert.ok(llms.includes("## English Summary") && llms.includes("## Краткое описание (RU)"));
   assert.ok(llms.includes("| 站点 | 域名 | 额度与签到 | 记录中的模型 | 注册条件 | 连通检测 | 更新日期 |"));
   assert.ok(llms.includes(`${SITE.url}status.json`), "llms.txt links health check JSON");
+  assert.ok(llms.includes(`${SITE.url}feed.xml`), "llms.txt links RSS feed");
   for (const [name, expectedLocale, altLocales] of [
     ["index.html", "zh_CN", ["en_US", "ru_RU"]],
     ["index-en.html", "en_US", ["zh_CN", "ru_RU"]],
@@ -104,6 +105,8 @@ test("GEO summary, comparison table and multilingual metadata stay aligned", () 
   ]) {
     const html = read(name);
     assert.ok(html.includes(`type="text/plain" href="${SITE.url}llms.txt"`), `${name}: llms.txt discovery`);
+    assert.ok(html.includes(`type="application/rss+xml" href="${SITE.url}feed.xml"`), `${name}: RSS discovery`);
+    assert.ok(html.includes('id="generator"'), `${name}: config generator`);
     assert.ok(html.includes(`<meta property="og:locale" content="${expectedLocale}">`), `${name}: og:locale`);
     for (const loc of altLocales) {
       assert.ok(html.includes(`<meta property="og:locale:alternate" content="${loc}">`), `${name}: og:locale:alternate ${loc}`);
@@ -115,6 +118,7 @@ test("GEO summary, comparison table and multilingual metadata stay aligned", () 
     else assert.equal(wp.translationOfWork["@id"], SITE.url);
     assert.deepEqual(schema(html).find((node) => node["@type"] === "WebSite").inLanguage, ["zh-CN", "en", "ru"]);
   }
+  assert.equal(entries.length, 48, "sitemap has all 48 multilingual pages");
 });
 
 test("article navigation is visible and template files stay excluded", () => {

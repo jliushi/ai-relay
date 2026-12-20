@@ -132,7 +132,8 @@ for (const relay of RELAYS) {
 }
 for (const step of SETUP.steps) assert.ok(html.includes(esc(step.code)), "Preserve API setup code verbatim");
 for (const section of GUIDE.sections.filter(section => section.code)) assert.ok(read(GUIDE.slug).includes(esc(section.code)));
-assert.equal((sitemap.match(/<loc>/g) || []).length, 12);
+assert.equal((sitemap.match(/<loc>/g) || []).length, 48);
+assert.ok(read("feed.xml").includes("<rss version=\"2.0\""), "RSS feed generated");
 for (const g of SUBPAGE_GROUPS) {
   for (const [lang, page] of Object.entries(g.pages)) {
     const src = read(page.slug);

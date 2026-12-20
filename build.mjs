@@ -12,10 +12,12 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { SITE, RELAYS, RISKS, FAQ, SETUP, OFFICIAL_FREE } from "./data.js";
 import { SUBPAGE_GROUPS } from "./subpages.js";
+import { buildGeneratedGroups } from "./generated-pages.js";
 
 const HEALTH = existsSync("status.json") ? JSON.parse(readFileSync("status.json", "utf8")) : null;
+const EN_DICT = JSON.parse(readFileSync("en.json", "utf8"));
+const RU_DICT = JSON.parse(readFileSync("ru.json", "utf8"));
 const liveRelays = RELAYS.filter((r) => !r.unavailable && Boolean(r.verifiedAt));
-const ALL_SUBPAGES = SUBPAGE_GROUPS.flatMap((g) => Object.entries(g.pages).map(([lang, page]) => ({ group: g, lang, page })));
 
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) =>
@@ -69,7 +71,10 @@ const LOCALES = [
     darkLabel: "Включить тёмную тему",
   },
 ];
-const modified = latestDate > SITE.updated ? latestDate : SITE.updated;
+const modified = [SITE.updated, latestDate, HEALTH?.checkedDate || ""].sort().at(-1);
+const GENERATED_GROUPS = buildGeneratedGroups(RELAYS, HEALTH, modified, EN_DICT, RU_DICT);
+const ALL_GROUPS = [...SUBPAGE_GROUPS, ...GENERATED_GROUPS];
+const ALL_SUBPAGES = ALL_GROUPS.flatMap((g) => Object.entries(g.pages).map(([lang, page]) => ({ group: g, lang, page })));
 const pageModified = (page) => page.updated;
 const umamiTag = () => SITE.umamiId ? `<script defer src="https://cloud.umami.is/script.js" data-website-id="${esc(SITE.umamiId)}"></script>` : "";
 /* 每个「注册」入口都带统计属性，Umami 按 site / place 拆开计数；没配 umamiId 时属性无副作用。 */
@@ -158,6 +163,7 @@ ${r.fit && !r.unavailable ? `            <p class="card-fit">${esc(r.fit)}</p>` 
 ${facts ? `            <dl class="card-facts">${facts}</dl>` : ""}
 ${[notes, tips].filter(Boolean).join("\n")}
 ${details ? `            ${details}` : ""}
+${!r.unavailable ? `            <p class="card-detail-link"><a href="relay-${esc(r.id)}.html">详情与配置 →</a></p>` : ""}
           </div>
           <footer class="foot"><div class="card-footer-row"><p class="meta">${[recordMeta, healthLine, footerNote].filter(Boolean).join("<br>")}</p>${cta}</div></footer>
         </li>`;
@@ -239,7 +245,7 @@ function heroCtaHTML() {
 function compareTableHTML() {
   const rows = RELAYS.filter((r) => !r.unavailable).map((r) => {
     const h = healthSummary(r.id) || "—";
-    return `          <tr><th scope="row"><a href="#relay-${esc(r.id)}">${esc(shortName(r))}</a></th><td><code>${esc(r.host)}</code></td><td>${esc(r.signup)}</td><td>${esc(r.models.join("、"))}</td><td>${esc(r.eligibility || "")}</td><td>${esc(h)}</td><td><time datetime="${esc(r.updatedAt || r.verifiedAt || "")}">${esc(r.updatedAt || r.verifiedAt || "")}</time></td></tr>`;
+    return `          <tr><th scope="row"><a href="relay-${esc(r.id)}.html">${esc(shortName(r))}</a></th><td><code>${esc(r.host)}</code></td><td>${esc(r.signup)}</td><td>${esc(r.models.join("、"))}</td><td>${esc(r.eligibility || "")}</td><td>${esc(h)}</td><td><time datetime="${esc(r.updatedAt || r.verifiedAt || "")}">${esc(r.updatedAt || r.verifiedAt || "")}</time></td></tr>`;
   }).join("\n");
   return `      <div class="relay-compare">
         <p class="comparison-hint">左右滑动查看完整表格 →</p>
@@ -253,6 +259,61 @@ ${rows}
           </table>
         </div>
       </div>`;
+}
+
+function generatorData(langKey) {
+  const copiedMap = { zh: "已复制", en: "Copied!", ru: "Скопировано!" };
+  const dict = langKey === "en" ? EN_DICT : langKey === "ru" ? RU_DICT : null;
+  const active = RELAYS.filter((r) => !r.unavailable);
+  return {
+    copied: copiedMap[langKey] || "已复制",
+    stations: active.map((r) => ({
+      id: r.id,
+      name: dict ? (dict[r.name] ?? shortName(r)) : shortName(r),
+      anthBase: `https://${r.host}`,
+      oaiBase: r.id === "openminds" ? "https://openminds.one/v1" : `https://${r.host}/v1`,
+      models: r.models,
+    })),
+  };
+}
+
+function generatorHTML() {
+  const active = RELAYS.filter((r) => !r.unavailable);
+  return `      <section class="gen-box" id="generator" aria-labelledby="gen-title" hidden>
+        <div class="gen-head">
+          <h3 class="gen-title" id="gen-title">一键配置生成器</h3>
+          <p class="gen-note">选站点和客户端直接生成可复制命令；不要在网页粘贴真实 API Key</p>
+        </div>
+        <div class="gen-controls">
+          <label for="gen-station">选择站点<select id="gen-station">${active.map((r) => `<option value="${esc(r.id)}">${esc(shortName(r))}</option>`).join("")}</select></label>
+          <label for="gen-client">选择客户端<select id="gen-client"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cline">Cline / Roo Code</option><option value="opencode">OpenCode</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option></select></label>
+          <label for="gen-os">系统 / Shell<select id="gen-os"><option value="unix">macOS / Linux (bash/zsh)</option><option value="win">Windows (PowerShell)</option></select></label>
+          <label for="gen-model">选择模型<select id="gen-model"></select></label>
+        </div>
+        <div class="gen-out-grid">
+          <div class="gen-out">
+            <div class="gen-out-bar"><span>生成配置</span><button type="button" class="gen-copy" data-target="gen-config" data-umami-event="copy-config">复制</button></div>
+            <pre class="setup-code"><code id="gen-config"></code></pre>
+          </div>
+          <div class="gen-out">
+            <div class="gen-out-bar"><span>连通测试命令</span><button type="button" class="gen-copy" data-target="gen-curl" data-umami-event="copy-curl">复制</button></div>
+            <pre class="setup-code"><code id="gen-curl"></code></pre>
+          </div>
+        </div>
+        <script type="application/json" id="gen-data">${JSON.stringify(generatorData("zh"))}</script>
+      </section>`;
+}
+
+function hubLinksHTML() {
+  const relays = GENERATED_GROUPS.filter((g) => g.kind === "relay");
+  const clients = GENERATED_GROUPS.filter((g) => g.kind === "client");
+  const models = GENERATED_GROUPS.filter((g) => g.kind === "model");
+  const render = (list) => list.map((g) => `<a href="${esc(g.pages.zh.slug)}">${esc(g.pages.zh.breadcrumb)}</a>`).join("");
+  return `      <nav class="hub-grid" aria-label="站点、客户端与模型专题">
+        <div class="hub-card"><h3>单站详情</h3><div class="hub-links">${render(relays)}</div></div>
+        <div class="hub-card"><h3>客户端接入</h3><div class="hub-links">${render(clients)}</div></div>
+        <div class="hub-card"><h3>模型对比</h3><div class="hub-links">${render(models)}</div></div>
+      </nav>`;
 }
 
 /* ---------- 配置方法 ----------
@@ -427,7 +488,8 @@ function headHTML() {
 <link rel="alternate" hreflang="en" href="${esc(EN_URL)}">
 <link rel="alternate" hreflang="ru" href="${esc(RU_URL)}">
 <link rel="alternate" hreflang="x-default" href="${esc(SITE.url)}">
-<link rel="alternate" type="text/plain" href="${esc(SITE.url)}llms.txt" title="LLMs summary">${verify.length ? "\n" + verify.join("\n") : ""}
+<link rel="alternate" type="text/plain" href="${esc(SITE.url)}llms.txt" title="LLMs summary">
+<link rel="alternate" type="application/rss+xml" href="${esc(SITE.url)}feed.xml" title="${esc(SITE.brand)} RSS">${verify.length ? "\n" + verify.join("\n") : ""}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(SITE.brand)}">
 <meta property="og:locale" content="zh_CN">
@@ -488,6 +550,53 @@ Allow: /
 Sitemap: ${SITE.url}sitemap.xml
 `;
 
+const feedXml = () => {
+  const items = [
+    {
+      title: `${SITE.brand} 更新（${modified}）`,
+      link: SITE.url,
+      guid: `${SITE.url}#${modified}`,
+      desc: SITE.description,
+    },
+    ...RELAYS.filter((r) => !r.unavailable).map((r) => {
+      const s = HEALTH?.stations?.[r.id];
+      const st = s ? (s.reachable ? `HTTP ${s.httpStatus} · ${s.latencyMs} ms · 近 30 天在线率 ${s.uptime30d ?? 100}%` : `异常（${s.httpStatus || s.error}）`) : "待检测";
+      return {
+        title: `${shortName(r)}（${r.host}）— ${st}`,
+        link: `${SITE.url}relay-${r.id}.html`,
+        guid: `${SITE.url}relay-${r.id}.html#${HEALTH?.checkedDate || modified}`,
+        desc: `${r.signup}；模型：${r.models.join("、")}；自动检测：${st}`,
+      };
+    }),
+    ...SUBPAGE_GROUPS.map((g) => ({
+      title: g.pages.zh.title,
+      link: `${SITE.url}${g.pages.zh.slug}`,
+      guid: `${SITE.url}${g.pages.zh.slug}#${g.pages.zh.updated}`,
+      desc: g.pages.zh.description,
+    })),
+  ];
+  const pubDate = new Date(`${modified}T09:00:00+08:00`).toUTCString();
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>${esc(SITE.brand)}</title>
+  <link>${esc(SITE.url)}</link>
+  <description>${esc(SITE.description)}</description>
+  <language>zh-CN</language>
+  <lastBuildDate>${pubDate}</lastBuildDate>
+  <atom:link href="${esc(SITE.url)}feed.xml" rel="self" type="application/rss+xml"/>
+${items.map((it) => `  <item>
+    <title>${esc(it.title)}</title>
+    <link>${esc(it.link)}</link>
+    <guid isPermaLink="false">${esc(it.guid)}</guid>
+    <pubDate>${pubDate}</pubDate>
+    <description>${esc(it.desc)}</description>
+  </item>`).join("\n")}
+</channel>
+</rss>
+`;
+};
+
 /* llms.txt：给大模型读的站点摘要（llmstxt.org 的约定）。抓取器拿它当索引，
    比让模型自己从 HTML 里猜要准。内容从同一份 data.js 出，不会和页面对不上。 */
 const llmsTxt = () => {
@@ -506,6 +615,10 @@ const llmsTxt = () => {
 英文版：${EN_URL}（教程 ${SITE.url}${g.en.slug} / 科普 ${SITE.url}${e.en.slug} / 排查 ${SITE.url}${t.en.slug}）
 俄文版：${RU_URL}（教程 ${SITE.url}${g.ru.slug} / 科普 ${SITE.url}${e.ru.slug} / 排查 ${SITE.url}${t.ru.slug}）
 自动连通性检测 JSON：${SITE.url}status.json
+RSS 订阅：${SITE.url}feed.xml
+单站详情页：${GENERATED_GROUPS.filter((x) => x.kind === "relay").map((x) => `${SITE.url}${x.pages.zh.slug}`).join("、")}
+客户端接入页：${GENERATED_GROUPS.filter((x) => x.kind === "client").map((x) => `${SITE.url}${x.pages.zh.slug}`).join("、")}
+模型对比页：${GENERATED_GROUPS.filter((x) => x.kind === "model").map((x) => `${SITE.url}${x.pages.zh.slug}`).join("、")}
 最近更新：${modified}${HEALTH?.checkedDate ? `\n最近连通检测：${HEALTH.checkedDate}` : ""}
 
 ## 收录标准与免责
@@ -706,7 +819,10 @@ function pageHTML(page, sharedStyle, bootstrap, group, langKey) {
   const altLocales = ["zh_CN", "en_US", "ru_RU"].filter((loc) => loc !== c.ogLocale);
   const cur = (k) => k === langKey ? ' aria-current="page"' : "";
   const switcher = `<div class="lang-switch" role="group" aria-label="${esc(c.switchLabel)}"><a class="nav-link" href="${esc(group.pages.zh.slug)}" lang="zh-CN" hreflang="zh-CN"${cur("zh")} title="中文">中文</a><a class="nav-link" href="${esc(group.pages.en.slug)}" lang="en" hreflang="en"${cur("en")} title="English">EN</a><a class="nav-link" href="${esc(group.pages.ru.slug)}" lang="ru" hreflang="ru"${cur("ru")} title="Русский">RU</a></div>`;
-  const siblings = SUBPAGE_GROUPS.filter((g) => g !== group).map((g) => g.pages[langKey]);
+  const siblings = (group.kind
+    ? [...ALL_GROUPS.filter((g) => g !== group && g.kind === group.kind), ...SUBPAGE_GROUPS.filter((g) => g.key !== "explainer")]
+    : SUBPAGE_GROUPS.filter((g) => g !== group)
+  ).slice(0, 6).map((g) => g.pages[langKey]);
 
   const sections = page.sections
     .map((s, i) => {
@@ -716,7 +832,13 @@ function pageHTML(page, sharedStyle, bootstrap, group, langKey) {
         ? `        <ul class="pick-list">\n${s.list.map((x) => `          <li>${esc(x)}</li>`).join("\n")}\n        </ul>`
         : "";
       const after = s.after ? `        <p class="guide-p">${esc(s.after)}</p>` : "";
-      const links = s.links ? `<ul class="pick-list">${s.links.map((link) => `<li><a href="${esc(link.href)}">${esc(link.text)}</a></li>`).join("")}</ul>` : "";
+      const links = s.links ? `<ul class="pick-list">${s.links.map((link) => {
+        if (link.external) {
+          const rel = isPaid(link.href) ? "noopener nofollow sponsored" : "noopener nofollow";
+          return `<li><a href="${esc(link.href)}" target="_blank" rel="${rel}">${esc(link.text)}</a></li>`;
+        }
+        return `<li><a href="${esc(link.href)}">${esc(link.text)}</a></li>`;
+      }).join("")}</ul>` : "";
       return `      <section class="guide-sec" id="${esc(sectionId(s, i))}">\n        <h2 class="h2">${esc(s.h)}</h2>\n${[paras, code, list, after, links].filter(Boolean).join("\n")}\n      </section>`;
     })
     .join("\n");
@@ -782,6 +904,7 @@ function pageHTML(page, sharedStyle, bootstrap, group, langKey) {
 <link rel="alternate" hreflang="ru" href="${esc(ruUrl)}">
 <link rel="alternate" hreflang="x-default" href="${esc(zhUrl)}">
 <link rel="alternate" type="text/plain" href="${esc(SITE.url)}llms.txt" title="LLMs summary">
+<link rel="alternate" type="application/rss+xml" href="${esc(SITE.url)}feed.xml" title="${esc(SITE.brand)} RSS">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="${esc(c.brand)}">
 <meta property="og:locale" content="${c.ogLocale}">
@@ -876,6 +999,8 @@ const FILLS = {
   AFF_DISCLOSURE: RELAYS.some(r => isPaid(r.aff)) ? "部分注册链接含邀请参数，注册可能给邀请人带来额度；已在相应卡片标注。" : "注册链接不含邀请参数。",
   CARDS: RELAYS.map(cardHTML).join("\n"),
   COMPARE_TABLE: compareTableHTML(),
+  GENERATOR: generatorHTML(),
+  HUB_LINKS: hubLinksHTML(),
   PICK: pickHTML(),
   SETUP: setupHTML(),
   OFFICIAL_FREE: officialFreeHTML(),
@@ -942,6 +1067,8 @@ function localizeHome(sourceHtml, cfg) {
     .replaceAll('href="guide.html"', `href="guide-${cfg.key}.html"`)
     .replaceAll('href="what-is-ai-relay.html"', `href="what-is-ai-relay-${cfg.key}.html"`)
     .replaceAll('href="troubleshooting.html"', `href="troubleshooting-${cfg.key}.html"`)
+    .replace(/href="((?:relay|client|model)-[a-z0-9-]+)\.html"/g, `href="$1-${cfg.key}.html"`)
+    .replace(/<script type="application\/json" id="gen-data">[\s\S]*?<\/script>/, `<script type="application/json" id="gen-data">${JSON.stringify(generatorData(cfg.key))}</script>`)
     .replace(/<meta property="og:locale" content="zh_CN">\n<meta property="og:locale:alternate" content="en_US">\n<meta property="og:locale:alternate" content="ru_RU">/, ogBlock)
     .replace('`显示 ${count} / ${cards.length} 个站点`', cfg.resultTemplate)
     .replace('距上次实测已超过三个月，信息可能已变化，请以站点为准。', cfg.staleNotice)
@@ -977,6 +1104,7 @@ for (const cfg of LOCALES) {
 }
 writeFileSync("sitemap.xml", sitemap());
 writeFileSync("robots.txt", robots());
+writeFileSync("feed.xml", feedXml());
 writeFileSync("llms.txt", llmsTxt());
 writeFileSync("og.html", ogHTML());
 
@@ -1028,6 +1156,7 @@ const text = out
 console.log(`index.html    ${RELAYS.length} 张卡片 · ${FAQ.length} 条问答`);
 console.log(`子页面        ${ALL_SUBPAGES.map((x) => x.page.slug).join(" · ")}`);
 console.log(`sitemap.xml   ${ALL_SUBPAGES.length + LOCALES.length + 1} 条 URL`);
+console.log(`feed.xml      RSS 2.0 已生成`);
 console.log(`robots.txt    放行全部抓取器`);
 console.log(`llms.txt      ${llmsTxt().length} 字`);
 console.log(`og.html       预览图源（截图命令见 README）`);

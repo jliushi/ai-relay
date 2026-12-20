@@ -15,6 +15,7 @@
 <link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/troubleshooting-ru.html">
 <link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/troubleshooting.html">
 <link rel="alternate" type="text/plain" href="https://jliushi.github.io/ai-relay/llms.txt" title="LLMs summary">
+<link rel="alternate" type="application/rss+xml" href="https://jliushi.github.io/ai-relay/feed.xml" title="AI 公益站清单 RSS">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI Relay Directory">
 <meta property="og:locale" content="en_US">
@@ -354,6 +355,33 @@ html.dark .cta { color: #1b1410; }
 .relay-compare .comparison-table th[scope="row"] { width: 16%; white-space: nowrap; }
 .relay-compare .comparison-table td { width: auto; }
 .relay-compare .comparison-table td code, .relay-compare .comparison-table td time { white-space: nowrap; }
+.gen-box { margin: 22px 0 28px; padding: 20px 22px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.gen-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 14px; }
+.gen-title { font-size: 18px; font-weight: 750; }
+.gen-note { font-size: 12px; color: var(--muted); }
+.gen-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.gen-controls label { display: grid; gap: 5px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.gen-controls select { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-size: 13px; }
+.gen-out-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+.gen-out { min-width: 0; }
+.gen-out-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.gen-copy { min-height: 30px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); color: var(--ink); font-size: 12px; }
+.gen-copy:hover { border-color: var(--brand-1); color: var(--brand-1); }
+.gen-out .setup-code { margin-top: 0; }
+.hub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+.hub-card { padding: 16px 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+.hub-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.hub-links { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; }
+.hub-links a { text-decoration: none; }
+.hub-links a:hover { text-decoration: underline; }
+.card-detail-link { margin-top: 10px; font-size: 13px; }
+@media (max-width: 960px) {
+  .gen-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gen-out-grid, .hub-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .gen-controls { grid-template-columns: 1fr; }
+}
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; grid-template-areas: "intro" "pick" "steps"; grid-template-rows: none; gap: 0; }
   .hero-intro .hero-lead { max-width: 65ch; }

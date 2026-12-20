@@ -120,4 +120,364 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/troubleshooting-ru.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/troubleshooting.html"/>
   </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/relay-agentrouter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/relay-agentrouter.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/relay-agentrouter-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/relay-agentrouter-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/relay-agentrouter.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/relay-agentrouter-en.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/relay-agentrouter.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/relay-agentrouter-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/relay-agentrouter-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/relay-agentrouter.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/relay-agentrouter-ru.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/relay-agentrouter.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/relay-agentrouter-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/relay-agentrouter-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/relay-agentrouter.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/relay-chatflowsai.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/relay-chatflowsai.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/relay-chatflowsai-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/relay-chatflowsai-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/relay-chatflowsai.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/relay-chatflowsai-en.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/relay-chatflowsai.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/relay-chatflowsai-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/relay-chatflowsai-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/relay-chatflowsai.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/relay-chatflowsai-ru.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/relay-chatflowsai.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/relay-chatflowsai-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/relay-chatflowsai-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/relay-chatflowsai.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/relay-omniai.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/relay-omniai.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/relay-omniai-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/relay-omniai-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/relay-omniai.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/relay-omniai-en.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/relay-omniai.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/relay-omniai-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/relay-omniai-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/relay-omniai.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/relay-omniai-ru.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/relay-omniai.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/relay-omniai-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/relay-omniai-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/relay-omniai.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/relay-12zx.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/relay-12zx.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/relay-12zx-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/relay-12zx-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/relay-12zx.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/relay-12zx-en.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/relay-12zx.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/relay-12zx-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/relay-12zx-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/relay-12zx.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/relay-12zx-ru.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/relay-12zx.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/relay-12zx-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/relay-12zx-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/relay-12zx.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/relay-openminds.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/relay-openminds.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/relay-openminds-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/relay-openminds-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/relay-openminds.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/relay-openminds-en.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/relay-openminds.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/relay-openminds-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/relay-openminds-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/relay-openminds.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/relay-openminds-ru.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/relay-openminds.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/relay-openminds-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/relay-openminds-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/relay-openminds.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/client-cline.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/client-cline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/client-cline-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/client-cline-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/client-cline.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/client-cline-en.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/client-cline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/client-cline-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/client-cline-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/client-cline.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/client-cline-ru.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/client-cline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/client-cline-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/client-cline-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/client-cline.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/client-opencode.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/client-opencode.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/client-opencode-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/client-opencode-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/client-opencode.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/client-opencode-en.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/client-opencode.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/client-opencode-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/client-opencode-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/client-opencode.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/client-opencode-ru.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/client-opencode.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/client-opencode-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/client-opencode-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/client-opencode.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/client-cursor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/client-cursor.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/client-cursor-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/client-cursor-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/client-cursor.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/client-cursor-en.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/client-cursor.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/client-cursor-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/client-cursor-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/client-cursor.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/client-cursor-ru.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/client-cursor.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/client-cursor-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/client-cursor-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/client-cursor.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/client-gemini-cli.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/client-gemini-cli.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/client-gemini-cli-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/client-gemini-cli-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/client-gemini-cli.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/client-gemini-cli-en.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/client-gemini-cli.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/client-gemini-cli-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/client-gemini-cli-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/client-gemini-cli.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/client-gemini-cli-ru.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/client-gemini-cli.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/client-gemini-cli-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/client-gemini-cli-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/client-gemini-cli.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/model-gpt-6-1-sol.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/model-gpt-6-1-sol.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/model-gpt-6-1-sol-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/model-gpt-6-1-sol-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/model-gpt-6-1-sol.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/model-gpt-6-1-sol-en.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/model-gpt-6-1-sol.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/model-gpt-6-1-sol-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/model-gpt-6-1-sol-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/model-gpt-6-1-sol.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/model-gpt-6-1-sol-ru.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/model-gpt-6-1-sol.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/model-gpt-6-1-sol-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/model-gpt-6-1-sol-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/model-gpt-6-1-sol.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/model-gpt-6-3-astra.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/model-gpt-6-3-astra.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/model-gpt-6-3-astra-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/model-gpt-6-3-astra-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/model-gpt-6-3-astra.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/model-gpt-6-3-astra-en.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/model-gpt-6-3-astra.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/model-gpt-6-3-astra-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/model-gpt-6-3-astra-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/model-gpt-6-3-astra.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/model-gpt-6-3-astra-ru.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/model-gpt-6-3-astra.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/model-gpt-6-3-astra-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/model-gpt-6-3-astra-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/model-gpt-6-3-astra.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/model-deepseek-v4-1-flash.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/model-deepseek-v4-1-flash.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/model-deepseek-v4-1-flash-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/model-deepseek-v4-1-flash-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/model-deepseek-v4-1-flash.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/model-deepseek-v4-1-flash-en.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/model-deepseek-v4-1-flash.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/model-deepseek-v4-1-flash-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/model-deepseek-v4-1-flash-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/model-deepseek-v4-1-flash.html"/>
+  </url>
+  <url>
+    <loc>https://jliushi.github.io/ai-relay/model-deepseek-v4-1-flash-ru.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/model-deepseek-v4-1-flash.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/model-deepseek-v4-1-flash-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/model-deepseek-v4-1-flash-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/model-deepseek-v4-1-flash.html"/>
+  </url>
 </urlset>

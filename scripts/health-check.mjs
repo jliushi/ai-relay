@@ -1,16 +1,20 @@
 /* ===========================================================================
-   每周自动连通性检测脚本（零依赖，仅用 Node 22 原生 fetch）。
+   每日自动连通性检测脚本（零依赖，仅用 Node 22 原生 fetch）。
    只访问公开注册页与公开状态接口（New API /api/status、Sub2API /api/v1/settings/public），
-   不登录、不绕过任何验证或拦截，将真实检测结果写入 status.json。
+   不登录、不绕过任何验证或拦截，将真实检测结果与近 30 天记录写入 status.json。
 =========================================================================== */
 
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { RELAYS } from "../data.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
+const statusPath = resolve(root, "status.json");
 const TIMEOUT_MS = 15000;
+const MAX_HISTORY_DAYS = 30;
+
+const prev = existsSync(statusPath) ? JSON.parse(readFileSync(statusPath, "utf8")) : { stations: {} };
 
 async function fetchJson(url) {
   try {
@@ -27,9 +31,10 @@ async function fetchJson(url) {
   }
 }
 
-async function probeRelay(relay) {
+async function probeRelay(relay, checkedDate) {
   const origin = `https://${relay.host}`;
   const started = Date.now();
+  const prevStation = prev.stations?.[relay.id] || {};
   const result = {
     host: relay.host,
     reachable: false,
@@ -56,7 +61,6 @@ async function probeRelay(relay) {
     result.error = err?.name === "TimeoutError" ? "timeout" : String(err?.cause?.code || err?.message || "network_error").slice(0, 60);
   }
 
-  // Probe standard public status endpoints (read-only JSON) for registration/check-in flags.
   const newApi = await fetchJson(`${origin}/api/status`);
   if (newApi && newApi.data && typeof newApi.data === "object") {
     result.apiType = "new-api";
@@ -73,13 +77,26 @@ async function probeRelay(relay) {
     }
   }
 
+  const oldHistory = Array.isArray(prevStation.history) ? prevStation.history : [];
+  const filtered = oldHistory.filter((item) => item && item.date !== checkedDate);
+  const history = [
+    ...filtered,
+    { date: checkedDate, reachable: result.reachable, httpStatus: result.httpStatus, latencyMs: result.latencyMs },
+  ].slice(-MAX_HISTORY_DAYS);
+
+  const okCount = history.filter((item) => item.reachable).length;
+  const latencies = history.filter((item) => item.reachable && Number.isFinite(item.latencyMs)).map((item) => item.latencyMs);
+  result.uptime30d = history.length ? Math.round((okCount / history.length) * 1000) / 10 : null;
+  result.avgLatencyMs = latencies.length ? Math.round(latencies.reduce((a, b) => a + b, 0) / latencies.length) : null;
+  result.history = history;
+
   return [relay.id, result];
 }
 
 const now = new Date();
 const checkedDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(now);
 const active = RELAYS.filter((r) => !r.unavailable);
-const entries = await Promise.all(active.map(probeRelay));
+const entries = await Promise.all(active.map((relay) => probeRelay(relay, checkedDate)));
 
 const payload = {
   checkedAt: now.toISOString(),
@@ -87,8 +104,8 @@ const payload = {
   stations: Object.fromEntries(entries),
 };
 
-writeFileSync(resolve(root, "status.json"), JSON.stringify(payload, null, 2) + "\n");
+writeFileSync(statusPath, JSON.stringify(payload, null, 2) + "\n");
 console.log(`Checked ${entries.length} stations on ${checkedDate}:`);
 for (const [id, info] of entries) {
-  console.log(`- ${id} (${info.host}): reachable=${info.reachable} HTTP=${info.httpStatus} latency=${info.latencyMs}ms reg=${info.registrationOpen} checkin=${info.checkinEnabled} type=${info.apiType || "unknown"}${info.error ? " err=" + info.error : ""}`);
+  console.log(`- ${id} (${info.host}): reachable=${info.reachable} HTTP=${info.httpStatus} latency=${info.latencyMs}ms uptime=${info.uptime30d}% days=${info.history.length}`);
 }

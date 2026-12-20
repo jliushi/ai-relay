@@ -227,6 +227,33 @@ html.dark .cta { color: #1b1410; }
 .relay-compare .comparison-table th[scope="row"] { width: 16%; white-space: nowrap; }
 .relay-compare .comparison-table td { width: auto; }
 .relay-compare .comparison-table td code, .relay-compare .comparison-table td time { white-space: nowrap; }
+.gen-box { margin: 22px 0 28px; padding: 20px 22px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.gen-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 14px; }
+.gen-title { font-size: 18px; font-weight: 750; }
+.gen-note { font-size: 12px; color: var(--muted); }
+.gen-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.gen-controls label { display: grid; gap: 5px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.gen-controls select { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-size: 13px; }
+.gen-out-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+.gen-out { min-width: 0; }
+.gen-out-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.gen-copy { min-height: 30px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); color: var(--ink); font-size: 12px; }
+.gen-copy:hover { border-color: var(--brand-1); color: var(--brand-1); }
+.gen-out .setup-code { margin-top: 0; }
+.hub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+.hub-card { padding: 16px 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+.hub-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.hub-links { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; }
+.hub-links a { text-decoration: none; }
+.hub-links a:hover { text-decoration: underline; }
+.card-detail-link { margin-top: 10px; font-size: 13px; }
+@media (max-width: 960px) {
+  .gen-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gen-out-grid, .hub-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .gen-controls { grid-template-columns: 1fr; }
+}
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; grid-template-areas: "intro" "pick" "steps"; grid-template-rows: none; gap: 0; }
   .hero-intro .hero-lead { max-width: 65ch; }
@@ -352,7 +379,9 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
   <section class="setup-band" id="setup" aria-labelledby="setup-title">
     <div class="wrap">
       <div class="section-head"><div><p class="section-kicker">QUICK START / 接入</p><h2 class="h2" id="setup-title">拿到 Key，下一步怎么配</h2></div><a class="section-note" href="guide.html">完整配置教程 ↗</a></div>
+{{GENERATOR}}
 {{SETUP}}
+{{HUB_LINKS}}
       <p class="read-more">需要从注册到报错排查的完整步骤？<a href="guide.html">打开配置教程 →</a> · <a href="troubleshooting.html">常见报错排查 →</a></p>
     </div>
   </section>
@@ -437,6 +466,84 @@ themeButton.addEventListener("click", () => {
   try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (_) {}
   syncTheme();
 });
+const genBox = document.getElementById("generator");
+if (genBox) {
+  const data = JSON.parse(document.getElementById("gen-data").textContent);
+  const stSel = document.getElementById("gen-station");
+  const clSel = document.getElementById("gen-client");
+  const osSel = document.getElementById("gen-os");
+  const moSel = document.getElementById("gen-model");
+  const cfgOut = document.getElementById("gen-config");
+  const curlOut = document.getElementById("gen-curl");
+  genBox.hidden = false;
+  function syncModels() {
+    const st = data.stations.find((x) => x.id === stSel.value) || data.stations[0];
+    moSel.innerHTML = st.models.map((m) => `<option value="${m.replace(/"/g, "&quot;")}">${m}</option>`).join("");
+  }
+  function renderGen() {
+    const st = data.stations.find((x) => x.id === stSel.value) || data.stations[0];
+    const cl = clSel.value;
+    const win = osSel.value === "win";
+    const model = moSel.value || st.models[0] || "gpt-6.1-sol";
+    const anth = st.anthBase;
+    const oai = st.oaiBase;
+    const setEnv = (k, v) => win ? `$env:${k}="${v}"` : `export ${k}="${v}"`;
+    if (cl === "claude") {
+      cfgOut.textContent = [setEnv("ANTHROPIC_BASE_URL", anth), setEnv("ANTHROPIC_AUTH_TOKEN", "<YOUR_API_KEY>"), setEnv("ANTHROPIC_MODEL", model), "", "claude"].join("\n");
+    } else if (cl === "codex") {
+      cfgOut.textContent = [
+        "# ~/.codex/config.toml",
+        `model = "${model}"`,
+        'model_provider = "relay"',
+        "",
+        "[model_providers.relay]",
+        'name = "relay"',
+        `base_url = "${oai}"`,
+        'env_key = "RELAY_API_KEY"',
+        'wire_api = "chat"',
+        "",
+        setEnv("RELAY_API_KEY", "<YOUR_API_KEY>"),
+        "codex",
+      ].join("\n");
+    } else if (cl === "cline") {
+      cfgOut.textContent = JSON.stringify({ apiProvider: "openai", openAiBaseUrl: oai, openAiApiKey: "<YOUR_API_KEY>", openAiModelId: model }, null, 2);
+    } else if (cl === "opencode") {
+      cfgOut.textContent = [
+        "# ~/.config/opencode/opencode.json",
+        JSON.stringify({ $schema: "https://opencode.ai/config.json", provider: { relay: { npm: "@ai-sdk/openai-compatible", name: st.name, options: { baseURL: oai, apiKey: "{env:RELAY_API_KEY}" }, models: { [model]: { name: model } } } } }, null, 2),
+        "",
+        setEnv("RELAY_API_KEY", "<YOUR_API_KEY>"),
+      ].join("\n");
+    } else if (cl === "cursor") {
+      cfgOut.textContent = [
+        "Cursor Settings → Models",
+        `Override OpenAI Base URL: ${oai}`,
+        "API Key: <YOUR_API_KEY>",
+        `Custom Model Name: ${model}`,
+      ].join("\n");
+    } else {
+      cfgOut.textContent = [setEnv("GOOGLE_GEMINI_BASE_URL", anth), setEnv("GEMINI_API_KEY", "<YOUR_API_KEY>"), "", "gemini"].join("\n");
+    }
+    curlOut.textContent = win
+      ? `curl.exe "${oai}/models" -H "Authorization: Bearer <YOUR_API_KEY>"`
+      : `curl -sS "${oai}/models" \\\n  -H "Authorization: Bearer <YOUR_API_KEY>"`;
+  }
+  stSel.addEventListener("change", () => { syncModels(); renderGen(); });
+  clSel.addEventListener("change", renderGen);
+  osSel.addEventListener("change", renderGen);
+  moSel.addEventListener("change", renderGen);
+  document.querySelectorAll(".gen-copy").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const target = document.getElementById(btn.dataset.target);
+      try { await navigator.clipboard.writeText(target.textContent); } catch (_) { return; }
+      const orig = btn.textContent;
+      btn.textContent = data.copied;
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+  syncModels();
+  renderGen();
+}
 </script>
 </body>
 </html>

@@ -76,6 +76,21 @@ with sync_playwright() as p:
     assert static.locator("#risk .rd-list").is_visible()
     assert static.locator("#relay-openminds .restrictions").is_visible()
 
+    # Interactive config generator checks
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.goto(URL + "/", wait_until="networkidle")
+    assert page.locator("#generator").is_visible()
+    page.locator("#gen-station").select_option("openminds")
+    page.locator("#gen-client").select_option("codex")
+    page.locator("#gen-os").select_option("win")
+    assert "https://openminds.one/v1" in page.locator("#gen-config").inner_text()
+    assert "$env:RELAY_API_KEY" in page.locator("#gen-config").inner_text()
+    assert "curl.exe" in page.locator("#gen-curl").inner_text()
+    for extra in ["relay-openminds.html", "relay-agentrouter-en.html", "client-cline-ru.html", "model-gpt-6-1-sol.html"]:
+        page.goto(URL + "/" + extra, wait_until="networkidle")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"overflow {extra}"
+        assert page.locator("h1").count() == 1
+
     aged = browser.new_context()
     aged.add_init_script('Date.now = () => new Date("2027-02-01T00:00:00Z").getTime()')
     stale = aged.new_page()

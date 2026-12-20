@@ -1,8 +1,8 @@
-name: Weekly health check
+name: Daily health check
 
 on:
   schedule:
-    - cron: "17 1 * * 1"
+    - cron: "17 1 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -27,6 +27,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add status.json index.html index-en.html index-ru.html llms.txt sitemap.xml README.md
-          git commit -m "chore: update weekly relay health check status"
+          git add status.json '*.html' llms.txt sitemap.xml feed.xml README.md
+          git commit -m "chore: update daily relay health check status"
           git push
