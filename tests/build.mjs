@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { RELAYS, SETUP, GUIDE, EXPLAINER, COMPARISON, FAQ, SITE } from "../data.js";
+import { RELAYS, SETUP, GUIDE, EXPLAINER, FAQ, SITE } from "../data.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 execFileSync(process.execPath, ["build.mjs"], { cwd: root, stdio: "inherit" });
@@ -11,7 +11,7 @@ const esc = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", 
 const html = read("index.html");
 const htmlEn = read("index-en.html");
 const graph = source => JSON.parse(source.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
-for (const name of ["index.html", GUIDE.slug, EXPLAINER.slug, COMPARISON.slug]) {
+for (const name of ["index.html", GUIDE.slug, EXPLAINER.slug]) {
   const source = read(name);
   assert.ok(!/\{\{[A-Z_]+\}\}/.test(source), `${name}: unresolved placeholder`);
   assert.equal((source.match(/<h1\b/g) || []).length, 1, `${name}: one h1`);
@@ -31,7 +31,7 @@ assert.ok(hero.includes(`href="${esc(live[0].aff)}"`), "hero button points at fi
 assert.ok(hero.includes('data-umami-event="register"'));
 // 第一个站对账号有门槛时，必须给出新账号可用的备选
 if (!live[0].newAccountOk) {
-  const alt = live.find(relay => relay.newAccountOk);
+  const alt = RELAYS.find(relay => !relay.unavailable && relay !== live[0] && relay.newAccountOk);
   assert.ok(alt, "need a new-account-friendly alternative");
   assert.ok(/<p class="hero-alt">[\s\S]*?<\/p>/.exec(html)[0].includes(esc(alt.aff)));
 }
@@ -41,7 +41,8 @@ for (const relay of RELAYS.filter(relay => relay.unavailable)) assert.ok(!mainLi
 const listed = RELAYS.filter(relay => !relay.unavailable);
 for (const relay of listed) assert.ok(mainList.includes(esc(relay.host)), `${relay.id} appears in the directory list`);
 assert.ok(html.includes(`${listed.length} 个公益站`), "directory count includes all listed stations");
-assert.ok(html.includes('class="pick-history"'));
+if (RELAYS.some(relay => relay.unavailable)) assert.ok(html.includes('class="pick-history"'));
+else assert.ok(!html.includes('class="pick-history"'));
 // 倍率解释已删除
 for (const gone of ["倍率是什么", "等效额度", "等效可用量"]) for (const [name, source] of [["index", html], ["llms", read("llms.txt")]]) assert.ok(!source.includes(gone), `${name}: ${gone}`);
 assert.ok(!FAQ.some(item => item.q.includes("倍率")));
@@ -52,8 +53,7 @@ assert.deepEqual(graph(html).map(node => node["@type"]), ["WebSite", "Person", "
 const itemList = graph(html).find(node => node["@type"] === "ItemList");
 assert.equal(itemList.numberOfItems, live.length, "recommendation schema counts verified, available relays only");
 assert.deepEqual(itemList.itemListElement.map(item => item.url), live.map(relay => `${SITE.url}#relay-${relay.id}`));
-assert.ok(html.includes(`${RELAYS.length} 条站点记录`), "inventory count is labeled as records");
-assert.ok(html.includes("已实测站最近测试于"), "latest-test date is scoped to verified stations");
+assert.ok(html.includes(`共 ${RELAYS.length} 个站点 · 更新于 ${SITE.updated}`), "inventory count and update date are shown");
 assert.ok(!html.includes('class="pick-pending"'), "directory has no separate status section");
 const removedCopy = [
   "用户提交 · 待实测",
@@ -76,9 +76,10 @@ for (const relay of listed.filter(relay => !relay.verifiedAt)) {
   assert.ok(htmlEn.includes(esc(relay.aff)), `${relay.id}: English signup link is retained`);
 }
 const englishClaims = {
-  xingchi: "$1,000 signup credit and unlimited GPT-6.1 Sol access",
-  chatflowsai: "$200 signup credit and unlimited GPT-6 Astra access",
-  omniai: "$1,000 signup credit and unlimited GPT-6.2 Astra access",
+  chatflowsai: "$200 signup credit · Free community relay, $100 daily check-in credit",
+  omniai: "$1,000 signup credit · Free community relay, $100 daily check-in credit",
+  "12zx": "Free community relay · $100 daily check-in credit",
+  openminds: "Free community relay · $100 daily check-in credit",
 };
 for (const relay of listed.filter(relay => !relay.verifiedAt)) {
   assert.ok(htmlEn.includes(englishClaims[relay.id]), `${relay.id}: English promotional text is shown`);
@@ -98,8 +99,11 @@ for (const relay of RELAYS) {
   for (const model of relay.models) {
     assert.ok(html.includes(`<option value="${esc(model)}">`));
   }
+  if (relay.updatedAt) {
+    assert.ok(html.includes(`datetime="${relay.updatedAt}"`));
+  }
   if (relay.verifiedAt) {
-    assert.ok(html.includes(`datetime="${relay.verifiedAt}"`));
+    assert.ok(html.includes(relay.verifiedAt));
   } else if (!relay.unavailable) {
     const idIndex = html.indexOf(`id="relay-${relay.id}"`);
     const cardStart = html.lastIndexOf('<li class="card', idIndex);
@@ -112,7 +116,7 @@ for (const relay of RELAYS) {
 }
 for (const step of SETUP.steps) assert.ok(html.includes(esc(step.code)), "Preserve API setup code verbatim");
 for (const section of GUIDE.sections.filter(section => section.code)) assert.ok(read(GUIDE.slug).includes(esc(section.code)));
-assert.equal((sitemap.match(/<loc>/g) || []).length, 5);
+assert.equal((sitemap.match(/<loc>/g) || []).length, 4);
 assert.ok(sitemap.includes("hreflang"), "sitemap carries hreflang alternates");
 assert.ok(read("robots.txt").includes("Allow: /"));
 console.log("PASS: static content, invitation URLs, model options, API code, all schemas, verification and sitemap.");

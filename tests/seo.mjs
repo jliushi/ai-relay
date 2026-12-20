@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync, existsSync } from "node:fs";
-import { SITE, RELAYS, COMPARISON } from "../data.js";
+import { SITE, RELAYS } from "../data.js";
 
 const read = (name) => readFileSync(new URL("../" + name, import.meta.url), "utf8");
 const sitemap = read("sitemap.xml");
@@ -12,7 +12,6 @@ const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => 
 const fileFor = (url) => new URL(url).pathname.slice(new URL(SITE.url).pathname.length) || "index.html";
 const pages = entries.map((entry) => ({ ...entry, html: read(fileFor(entry.url)) }));
 const schema = (html) => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
-const esc = (text) => String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 test("every sitemap page has a unique title, correct canonical and matching dates", () => {
   const titles = new Set();
@@ -87,16 +86,9 @@ test("search and machine summaries recommend only verified, available relays", (
   }
 });
 
-test("comparison data and article navigation are visible and current", () => {
-  const html = read(COMPARISON.slug);
-  for (const id of COMPARISON.sections[0].compareRelays) {
-    const relay = RELAYS.find((r) => r.id === id);
-    for (const text of [relay.eligibility, relay.tools, relay.signup, relay.verifiedAt, relay.tested]) assert.ok(html.includes(esc(text)));
-  }
+test("article navigation is visible and template files stay excluded", () => {
   for (const { html, url } of pages.filter((p) => !/index|\/$/.test(p.url))) {
     for (const label of ["面包屑", "本文目录", "相关阅读"]) assert.ok(html.includes(`aria-label="${label}"`), `${url}: ${label}`);
   }
-  const article = schema(html).find((node) => node["@type"] === "Article");
-  assert.equal(article.datePublished, COMPARISON.published);
   assert.ok(read("_config.yml").includes("- template.html"), "exclude source template from Pages");
 });

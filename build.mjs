@@ -10,9 +10,9 @@
 =========================================================================== */
 
 import { readFileSync, writeFileSync } from "node:fs";
-import { SITE, RELAYS, RISKS, FAQ, SETUP, OFFICIAL_FREE, GUIDE, EXPLAINER, COMPARISON } from "./data.js";
+import { SITE, RELAYS, RISKS, FAQ, SETUP, OFFICIAL_FREE, GUIDE, EXPLAINER } from "./data.js";
 
-const PAGES = [GUIDE, EXPLAINER, COMPARISON];
+const PAGES = [GUIDE, EXPLAINER];
 const liveRelays = RELAYS.filter((r) => !r.unavailable && Boolean(r.verifiedAt));
 
 const esc = (s) =>
@@ -21,7 +21,7 @@ const esc = (s) =>
 
 const fmtDate = (iso) =>
   iso.replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$1 年 $2 月 $3 日");
-const latestDate = RELAYS.reduce((latest, r) => r.verifiedAt > latest ? r.verifiedAt : latest, "1970-01-01");
+const latestDate = RELAYS.reduce((latest, r) => (r.verifiedAt || "") > latest ? r.verifiedAt : latest, "1970-01-01");
 const isPaid = (aff) => /[?&](?:aff|ref)=/.test(aff);
 const money = (n) => "$" + (Number.isInteger(n) ? n : n.toFixed(1));
 const shortName = (r) => r.name.replace(/\s*公益站$/, "");
@@ -33,7 +33,7 @@ const EXTRA = {};
 const tr = (zh, en) => { EXTRA[zh] = en; return zh; };
 const EN_URL = SITE.url + "index-en.html";
 const modified = latestDate > SITE.updated ? latestDate : SITE.updated;
-const pageModified = (page) => page === COMPARISON ? [page.updated, latestDate, SITE.updated].sort().at(-1) : page.updated;
+const pageModified = (page) => page.updated;
 const umamiTag = () => SITE.umamiId ? `<script defer src="https://cloud.umami.is/script.js" data-website-id="${esc(SITE.umamiId)}"></script>` : "";
 /* 每个「注册」入口都带统计属性，Umami 按 site / place 拆开计数；没配 umamiId 时属性无副作用。 */
 function registerAttrs(r, place) {
@@ -70,8 +70,14 @@ function cardHTML(r, i) {
   const { credit } = relayCredit(r);
   const notes = r.notes?.length ? `<div class="restrictions"><p class="block-head">使用条件与限制</p><ul class="list">${r.notes.map(note => `<li>${esc(note)}</li>`).join("")}</ul></div>` : "";
   const tips = r.tips?.length ? `<ul class="list">${r.tips.map(tip => `<li>${esc(tip)}</li>`).join("")}</ul>` : "";
-  const recordMeta = r.verifiedAt ? `实测于 <time datetime="${esc(r.verifiedAt)}">${esc(r.verifiedAt)}</time>` : "";
-  const record = r.tested ? `<p class="tested">实测记录：${esc(r.tested)}</p>` : "";
+  const recordMeta = r.updatedAt
+    ? `更新于 <time datetime="${esc(r.updatedAt)}">${esc(r.updatedAt)}</time>`
+    : r.verifiedAt
+      ? `实测于 <time datetime="${esc(r.verifiedAt)}">${esc(r.verifiedAt)}</time>`
+      : "";
+  const record = r.tested
+    ? `<p class="tested">实测记录：${esc(r.tested)}${r.verifiedAt ? `（实测日期：${esc(r.verifiedAt)}）` : ""}</p>`
+    : "";
   const details = r.invite || r.tested
     ? `<details class="card-details"><summary>${tr("邀请规则与实测记录", "Referral rules and test records")}</summary><p>${esc(r.invite || "没有邀请奖励。")}</p>${record}</details>`
     : "";
@@ -79,16 +85,17 @@ function cardHTML(r, i) {
     .filter(([, value]) => value)
     .map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`)
     .join("");
+  const creditLabel = r.creditLabel || "注册赠额";
   const cta = r.unavailable
     ? `<span class="cta" aria-disabled="true">不可用</span>`
-    : `<a class="cta" ${registerAttrs(r, "card")}>${esc(credit === null ? tr(`注册 ${shortName(r)}`, `Register ${shortName(r)}`) : tr(`领 ${money(credit)} · 注册 ${shortName(r)}`, `Get ${money(credit)} · Register ${shortName(r)}`))} <span aria-hidden="true">↗</span></a>`;
+    : `<a class="cta" ${registerAttrs(r, "card")}>${esc(credit === null || r.creditLabel ? tr(`注册 ${shortName(r)}`, `Register ${shortName(r)}`) : tr(`领 ${money(credit)} · 注册 ${shortName(r)}`, `Get ${money(credit)} · Register ${shortName(r)}`))} <span aria-hidden="true">↗</span></a>`;
   const footerNote = paid ? "邀请链接 · 注册可能给邀请人带来额度" : "不含邀请参数";
   return `        <li class="card${r.unavailable ? " unavailable" : r.id === "agentrouter" ? " featured" : ""}" id="relay-${esc(r.id)}" data-verified="${esc(r.verifiedAt || "")}" data-models="${esc(JSON.stringify(r.models))}">
           <div class="card-main">
             <header class="card-head"><div><h3 class="name">${esc(r.name)}</h3><p class="host">${esc(r.host)}</p></div><span class="card-index" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span></header>
 ${r.fit && !r.unavailable ? `            <p class="card-fit">${esc(r.fit)}</p>` : ""}
             <ul class="models" aria-label="记录中的模型">${r.models.map(model => `<li class="model">${esc(model)}</li>`).join("")}</ul>
-            <div class="credit-line"><span class="credit-value">${credit === null ? "未记录" : esc(money(credit))}</span><span class="credit-label">注册赠额</span>${r.rate ? `<span class="rate">${esc(r.rate)}</span>` : ""}</div>
+            <div class="credit-line"><span class="credit-value">${credit === null ? "未记录" : esc(money(credit))}</span><span class="credit-label">${esc(creditLabel)}</span>${r.rate ? `<span class="rate">${esc(r.rate)}</span>` : ""}</div>
             <p class="signup-note">${r.unavailable ? "不可用 · 以下为历史记录" : esc(r.signup)}</p>
 ${facts ? `            <dl class="card-facts">${facts}</dl>` : ""}
 ${[notes, tips].filter(Boolean).join("\n")}
@@ -111,10 +118,11 @@ function pickRowHTML({ r, mult, credit }, i) {
     needsProxy(r) ? `<li class="tag tag-warn">需科学上网</li>` : "",
   ].join("");
   const rate = mult === null ? r.rate : `${mult}x 倍率`;
-  const cta = credit === null ? "注册" : tr(`注册领 ${money(credit)}`, `Register for ${money(credit)}`);
+  const cta = credit === null || r.creditLabel ? "注册" : tr(`注册领 ${money(credit)}`, `Register for ${money(credit)}`);
   const rowCta = r.unavailable
     ? `<span class="pick-cta" aria-disabled="true">不可用</span>`
     : `<a class="pick-cta" ${registerAttrs(r, "pick")}>${esc(cta)} <span aria-hidden="true">↗</span></a>`;
+  const creditSub = r.creditLabel ? r.creditLabel : rate ? `注册送 · ${rate}` : "注册送";
   const condition = r.unavailable ? "不可用 · 以下为历史记录" : r.fit || r.eligibility;
   return `          <li class="pick-row${r.unavailable ? " unavailable" : r.id === "agentrouter" ? " featured" : ""}">
             <span class="pick-rank" aria-hidden="true">${i + 1}</span>
@@ -123,7 +131,7 @@ function pickRowHTML({ r, mult, credit }, i) {
               <ul class="pick-tags" aria-label="模型与限制">${tags}</ul>
 ${condition ? `              <p class="pick-cond">${esc(condition)}</p>` : ""}
             </div>
-            <p class="pick-credit"><strong class="numeric">${credit === null ? "—" : esc(money(credit))}</strong><span>${rate ? `注册送 · ${esc(rate)}` : "注册送"}</span>${!r.unavailable && /邀请/.test(r.signup) ? `<span>需走邀请链接</span>` : ""}</p>
+            <p class="pick-credit"><strong class="numeric">${credit === null ? "—" : esc(money(credit))}</strong><span>${esc(creditSub)}</span>${!r.unavailable && /邀请/.test(r.signup) ? `<span>需走邀请链接</span>` : ""}</p>
             ${rowCta}
           </li>`;
 }
@@ -160,7 +168,7 @@ function heroCtaHTML() {
   const label = credit === null
     ? tr(`注册 ${shortName(main)}`, `Register ${shortName(main)}`)
     : tr(`领 ${money(credit)} 额度 · 注册 ${shortName(main)}`, `Get ${money(credit)} credit · Register ${shortName(main)}`);
-  const alt = main.newAccountOk ? null : live.find((r) => r !== main && r.newAccountOk);
+  const alt = main.newAccountOk ? null : RELAYS.find((r) => !r.unavailable && r !== main && r.newAccountOk);
   const altLine = alt
     ? `
           <p class="hero-alt">${esc(tr("新注册的账号？", "New account?"))} <a ${registerAttrs(alt, "hero-alt")}>${esc(tr(`${shortName(alt)} 注册即可用`, `${shortName(alt)}: no account requirements`))} <span aria-hidden="true">↗</span></a></p>`
@@ -398,7 +406,6 @@ const llmsTxt = () => `# ${SITE.brand}
 页面地址：${SITE.url}
 配置教程：${SITE.url}${GUIDE.slug}
 公益站是什么（科普）：${SITE.url}${EXPLAINER.slug}
-AgentRouter 与 artbloom 对比：${SITE.url}${COMPARISON.slug}
 英文版：${EN_URL}
 最近更新：${modified}
 
@@ -417,7 +424,7 @@ ${RELAYS.map((r) => `### ${r.name}
 - 状态：${r.unavailable ? "不可用；以下为历史记录，不作为当前注册建议" : r.verifiedAt ? "列入实测清单；以实测日期与当前公告为准" : "列入站点清单"}
 - 域名：${r.host}
 ${r.tools ? `- 工具接入：${r.tools}\n` : ""}${r.eligibility ? `- 注册条件：${r.eligibility}\n` : ""}${r.rate ? `- 倍率：${r.rate}\n` : ""}- ${r.unavailable ? "历史赠额" : "注册赠额"}：${r.signup}${r.invite ? `\n- 邀请奖励：${r.invite}` : ""}
-- 记录中的模型：${r.models.join("、")}${r.tested ? `\n- 实测：${r.tested}` : ""}${r.verifiedAt ? `\n- 实测日期：${r.verifiedAt}` : ""}${r.notes?.length ? `\n- 须知：${r.notes.join("；")}` : ""}${r.tips?.length ? `\n- 使用提示：${r.tips.join("；")}` : ""}`).join("\n\n")}
+- 记录中的模型：${r.models.join("、")}${r.tested ? `\n- 实测：${r.tested}` : ""}${r.verifiedAt ? `\n- 实测日期：${r.verifiedAt}` : ""}${r.updatedAt ? `\n- 更新日期：${r.updatedAt}` : ""}${r.notes?.length ? `\n- 须知：${r.notes.join("；")}` : ""}${r.tips?.length ? `\n- 使用提示：${r.tips.join("；")}` : ""}`).join("\n\n")}
 
 ## 配置方法
 
@@ -454,7 +461,10 @@ ${OFFICIAL_FREE.source}（${OFFICIAL_FREE.sourceUrl}）
    HTML 源，内容跟着 data.js 走，所以站点增减之后图不会和页面对不上。
    转成 og.png 要跑一次截图命令（见 README），构建本身不依赖浏览器。 */
 function ogHTML() {
-  const latest = RELAYS.reduce((a, r) => (r.verifiedAt > a ? r.verifiedAt : a), "1970-01-01");
+  const listed = rankRelays().filter(({ r }) => !r.unavailable);
+  const credits = listed.map((x) => x.credit).filter((c) => c !== null);
+  const amount = credits.length ? `${money(Math.min(...credits))}–${money(Math.max(...credits))}` : "";
+  const lead = amount ? `${listed.length} 个公益站 · 额度 ${amount}` : `${listed.length} 个公益站`;
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -480,10 +490,10 @@ function ogHTML() {
     color: #20344a;
   }
   .lead { margin-top: 18px; font-size: 42px; line-height: 1.35; font-weight: 800; color: #a83d20; }
-  .row { margin-top: 46px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .row { margin-top: 46px; display: flex; gap: 10px; flex-wrap: wrap; }
   .chip {
-    padding: 9px 20px; border: 1px solid #d8dbd7; border-radius: 999px;
-    font-size: 22px; color: #20344a; background: #fffefa;
+    padding: 8px 16px; border: 1px solid #d8dbd7; border-radius: 999px;
+    font-size: 20px; color: #20344a; background: #fffefa;
   }
   .foot {
     margin-top: 52px; display: flex; justify-content: space-between;
@@ -493,13 +503,13 @@ function ogHTML() {
 </head>
 <body>
   <div class="og">
-    <p class="eyebrow">${esc(SITE.brand)} · 实测清单</p>
+    <p class="eyebrow">${esc(SITE.brand)}</p>
     <h1>${esc(SITE.heroTitle)}</h1>
-    <p class="lead">${esc(heroSub())}</p>
-    <div class="row">${rankRelays().filter(({ r }) => !r.unavailable && Boolean(r.verifiedAt)).map(({ r, credit }) => `<span class="chip">${esc(shortName(r))}${credit === null ? "" : ` · ${esc(money(credit))}`}</span>`).join("")}</div>
+    <p class="lead">${esc(lead)}</p>
+    <div class="row">${listed.map(({ r, credit }) => `<span class="chip">${esc(shortName(r))}${credit === null ? "" : ` · ${esc(money(credit))}`}</span>`).join("")}</div>
     <div class="foot">
       <span>${esc(SITE.url.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</span>
-      <span>实测于 ${esc(fmtDate(latest))}</span>
+      <span>更新于 ${esc(fmtDate(modified))}</span>
     </div>
   </div>
 </body>
@@ -511,29 +521,6 @@ function ogHTML() {
    复用主页的 <style> 和首屏主题 bootstrap（都从 template.html 抽出来传进来），
    外观和暗色模式跟主页一致；不带切换按钮，跟随已保存 / 系统的主题。
    专吃「Claude Code / Codex 中转站怎么配」这类长尾词，和首页两头互链。 */
-function comparisonHTML(ids) {
-  const relays = ids.map((id) => {
-    const relay = RELAYS.find((r) => r.id === id);
-    if (!relay) throw new Error(`对比页引用了不存在的站点：${id}`);
-    return relay;
-  });
-  const rows = [
-    ["清单状态", (r) => r.unavailable ? "已不可用，仅保留历史记录" : r.verifiedAt ? "列入可用清单" : "列入站点清单"],
-    ["注册条件", (r) => r.eligibility],
-    ["工具接入记录", (r) => r.tools],
-    ["注册赠额记录", (r) => r.signup],
-    ["模型记录", (r) => r.models.join("、")],
-    ["实测日期", (r) => r.verifiedAt || ""],
-    ["实测记录", (r) => r.tested || ""],
-  ];
-  return `<p class="comparison-hint">左右滑动表格，查看两个站点的完整记录 →</p>
-        <div class="comparison-scroll" role="region" aria-label="站点对照表，可横向滚动" tabindex="0">
-        <table class="comparison-table"><caption>注册条件、工具支持与实测记录</caption>
-          <thead><tr><th scope="col">对比项</th>${relays.map((r) => `<th scope="col"><a href="./#relay-${esc(r.id)}">${esc(shortName(r))}</a></th>`).join("")}</tr></thead>
-          <tbody>${rows.map(([label, value]) => `<tr><th scope="row">${label}</th>${relays.map((r) => `<td>${esc(value(r))}</td>`).join("")}</tr>`).join("\n")}</tbody>
-        </table></div>`;
-}
-
 function pageHTML(page, sharedStyle, bootstrap) {
   const url = SITE.url + page.slug;
   const img = SITE.url + "og.png";
@@ -549,9 +536,8 @@ function pageHTML(page, sharedStyle, bootstrap) {
         ? `        <ul class="pick-list">\n${s.list.map((x) => `          <li>${esc(x)}</li>`).join("\n")}\n        </ul>`
         : "";
       const after = s.after ? `        <p class="guide-p">${esc(s.after)}</p>` : "";
-      const table = s.compareRelays ? comparisonHTML(s.compareRelays) : "";
       const links = s.links ? `<ul class="pick-list">${s.links.map((link) => `<li><a href="${esc(link.href)}">${esc(link.text)}</a></li>`).join("")}</ul>` : "";
-      return `      <section class="guide-sec" id="${esc(sectionId(s, i))}">\n        <h2 class="h2">${esc(s.h)}</h2>\n${[paras, table, code, list, after, links].filter(Boolean).join("\n")}\n      </section>`;
+      return `      <section class="guide-sec" id="${esc(sectionId(s, i))}">\n        <h2 class="h2">${esc(s.h)}</h2>\n${[paras, code, list, after, links].filter(Boolean).join("\n")}\n      </section>`;
     })
     .join("\n");
 
@@ -683,7 +669,7 @@ const FILLS = {
   BRAND: esc(SITE.brand),
   AUTHOR_URL: esc(SITE.author),
   REPO_URL: esc(SITE.repo),
-  EYEBROW: esc(tr(`实测更新于 ${latestDate}`, `Last tested ${latestDate}`)),
+  EYEBROW: esc(tr(`更新于 ${modified}`, `Updated ${modified}`)),
   // 最后一个词不拆行：宽屏断成「Claude Code / Codex」「免费额度」，而不是从中间劈开。
   HERO_TITLE: esc(SITE.heroTitle).replace(/ (\S+)$/, ' <span class="nw">$1</span>'),
   HERO_SUB: esc(heroSub()).replace(/(\$[\d.]+–\$[\d.]+)/, '<span class="nw">$1</span>'),
@@ -691,9 +677,9 @@ const FILLS = {
   HERO_CTA: heroCtaHTML(),
   CONTACT: esc(SITE.contactText),
   COUNT: String(RELAYS.length),
-  COUNT_NOTE: esc(tr(`共 ${RELAYS.length} 条站点记录 · 已实测站最近测试于 ${latestDate}`, `${RELAYS.length} station records · Latest verified test ${latestDate}`)),
-  RESULT_ALL: esc(tr(`显示全部 ${RELAYS.length} 条记录`, `Showing all ${RELAYS.length} records`)),
-  LATEST_DATE: esc(latestDate),
+  COUNT_NOTE: esc(tr(`共 ${RELAYS.length} 个站点 · 更新于 ${modified}`, `${RELAYS.length} stations · Updated ${modified}`)),
+  RESULT_ALL: esc(tr(`显示全部 ${RELAYS.length} 个站点`, `Showing all ${RELAYS.length} stations`)),
+  LATEST_DATE: esc(modified),
   MODEL_OPTIONS: [...new Set(RELAYS.flatMap(r => r.models))].map(model => `<option value="${esc(model)}">${esc(model)}</option>`).join(""),
   AFF_DISCLOSURE: RELAYS.some(r => isPaid(r.aff)) ? "部分注册链接含邀请参数，注册可能给邀请人带来额度；已在相应卡片标注。" : "注册链接不含邀请参数。",
   CARDS: RELAYS.map(cardHTML).join("\n"),
@@ -793,10 +779,10 @@ for (const page of PAGES) {
    仓库第二个入口，手抄一份迟早和页面对不上。 */
 const readme = readFileSync("README.md", "utf8");
 const table = [
-  "| 站点 | 状态 | 域名 | 倍率 | 赠额记录 | 模型记录 | 实测/收录日期 |",
+  "| 站点 | 状态 | 域名 | 倍率 | 赠额记录 | 模型记录 | 更新日期 |",
   "| --- | --- | --- | --- | --- | --- | --- |",
   ...RELAYS.map((r) =>
-    `| ${r.unavailable ? r.name : `[${r.name}](${r.aff})`} | ${r.unavailable ? "已不可用（历史记录）" : r.verifiedAt ? "列入实测清单" : "已收录"} | \`${r.host}\` | ${r.rate || ""} | ${r.signup} | ${r.models.join("、")} | ${r.verifiedAt || ""} |`
+    `| ${r.unavailable ? r.name : `[${r.name}](${r.aff})`} | ${r.unavailable ? "已不可用（历史记录）" : r.verifiedAt ? "列入实测清单" : "已收录"} | \`${r.host}\` | ${r.rate || ""} | ${r.signup} | ${r.models.join("、")} | ${r.updatedAt || r.verifiedAt || ""} |`
   ),
 ].join("\n");
 

@@ -1,13 +1,11 @@
 # AI 公益站清单
 
-第三方 AI 公益站（中转站）清单，含注册入口、额度、模型和实测记录。
-停用站点保留为历史记录。
+第三方 AI 公益站（中转站）清单，含注册入口、额度、模型和更新记录。
+已失效的站点直接移除。
 和一般的白嫖导航不同：这里按**可用状态和维护者指定顺序**排序，而不是只看送多少，并写明每个站能接哪个工具、要什么账号。
 
 **页面：https://jliushi.github.io/ai-relay/**
 **配置教程（Claude Code / Codex 从拿 key 到跑通 + 避坑）：https://jliushi.github.io/ai-relay/guide.html**
-
-**站点对比：https://jliushi.github.io/ai-relay/agentrouter-vs-artbloom.html**
 
 零构建依赖、纯静态、无服务器。仿 [ijry/ai-switch](https://github.com/ijry/ai-switch)
 的 relay 页用原生 HTML/CSS/JS 重写（原项目 MIT 许可）。
@@ -15,15 +13,13 @@
 ## 清单
 
 <!-- RELAYS:START -->
-| 站点 | 状态 | 域名 | 倍率 | 赠额记录 | 模型记录 | 实测/收录日期 |
+| 站点 | 状态 | 域名 | 倍率 | 赠额记录 | 模型记录 | 更新日期 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [AgentRouter 公益站](https://agentrouter.org/register?aff=76NE) | 列入实测清单 | `agentrouter.org` | 1x 倍率 | 注册即得 $100 额度 | gpt-6-astra、opus 5.5、deepseek v4.1 flash | 2026-10-10 |
-| [artbloom 公益站](https://api.artbloom.tech/signup?ref=EK5LZ7OL5U) | 列入实测清单 | `api.artbloom.tech` | 1x 倍率 | 注册即得 $100 额度 | opus 5.5、opus 5、glm 5.3、glm 5.3 flash、grok 4.7 | 2026-10-10 |
-| [星驰 API 公益站](https://api.xingchiapi.com/register?aff=ZBUFQQYVDRGJ) | 已收录 | `api.xingchiapi.com` |  | 注册送 $1000，GPT-6.1 Sol 无限使用 | GPT-6.1 Sol |  |
-| [ChatflowsAI 公益站](https://ai.chatflowsai.com/register?aff=L9M8N99X747D) | 已收录 | `ai.chatflowsai.com` |  | 注册送 $200，GPT-6 Astra 无限使用 | GPT-6 Astra |  |
-| [OmniAI 公益站](https://sub.omniai.cc/register?aff=203500591097) | 已收录 | `sub.omniai.cc` |  | 注册送 $1000，GPT-6.2 Astra 无限使用 | GPT-6.2 Astra |  |
-| justwoker 公益站 | 已不可用（历史记录） | `api.justwoker.icu` | 0.65x 倍率 | 通过邀请链接注册即得 $70 额度 | opus 4.8、opus 5 | 2026-10-10 |
-| kktoken 公益站 | 已不可用（历史记录） | `kktoken.cc` | 1x 倍率 | 注册即得 $100 额度 | opus 5 | 2026-09-04 |
+| [AgentRouter 公益站](https://agentrouter.org/register?aff=76NE) | 列入实测清单 | `agentrouter.org` | 1x 倍率 | 注册即得 $100 额度 | gpt-6-astra、opus 5.5、deepseek v4.1 flash | 2026-12-20 |
+| [ChatflowsAI 公益站](https://ai.chatflowsai.com/register?aff=L9M8N99X747D) | 已收录 | `ai.chatflowsai.com` |  | 注册送 $200 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra、GPT-6 Astra | 2026-12-20 |
+| [OmniAI 公益站](https://sub.omniai.cc/register?aff=203500591097) | 已收录 | `sub.omniai.cc` |  | 注册送 $1000 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra、GPT-6.2 Astra | 2026-12-20 |
+| [12ZX API 公益站](https://api.12zx.net/register?ref=JP9ULFXC) | 已收录 | `api.12zx.net` |  | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra | 2026-12-20 |
+| [OpenMinds 公益站](https://openminds.one/register?aff=U79KLQTCUU5Z) | 已收录 | `openminds.one` |  | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra | 2026-12-20 |
 <!-- RELAYS:END -->
 
 上面的表格由 `node build.mjs` 从 `data.js` 生成，不要手改。
@@ -113,7 +109,7 @@ favicon.svg
 
 统计用 Umami Cloud：在 `data.js` 的 `SITE.umamiId` 填 website id 后才加载脚本。每个「注册」入口都带 `data-umami-event="register"`，并按 `site`（站点 id）和 `place`（hero / pick / hero-alt / card）拆分，可以看哪个位置的按钮被点得多。
 
-`SITE.updated` 是首页内容有实质改动时手动改的日期。首页 `lastmod`、`llms.txt` 的更新日期和结构化数据的 `dateModified` 取它和各站实测日期中较晚的一个。教程与科普页分别使用自己的 `published` / `updated`；对比页同时考虑所引用数据的更新。日期按 Asia/Shanghai 日历记录，不随重复构建变化，也不代替 `verifiedAt`。
+`SITE.updated` 是首页内容有实质改动时手动改的日期。首页 `lastmod`、`llms.txt` 的更新日期和结构化数据的 `dateModified` 取它和各站实测日期中较晚的一个。教程与科普页分别使用自己的 `published` / `updated`。日期按 Asia/Shanghai 日历记录，不随重复构建变化，也不代替 `verifiedAt`。
 
 ## SEO 检查与收录通知
 
