@@ -72,7 +72,7 @@ export const SITE = {
      跳过那一行，不会往页面里塞空标签。 */
   /* Umami Cloud 的 website id（cloud.umami.is 里新建站点后复制）。留空则不加载统计脚本，
      页面里的「注册」按钮仍带着 data-umami-event 属性，填上之后才会开始计数。 */
-  umamiId: "",
+  umamiId: "be29f586-6427-4989-bd78-8b603a8422f9",
 
   googleVerification: "X5psQCpL0MgNS2SGTUDBeddNupFq2alnYJaO9CkGnkI",
   baiduVerification: "",
