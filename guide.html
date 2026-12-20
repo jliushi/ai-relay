@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#f7f5ef">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://jliushi.github.io/ai-relay/guide.html">
+<link rel="alternate" type="text/plain" href="https://jliushi.github.io/ai-relay/llms.txt" title="LLMs summary">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI 公益站清单">
 <meta property="og:locale" content="zh_CN">
@@ -38,7 +39,8 @@
       "name": "AI 公益站清单",
       "inLanguage": [
         "zh-CN",
-        "en"
+        "en",
+        "ru"
       ]
     },
     {
@@ -47,6 +49,8 @@
       "url": "https://jliushi.github.io/ai-relay/guide.html",
       "name": "Claude Code / Codex 中转站配置教程：API Key、Base URL 与报错排查",
       "inLanguage": "zh-CN",
+      "datePublished": "2026-09-28",
+      "dateModified": "2026-12-20",
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       },
@@ -340,6 +344,12 @@ html.dark .cta { color: #1b1410; }
 .comparison-table th[scope="row"] { width: 24%; }
 .comparison-table td { width: 38%; color: var(--muted); }
 .comparison-hint { display: none; margin-top: 15px; font-size: 12px; color: var(--muted); }
+.relay-compare { margin: 0 0 24px; }
+.relay-compare .comparison-scroll { margin-top: 8px; }
+.relay-compare .comparison-table { min-width: 720px; }
+.relay-compare .comparison-table th[scope="row"] { width: 16%; white-space: nowrap; }
+.relay-compare .comparison-table td { width: auto; }
+.relay-compare .comparison-table td code, .relay-compare .comparison-table td time { white-space: nowrap; }
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; grid-template-areas: "intro" "pick" "steps"; grid-template-rows: none; gap: 0; }
   .hero-intro .hero-lead { max-width: 65ch; }
@@ -356,18 +366,19 @@ html.dark .cta { color: #1b1410; }
   .brand-mark { width: 28px; height: 28px; }
   .desktop-nav { display: none; }
   .hero { padding: 26px 0 4px; }
-  .hero-title { font-size: 30px; }
+  .hero-title { font-size: clamp(25px, 7.5vw, 30px); overflow-wrap: anywhere; }
   .hero-lead { margin-top: 14px; font-size: 15px; line-height: 1.8; }
   .pick { margin-top: 22px; }
   .pick-head { padding: 14px 16px 12px; }
   .pick-row { grid-template-columns: 18px minmax(0, 1fr) auto; grid-template-areas: "rank info credit" "rank cta cta"; gap: 12px; padding: 16px; }
   .pick-rank { grid-area: rank; }
   .pick-info { grid-area: info; }
-  .pick-credit { grid-area: credit; align-self: start; }
+  .pick-credit { grid-area: credit; align-self: start; white-space: normal; }
   .pick-credit strong { font-size: 23px; }
   .pick-cta { grid-area: cta; width: 100%; }
   .btn-hero { width: 100%; }
   .pick-foot { padding: 12px 16px 14px; }
+  .pick-foot a { display: inline-block; margin-left: 0; white-space: normal; }
   .risk-strip { margin-top: 22px; font-size: 12px; padding: 12px 14px; gap: 7px; }
   .risk-strip p { flex-basis: 100%; }
   .h2 { font-size: 23px; }
@@ -393,7 +404,14 @@ html.dark .cta { color: #1b1410; }
 .unavailable { filter: grayscale(1); color: var(--muted); background: var(--bg); }
 .unavailable .pick-name, .unavailable .credit-value, .unavailable .numeric { color: var(--muted); }
 .unavailable .cta, .unavailable .pick-cta { background: #777; color: #fff; cursor: not-allowed; }
-#language-toggle { white-space: nowrap; padding: 6px 10px; }
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.lang-switch .nav-link { min-height: 34px; padding: 4px 8px; font-size: 13px; border-radius: 4px; white-space: nowrap; }
+.lang-switch .nav-link[aria-current="page"] { background: var(--navy); color: #fff; font-weight: 700; }
+html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); color: var(--bg); }
+@media (max-width: 480px) {
+  .pick-row { grid-template-columns: 18px minmax(0, 1fr); grid-template-areas: "rank info" "rank credit" "rank cta"; gap: 10px 12px; }
+  .pick-credit { display: flex; flex-wrap: wrap; align-items: baseline; justify-items: start; text-align: left; gap: 4px 10px; }
+}
 @media(max-width: 600px) { .topbar-inner { gap: 8px; flex-wrap: wrap; padding-block: 12px; } .topbar-right { gap: 10px; } }
 </style>
 
@@ -408,6 +426,8 @@ html.dark .cta { color: #1b1410; }
     </a>
     <div class="topbar-right">
       <a class="nav-link" href="./">← 返回清单</a>
+      <a class="nav-link" href="index-en.html" lang="en" hreflang="en">EN</a>
+      <a class="nav-link" href="index-ru.html" lang="ru" hreflang="ru">RU</a>
       <a class="nav-link desktop-nav" href="https://github.com/jliushi" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>

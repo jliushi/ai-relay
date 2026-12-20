@@ -27,18 +27,57 @@ const money = (n) => "$" + (Number.isInteger(n) ? n : n.toFixed(1));
 const shortName = (r) => r.name.replace(/\s*公益站$/, "");
 const BRAND_MARK = `<svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#20344a"/><path d="M8 11h10M8 16h7M8 21h5" stroke="#fffefa" stroke-width="2" stroke-linecap="round"/><path d="m20 12-4 10h5l4-10z" fill="#ed9c72"/></svg>`;
 
-/* 构建期才知道的文案（数量、站名、金额）写不进 en.json，生成时顺手登记英文，
-   最后和 en.json 合并成一张翻译表。 */
-const EXTRA = {};
-const tr = (zh, en) => { EXTRA[zh] = en; return zh; };
+/* 构建期才知道的文案（数量、站名、金额）写不进翻译表，生成时顺手登记英文与俄文，
+   最后分别和 en.json / ru.json 合并。 */
+const EXTRA = { en: {}, ru: {} };
+const tr = (zh, en, ru = en) => { EXTRA.en[zh] = en; EXTRA.ru[zh] = ru; return zh; };
+const ruPlural = (n, one, few, many) => {
+  const m10 = n % 10, m100 = n % 100;
+  return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many;
+};
 const EN_URL = SITE.url + "index-en.html";
+const RU_URL = SITE.url + "index-ru.html";
+const LOCALES = [
+  {
+    key: "en",
+    file: "en.json",
+    fileName: "index-en.html",
+    url: EN_URL,
+    htmlLang: "en",
+    schemaLang: "en",
+    ogLocale: "en_US",
+    switchLabel: "Language",
+    resultTemplate: "`Showing ${count} / ${cards.length} stations`",
+    staleNotice: "Last tested over three months ago. Information may have changed; check the station.",
+    lightLabel: "Switch to light mode",
+    darkLabel: "Switch to dark mode",
+  },
+  {
+    key: "ru",
+    file: "ru.json",
+    fileName: "index-ru.html",
+    url: RU_URL,
+    htmlLang: "ru",
+    schemaLang: "ru",
+    ogLocale: "ru_RU",
+    switchLabel: "Язык",
+    resultTemplate: "`Показано ${count} из ${cards.length} сервисов`",
+    staleNotice: "Последняя проверка была более трёх месяцев назад. Информация могла устареть — сверьтесь с сайтом сервиса.",
+    lightLabel: "Включить светлую тему",
+    darkLabel: "Включить тёмную тему",
+  },
+];
 const modified = latestDate > SITE.updated ? latestDate : SITE.updated;
 const pageModified = (page) => page.updated;
 const umamiTag = () => SITE.umamiId ? `<script defer src="https://cloud.umami.is/script.js" data-website-id="${esc(SITE.umamiId)}"></script>` : "";
 /* 每个「注册」入口都带统计属性，Umami 按 site / place 拆开计数；没配 umamiId 时属性无副作用。 */
 function registerAttrs(r, place) {
   const paid = isPaid(r.aff);
-  const label = tr(`${r.name}：${paid ? "通过邀请链接注册" : "前往注册"}（新窗口）`, `${shortName(r)}: ${paid ? "register via referral link" : "register"} (new window)`);
+  const label = tr(
+    `${r.name}：${paid ? "通过邀请链接注册" : "前往注册"}（新窗口）`,
+    `${shortName(r)}: ${paid ? "register via referral link" : "register"} (new window)`,
+    `${shortName(r)}: ${paid ? "регистрация по реферальной ссылке" : "регистрация"} (в новом окне)`
+  );
   return `href="${esc(r.aff)}" target="_blank" rel="${paid ? "noopener nofollow sponsored" : "noopener nofollow"}" aria-label="${esc(label)}" data-umami-event="register" data-umami-event-site="${esc(r.id)}" data-umami-event-place="${place}"`;
 }
 
@@ -57,11 +96,13 @@ const rankRelays = () => RELAYS.map(relayCredit);
 /* H1 第二行跟着数据走：站点增减、赠额变化都不用改文案。只数可用的站。 */
 function heroSub() {
   const live = liveRelays;
+  const enUnit = live.length === 1 ? "relay" : "relays";
+  const ruCount = `${live.length} ${ruPlural(live.length, "доступный сервис", "доступных сервиса", "доступных сервисов")}`;
   const credits = live.map((r) => relayCredit(r).credit).filter((c) => c !== null);
-  if (!credits.length) return tr(`${live.length} 个可用公益站`, `${live.length} available relays`);
+  if (!credits.length) return tr(`${live.length} 个可用公益站`, `${live.length} available ${enUnit}`, ruCount);
   const lo = Math.min(...credits), hi = Math.max(...credits);
   const amount = lo === hi ? money(hi) : `${money(lo)}–${money(hi)}`;
-  return tr(`${live.length} 个可用公益站，注册送 ${amount}`, `${live.length} available relays · ${amount} signup credit`);
+  return tr(`${live.length} 个可用公益站，注册送 ${amount}`, `${live.length} available ${enUnit} · ${amount} signup credit`, `${ruCount} · ${amount} при регистрации`);
 }
 
 /* 重要须知常驻，不再使用悬停覆盖层。邀请奖励和实测原文保留在原生 details 中。 */
@@ -79,7 +120,7 @@ function cardHTML(r, i) {
     ? `<p class="tested">实测记录：${esc(r.tested)}${r.verifiedAt ? `（实测日期：${esc(r.verifiedAt)}）` : ""}</p>`
     : "";
   const details = r.invite || r.tested
-    ? `<details class="card-details"><summary>${tr("邀请规则与实测记录", "Referral rules and test records")}</summary><p>${esc(r.invite || "没有邀请奖励。")}</p>${record}</details>`
+    ? `<details class="card-details"><summary>${tr("邀请规则与实测记录", "Referral rules and test records", "Реферальные правила и история проверок")}</summary><p>${esc(r.invite || "没有邀请奖励。")}</p>${record}</details>`
     : "";
   const facts = [["工具接入", r.tools], ["注册条件", r.eligibility]]
     .filter(([, value]) => value)
@@ -88,7 +129,7 @@ function cardHTML(r, i) {
   const creditLabel = r.creditLabel || "注册赠额";
   const cta = r.unavailable
     ? `<span class="cta" aria-disabled="true">不可用</span>`
-    : `<a class="cta" ${registerAttrs(r, "card")}>${esc(credit === null || r.creditLabel ? tr(`注册 ${shortName(r)}`, `Register ${shortName(r)}`) : tr(`领 ${money(credit)} · 注册 ${shortName(r)}`, `Get ${money(credit)} · Register ${shortName(r)}`))} <span aria-hidden="true">↗</span></a>`;
+    : `<a class="cta" ${registerAttrs(r, "card")}>${esc(credit === null || r.creditLabel ? tr(`注册 ${shortName(r)}`, `Register ${shortName(r)}`, `Регистрация: ${shortName(r)}`) : tr(`领 ${money(credit)} · 注册 ${shortName(r)}`, `Get ${money(credit)} · Register ${shortName(r)}`, `Получить ${money(credit)} · ${shortName(r)}`))} <span aria-hidden="true">↗</span></a>`;
   const footerNote = paid ? "邀请链接 · 注册可能给邀请人带来额度" : "不含邀请参数";
   return `        <li class="card${r.unavailable ? " unavailable" : r.id === "agentrouter" ? " featured" : ""}" id="relay-${esc(r.id)}" data-verified="${esc(r.verifiedAt || "")}" data-models="${esc(JSON.stringify(r.models))}">
           <div class="card-main">
@@ -113,12 +154,12 @@ const needsProxy = (r) => (r.notes || []).some((note) => note.includes("科学�
 function pickRowHTML({ r, mult, credit }, i) {
   const tags = [
     ...r.models.map((m) => `<li class="tag">${esc(m)}</li>`),
-    r.newAccountOk ? `<li class="tag tag-ok">${esc(tr("新账号可用", "New accounts OK"))}</li>` : "",
+    r.newAccountOk ? `<li class="tag tag-ok">${esc(tr("新账号可用", "New accounts OK", "Для новых аккаунтов"))}</li>` : "",
     claudeOnly(r) ? `<li class="tag tag-warn">仅 Claude Code</li>` : "",
     needsProxy(r) ? `<li class="tag tag-warn">需科学上网</li>` : "",
   ].join("");
   const rate = mult === null ? r.rate : `${mult}x 倍率`;
-  const cta = credit === null || r.creditLabel ? "注册" : tr(`注册领 ${money(credit)}`, `Register for ${money(credit)}`);
+  const cta = credit === null || r.creditLabel ? "注册" : tr(`注册领 ${money(credit)}`, `Register for ${money(credit)}`, `Забрать ${money(credit)}`);
   const rowCta = r.unavailable
     ? `<span class="pick-cta" aria-disabled="true">不可用</span>`
     : `<a class="pick-cta" ${registerAttrs(r, "pick")}>${esc(cta)} <span aria-hidden="true">↗</span></a>`;
@@ -145,14 +186,14 @@ function pickHTML() {
   const history = gone.length
     ? `
         <details class="pick-history">
-          <summary>${esc(tr(`历史记录（${gone.length} 个已不可用）`, `History (${gone.length} unavailable)`))}</summary>
+          <summary>${esc(tr(`历史记录（${gone.length} 个已不可用）`, `History (${gone.length} unavailable)`, `Архив (${gone.length} недоступных)`))}</summary>
           <ol class="pick-rows">
 ${rows(gone, listed.length)}
           </ol>
         </details>`
     : "";
-  const paid = RELAYS.some((r) => isPaid(r.aff)) ? esc(tr("注册链接含邀请参数。", "Registration links include referral parameters.")) : "";
-  return `        <div class="pick-head"><h2 class="pick-title" id="pick-title">${esc(tr(`${listed.length} 个公益站`, `${listed.length} AI relay listings`))}</h2></div>
+  const paid = RELAYS.some((r) => isPaid(r.aff)) ? esc(tr("注册链接含邀请参数。", "Registration links include referral parameters.", "Ссылки содержат реферальные параметры.")) : "";
+  return `        <div class="pick-head"><h2 class="pick-title" id="pick-title">${esc(tr(`${listed.length} 个公益站`, `${listed.length} AI relay listings`, `${listed.length} AI-прокси в списке`))}</h2></div>
         <ol class="pick-rows">
 ${rows(listed, 0)}
         </ol>${history}
@@ -166,16 +207,34 @@ function heroCtaHTML() {
   if (!main) return "";
   const { credit } = relayCredit(main);
   const label = credit === null
-    ? tr(`注册 ${shortName(main)}`, `Register ${shortName(main)}`)
-    : tr(`领 ${money(credit)} 额度 · 注册 ${shortName(main)}`, `Get ${money(credit)} credit · Register ${shortName(main)}`);
+    ? tr(`注册 ${shortName(main)}`, `Register ${shortName(main)}`, `Регистрация: ${shortName(main)}`)
+    : tr(`领 ${money(credit)} 额度 · 注册 ${shortName(main)}`, `Get ${money(credit)} credit · Register ${shortName(main)}`, `Получить ${money(credit)} · ${shortName(main)}`);
   const alt = main.newAccountOk ? null : RELAYS.find((r) => !r.unavailable && r !== main && r.newAccountOk);
   const altLine = alt
     ? `
-          <p class="hero-alt">${esc(tr("新注册的账号？", "New account?"))} <a ${registerAttrs(alt, "hero-alt")}>${esc(tr(`${shortName(alt)} 注册即可用`, `${shortName(alt)}: no account requirements`))} <span aria-hidden="true">↗</span></a></p>`
+          <p class="hero-alt">${esc(tr("新注册的账号？", "New account?", "Новый аккаунт?"))} <a ${registerAttrs(alt, "hero-alt")}>${esc(tr(`${shortName(alt)} 注册即可用`, `${shortName(alt)}: no account requirements`, `${shortName(alt)}: без требований к стажу`))} <span aria-hidden="true">↗</span></a></p>`
     : "";
   return `<div class="hero-cta">
           <a class="btn-hero" ${registerAttrs(main, "hero")}>${esc(label)} <span aria-hidden="true">↗</span></a>${altLine}
         </div>`;
+}
+
+function compareTableHTML() {
+  const rows = RELAYS.filter((r) => !r.unavailable).map((r) =>
+    `          <tr><th scope="row"><a href="#relay-${esc(r.id)}">${esc(shortName(r))}</a></th><td><code>${esc(r.host)}</code></td><td>${esc(r.signup)}</td><td>${esc(r.models.join("、"))}</td><td>${esc(r.eligibility || "")}</td><td><time datetime="${esc(r.updatedAt || r.verifiedAt || "")}">${esc(r.updatedAt || r.verifiedAt || "")}</time></td></tr>`
+  ).join("\n");
+  return `      <div class="relay-compare">
+        <p class="comparison-hint">左右滑动查看完整表格 →</p>
+        <div class="comparison-scroll" role="region" aria-label="站点快速对照表，可横向滚动" tabindex="0">
+          <table class="comparison-table">
+            <caption>各公益站额度、模型、注册条件与更新日期对照</caption>
+            <thead><tr><th scope="col">站点</th><th scope="col">域名</th><th scope="col">额度与签到</th><th scope="col">记录中的模型</th><th scope="col">注册条件</th><th scope="col">更新日期</th></tr></thead>
+            <tbody>
+${rows}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
 }
 
 /* ---------- 配置方法 ----------
@@ -258,7 +317,7 @@ function jsonLd() {
       url: SITE.url,
       name: SITE.brand,
       description: SITE.description,
-      inLanguage: "zh-CN",
+      inLanguage: ["zh-CN", "en", "ru"],
       publisher: { "@id": person["@id"] },
     },
     person,
@@ -271,8 +330,10 @@ function jsonLd() {
       inLanguage: "zh-CN",
       isPartOf: { "@id": SITE.url + "#website" },
       mainEntity: { "@id": SITE.url + "#relay-list" },
+      workTranslation: [{ "@id": EN_URL }, { "@id": RU_URL }],
       datePublished: dPub,
       dateModified: dMod,
+      lastReviewed: dMod,
       author: { "@id": person["@id"] },
       publisher: { "@id": person["@id"] },
       primaryImageOfPage: { "@type": "ImageObject", url: img, width: 1200, height: 630 },
@@ -346,10 +407,15 @@ function headHTML() {
 <link rel="canonical" href="${esc(SITE.url)}">
 <link rel="alternate" hreflang="zh-CN" href="${esc(SITE.url)}">
 <link rel="alternate" hreflang="en" href="${esc(EN_URL)}">
-<link rel="alternate" hreflang="x-default" href="${esc(SITE.url)}">${verify.length ? "\n" + verify.join("\n") : ""}
+<link rel="alternate" hreflang="ru" href="${esc(RU_URL)}">
+<link rel="alternate" hreflang="x-default" href="${esc(SITE.url)}">
+<link rel="alternate" type="text/plain" href="${esc(SITE.url)}llms.txt" title="LLMs summary">${verify.length ? "\n" + verify.join("\n") : ""}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(SITE.brand)}">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:updated_time" content="${esc(modified)}">
 <meta property="og:url" content="${esc(SITE.url)}">
 <meta property="og:title" content="${esc(SITE.title)}">
 <meta property="og:description" content="${esc(SITE.description)}">
@@ -369,11 +435,12 @@ ${jsonLd()}${umamiTag() ? "\n" + umamiTag() : ""}`;
 
 const alternates = `    <xhtml:link rel="alternate" hreflang="zh-CN" href="${SITE.url}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${EN_URL}"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="${RU_URL}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE.url}"/>`;
 
 const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[SITE.url, EN_URL].map((loc) => `  <url>
+${[SITE.url, EN_URL, RU_URL].map((loc) => `  <url>
     <loc>${loc}</loc>
     <lastmod>${modified}</lastmod>
     <changefreq>weekly</changefreq>
@@ -407,6 +474,7 @@ const llmsTxt = () => `# ${SITE.brand}
 配置教程：${SITE.url}${GUIDE.slug}
 公益站是什么（科普）：${SITE.url}${EXPLAINER.slug}
 英文版：${EN_URL}
+俄文版：${RU_URL}
 最近更新：${modified}
 
 ## 收录标准与免责
@@ -418,6 +486,10 @@ ${RISKS.items.map((r) => `- **${r.head}**：${r.body}`).join("\n")}
 部分注册链接含邀请参数，卡片页脚已标注。
 
 ## 站点清单（共 ${RELAYS.length} 个）
+
+| 站点 | 域名 | 额度与签到 | 记录中的模型 | 注册条件 | 更新日期 |
+| --- | --- | --- | --- | --- | --- |
+${RELAYS.filter((r) => !r.unavailable).map((r) => `| ${shortName(r)} | ${r.host} | ${r.signup} | ${r.models.join(", ")} | ${r.eligibility || ""} | ${r.updatedAt || r.verifiedAt || ""} |`).join("\n")}
 
 ${RELAYS.map((r) => `### ${r.name}
 
@@ -455,6 +527,34 @@ ${OFFICIAL_FREE.lead}
 ${OFFICIAL_FREE.items.map((it) => `- **${it.name}**（${it.url}）：${it.note}`).join("\n")}
 
 ${OFFICIAL_FREE.source}（${OFFICIAL_FREE.sourceUrl}）
+
+## English Summary
+
+AI Relay Directory compares free API credits, daily check-in bonuses, model coverage, and signup rules for third-party relays used with Claude Code and Codex.
+
+- Chinese (default): ${SITE.url}
+- English: ${EN_URL}
+- Russian: ${RU_URL}
+- Setup guide (Chinese): ${SITE.url}${GUIDE.slug}
+- Concept explainer (Chinese): ${SITE.url}${EXPLAINER.slug}
+- Updated: ${modified}
+
+Key facts:
+- AgentRouter (agentrouter.org): $100 signup credit, 1x pricing, Claude Code & Codex, requires GitHub account created before 2026, tested ${RELAYS.find((r) => r.id === "agentrouter")?.verifiedAt || ""}.
+- ChatflowsAI (ai.chatflowsai.com): $200 signup credit, free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra / GPT-6 Astra, open registration.
+- OmniAI (sub.omniai.cc): $1,000 signup credit, free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra / GPT-6.2 Astra, open registration.
+- 12ZX API (api.12zx.net): free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra, email verification & CAPTCHA required.
+- OpenMinds (openminds.one): free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra, common email verification & CAPTCHA required; API base URL https://openminds.one/v1. Terms permit model training and commercial licensing on authorized requests/outputs.
+
+## Краткое описание (RU)
+
+Каталог бесплатных AI-прокси (шлюзов API) для Claude Code и Codex: бонусы при регистрации, ежедневный чек-ин ($100), модели GPT-6.1 Sol / GPT-6.3 Astra и условия регистрации.
+
+- Китайская версия (основная): ${SITE.url}
+- Английская версия: ${EN_URL}
+- Русская версия: ${RU_URL}
+- Инструкция по настройке (кит.): ${SITE.url}${GUIDE.slug}
+- Дата обновления: ${modified}
 `;
 /* ---------- og.html ----------
    社交分享和部分 AI 抓取器要一张 1200x630 的预览图。这里生成的是那张图的
@@ -546,10 +646,10 @@ function pageHTML(page, sharedStyle, bootstrap) {
     .map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.h, text: [...(s.body || []), s.after].filter(Boolean).join(" ") }));
 
   const graph = [
-    { "@type": "WebSite", "@id": SITE.url + "#website", url: SITE.url, name: SITE.brand, inLanguage: ["zh-CN", "en"] },
+    { "@type": "WebSite", "@id": SITE.url + "#website", url: SITE.url, name: SITE.brand, inLanguage: ["zh-CN", "en", "ru"] },
     {
       "@type": "WebPage", "@id": url, url, name: page.title,
-      inLanguage: "zh-CN", isPartOf: { "@id": SITE.url + "#website" },
+      inLanguage: "zh-CN", datePublished: dPub, dateModified: dMod, isPartOf: { "@id": SITE.url + "#website" },
       mainEntity: { "@id": url + "#article" }, breadcrumb: { "@id": url + "#breadcrumb" },
     },
     {
@@ -592,6 +692,7 @@ function pageHTML(page, sharedStyle, bootstrap) {
 <meta name="theme-color" content="#f7f5ef">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="${esc(url)}">
+<link rel="alternate" type="text/plain" href="${esc(SITE.url)}llms.txt" title="LLMs summary">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="${esc(SITE.brand)}">
 <meta property="og:locale" content="zh_CN">
@@ -627,6 +728,8 @@ ${umamiTag()}
     </a>
     <div class="topbar-right">
       <a class="nav-link" href="./">← 返回清单</a>
+      <a class="nav-link" href="index-en.html" lang="en" hreflang="en">EN</a>
+      <a class="nav-link" href="index-ru.html" lang="ru" hreflang="ru">RU</a>
       <a class="nav-link desktop-nav" href="${esc(SITE.author)}" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
@@ -669,7 +772,7 @@ const FILLS = {
   BRAND: esc(SITE.brand),
   AUTHOR_URL: esc(SITE.author),
   REPO_URL: esc(SITE.repo),
-  EYEBROW: esc(tr(`更新于 ${modified}`, `Updated ${modified}`)),
+  EYEBROW: esc(tr(`更新于 ${modified}`, `Updated ${modified}`, `Обновлено ${modified}`)),
   // 最后一个词不拆行：宽屏断成「Claude Code / Codex」「免费额度」，而不是从中间劈开。
   HERO_TITLE: esc(SITE.heroTitle).replace(/ (\S+)$/, ' <span class="nw">$1</span>'),
   HERO_SUB: esc(heroSub()).replace(/(\$[\d.]+–\$[\d.]+)/, '<span class="nw">$1</span>'),
@@ -677,12 +780,13 @@ const FILLS = {
   HERO_CTA: heroCtaHTML(),
   CONTACT: esc(SITE.contactText),
   COUNT: String(RELAYS.length),
-  COUNT_NOTE: esc(tr(`共 ${RELAYS.length} 个站点 · 更新于 ${modified}`, `${RELAYS.length} stations · Updated ${modified}`)),
-  RESULT_ALL: esc(tr(`显示全部 ${RELAYS.length} 个站点`, `Showing all ${RELAYS.length} stations`)),
+  COUNT_NOTE: esc(tr(`共 ${RELAYS.length} 个站点 · 更新于 ${modified}`, `${RELAYS.length} stations · Updated ${modified}`, `Всего ${RELAYS.length} ${ruPlural(RELAYS.length, "сервис", "сервиса", "сервисов")} · Обновлено ${modified}`)),
+  RESULT_ALL: esc(tr(`显示全部 ${RELAYS.length} 个站点`, `Showing all ${RELAYS.length} stations`, `Показано сервисов: ${RELAYS.length}`)),
   LATEST_DATE: esc(modified),
   MODEL_OPTIONS: [...new Set(RELAYS.flatMap(r => r.models))].map(model => `<option value="${esc(model)}">${esc(model)}</option>`).join(""),
   AFF_DISCLOSURE: RELAYS.some(r => isPaid(r.aff)) ? "部分注册链接含邀请参数，注册可能给邀请人带来额度；已在相应卡片标注。" : "注册链接不含邀请参数。",
   CARDS: RELAYS.map(cardHTML).join("\n"),
+  COMPARE_TABLE: compareTableHTML(),
   PICK: pickHTML(),
   SETUP: setupHTML(),
   OFFICIAL_FREE: officialFreeHTML(),
@@ -707,9 +811,8 @@ if (left) {
   process.exit(1);
 }
 
-// Both languages are static, so content and switching work without JavaScript.
-// 中文是根地址（搜索流量几乎都是中文关键词），英文放 index-en.html。
-const translations = { ...JSON.parse(readFileSync("en.json", "utf8")), ...EXTRA };
+// All languages are static, so content and switching work without JavaScript.
+// 中文是根地址，英文放 index-en.html，俄文放 index-ru.html。
 const chinese = out;
 writeFileSync("index.html", chinese);
 // 旧地址 index-zh.html 可能已被收录，留一个指向根地址的跳转页，不让它 404。
@@ -724,40 +827,62 @@ writeFileSync("index-zh.html", `<!DOCTYPE html>
 <body><p><a href="./">${esc(SITE.title)}</a></p></body>
 </html>
 `);
-for (const [zh, en] of Object.entries(translations).sort((a, b) => b[0].length - a[0].length)) {
-  out = out.split(esc(zh)).join(esc(en));
+
+function langSwitchHTML(activeKey, label) {
+  const cur = (key) => activeKey === key ? ' aria-current="page"' : "";
+  return `<div class="lang-switch" role="group" aria-label="${esc(label)}"><a class="nav-link" href="./" lang="zh-CN" hreflang="zh-CN"${cur("zh")} title="中文">中文</a><a class="nav-link" href="index-en.html" lang="en" hreflang="en"${cur("en")} title="English">EN</a><a class="nav-link" href="index-ru.html" lang="ru" hreflang="ru"${cur("ru")} title="Русский">RU</a></div>`;
 }
-out = out.replace('<html lang="zh-CN">', '<html lang="en">')
-  .replace('href="index-en.html" lang="en">English', 'href="./" lang="zh-CN">中文')
-  .replace('<a class="brand" href="./">', '<a class="brand" href="index-en.html">')
-  .replace(`<link rel="canonical" href="${esc(SITE.url)}">`, `<link rel="canonical" href="${esc(EN_URL)}">`)
-  .replace(`<meta property="og:url" content="${esc(SITE.url)}">`, `<meta property="og:url" content="${esc(EN_URL)}">`)
-  .replaceAll('"inLanguage": "zh-CN"', '"inLanguage": "en"')
-  .replace('content="zh_CN"', 'content="en_US"')
-  .replace('`显示 ${count} / ${cards.length} 个站点`', '`Showing ${count} / ${cards.length} stations`')
-  .replace('距上次实测已超过三个月，信息可能已变化，请以站点为准。', 'Last tested over three months ago. Information may have changed; check the station.')
-  .replace('切换浅色模式', 'Switch to light mode')
-  .replace('切换深色模式', 'Switch to dark mode');
-// Translate structured data values separately, preserving valid JSON.
-out = out.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (_, open, json, close) => {
+
+function localizeHome(sourceHtml, cfg) {
+  const translations = { ...JSON.parse(readFileSync(cfg.file, "utf8")), ...EXTRA[cfg.key] };
   const entries = Object.entries(translations).sort((a, b) => b[0].length - a[0].length);
-  const localize = value => typeof value === "string"
-    ? value === "zh-CN" ? "en" : translations[value] ?? entries.reduce((text, [zh, en]) => text.split(zh).join(en), value)
-    : Array.isArray(value) ? value.map(localize)
-    : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).map(([key, val]) => [key, localize(val)])) : value;
-  // 从中文原始 JSON 读取，避免 HTML 转义/替换影响结构化数据里的引号。
-  const source = chinese.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
-  const data = localize(JSON.parse(source));
-  const webpage = data["@graph"].find((node) => node["@type"] === "WebPage");
-  webpage["@id"] = EN_URL;
-  webpage.url = EN_URL;
-  webpage.mainEntity = { "@id": EN_URL + "#relay-list" };
-  const list = data["@graph"].find((node) => node["@type"] === "ItemList");
-  list["@id"] = EN_URL + "#relay-list";
-  for (const item of list.itemListElement) item.url = item.url.replace(SITE.url + "#", EN_URL + "#");
-  return open + JSON.stringify(data, null, 2) + close;
-});
-writeFileSync("index-en.html", out);
+  let html = sourceHtml;
+  for (const [zh, target] of entries) {
+    html = html.split(esc(zh)).join(esc(target));
+  }
+  const allOgLocales = ["zh_CN", "en_US", "ru_RU"];
+  const ogBlock = `<meta property="og:locale" content="${cfg.ogLocale}">\n` +
+    allOgLocales.filter((loc) => loc !== cfg.ogLocale).map((loc) => `<meta property="og:locale:alternate" content="${loc}">`).join("\n");
+  html = html
+    .replace('<html lang="zh-CN">', `<html lang="${cfg.htmlLang}">`)
+    .replace(/<div class="lang-switch"[\s\S]*?<\/div>/, langSwitchHTML(cfg.key, cfg.switchLabel))
+    .replace('<a class="brand" href="./">', `<a class="brand" href="${cfg.fileName}">`)
+    .replace(`<link rel="canonical" href="${esc(SITE.url)}">`, `<link rel="canonical" href="${esc(cfg.url)}">`)
+    .replace(`<meta property="og:url" content="${esc(SITE.url)}">`, `<meta property="og:url" content="${esc(cfg.url)}">`)
+    .replaceAll('"inLanguage": "zh-CN"', `"inLanguage": "${cfg.schemaLang}"`)
+    .replace(/<meta property="og:locale" content="zh_CN">\n<meta property="og:locale:alternate" content="en_US">\n<meta property="og:locale:alternate" content="ru_RU">/, ogBlock)
+    .replace('`显示 ${count} / ${cards.length} 个站点`', cfg.resultTemplate)
+    .replace('距上次实测已超过三个月，信息可能已变化，请以站点为准。', cfg.staleNotice)
+    .replace('切换浅色模式', cfg.lightLabel)
+    .replace('切换深色模式', cfg.darkLabel);
+  // Translate structured data values separately, preserving valid JSON.
+  html = html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (_, open, _json, close) => {
+    const localize = (value) => typeof value === "string"
+      ? value === "zh-CN" ? cfg.schemaLang : translations[value] ?? entries.reduce((text, [zh, target]) => text.split(zh).join(target), value)
+      : Array.isArray(value) ? value.map(localize)
+      : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, localize(v)])) : value;
+    // 从中文原始 JSON 读取，避免 HTML 转义/替换影响结构化数据里的引号。
+    const source = sourceHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
+    const data = localize(JSON.parse(source));
+    const website = data["@graph"].find((node) => node["@type"] === "WebSite");
+    website.inLanguage = ["zh-CN", "en", "ru"];
+    const webpage = data["@graph"].find((node) => node["@type"] === "WebPage");
+    webpage["@id"] = cfg.url;
+    webpage.url = cfg.url;
+    webpage.mainEntity = { "@id": cfg.url + "#relay-list" };
+    delete webpage.workTranslation;
+    webpage.translationOfWork = { "@id": SITE.url };
+    const list = data["@graph"].find((node) => node["@type"] === "ItemList");
+    list["@id"] = cfg.url + "#relay-list";
+    for (const item of list.itemListElement) item.url = item.url.replace(SITE.url + "#", cfg.url + "#");
+    return open + JSON.stringify(data, null, 2) + close;
+  });
+  return html;
+}
+
+for (const cfg of LOCALES) {
+  writeFileSync(cfg.fileName, localizeHome(chinese, cfg));
+}
 writeFileSync("sitemap.xml", sitemap());
 writeFileSync("robots.txt", robots());
 writeFileSync("llms.txt", llmsTxt());
@@ -808,7 +933,7 @@ const text = out
 
 console.log(`index.html    ${RELAYS.length} 张卡片 · ${FAQ.length} 条问答`);
 console.log(`子页面        ${PAGES.map((p) => p.slug).join(" · ")}`);
-console.log(`sitemap.xml   ${PAGES.length + 2} 条 URL`);
+console.log(`sitemap.xml   ${PAGES.length + LOCALES.length + 1} 条 URL`);
 console.log(`robots.txt    放行全部抓取器`);
 console.log(`llms.txt      ${llmsTxt().length} 字`);
 console.log(`og.html       预览图源（截图命令见 README）`);

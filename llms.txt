@@ -1,11 +1,12 @@
 # AI 公益站清单
 
-> 对比 AgentRouter、ChatflowsAI、OmniAI、12ZX API、OpenMinds 等 AI 公益站的免费 API 额度、注册条件与 Claude Code / Codex 接入支持。附更新日期、配置教程和常见报错排查。
+> 对比 AgentRouter、ChatflowsAI、OmniAI、12ZX API、OpenMinds 等 AI 公益站的免费 API 额度、每日签到、GPT-6.1 Sol / GPT-6.3 Astra 支持与 Claude Code / Codex 配置教程。
 
 页面地址：https://jliushi.github.io/ai-relay/
 配置教程：https://jliushi.github.io/ai-relay/guide.html
 公益站是什么（科普）：https://jliushi.github.io/ai-relay/what-is-ai-relay.html
 英文版：https://jliushi.github.io/ai-relay/index-en.html
+俄文版：https://jliushi.github.io/ai-relay/index-ru.html
 最近更新：2026-12-20
 
 ## 收录标准与免责
@@ -20,6 +21,14 @@
 部分注册链接含邀请参数，卡片页脚已标注。
 
 ## 站点清单（共 5 个）
+
+| 站点 | 域名 | 额度与签到 | 记录中的模型 | 注册条件 | 更新日期 |
+| --- | --- | --- | --- | --- | --- |
+| AgentRouter | agentrouter.org | 注册即得 $100 额度 | gpt-6-astra, opus 5.5, deepseek v4.1 flash | 用 2026 年前注册的 GitHub 老账号 | 2026-12-20 |
+| ChatflowsAI | ai.chatflowsai.com | 注册送 $200 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra, GPT-6 Astra | 注册即可用 | 2026-12-20 |
+| OmniAI | sub.omniai.cc | 注册送 $1000 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra, GPT-6.2 Astra | 注册即可用 | 2026-12-20 |
+| 12ZX API | api.12zx.net | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra | 注册即可用（需邮箱验证） | 2026-12-20 |
+| OpenMinds | openminds.one | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra | 注册即可用（需常用邮箱验证） | 2026-12-20 |
 
 ### AgentRouter 公益站
 
@@ -123,6 +132,14 @@ wire_api = "chat"
 
 ## 常见问题
 
+### GPT-6.1 Sol / GPT-6.3 Astra 在哪些公益站可用？
+
+当前清单中，ChatflowsAI（ai.chatflowsai.com）、OmniAI（sub.omniai.cc）、12ZX API（api.12zx.net）和 OpenMinds（openminds.one）均标注支持 GPT-6.1 Sol 与 GPT-6.3 Astra，且为完全公益、每天签到送 $100 额度。具体模型 ID 和可用时段以各站点控制台显示为准。
+
+### 哪些公益站支持新账号注册和每日签到领额度？
+
+ChatflowsAI 和 OmniAI 开放新账号注册且支持每日签到（同时分别标注注册送 $200 / $1000）；12ZX API 与 OpenMinds 也支持新账号注册和每日签到（需邮箱验证与人机验证）。AgentRouter 要求 2026 年前注册的 GitHub 老账号，每日重登可签到领 25 额度。
+
 ### 这么多公益站，到底该挑哪个？
 
 先排除不符合自己账号和工具条件的站：AgentRouter 需要 2026 年前注册的 GitHub 老账号，Claude Code 和 Codex 都能接；ChatflowsAI、OmniAI、12ZX API、OpenMinds 新账号可注册，标注支持 GPT-6.1 Sol / GPT-6.3 Astra，且完全公益、每天签到送 $100 额度。
@@ -179,3 +196,31 @@ Claude Code 里环境变量的优先级高于订阅登录，所以只要设了 A
 - **智谱开放平台（GLM）**（https://open.bigmodel.cn/）：GLM 系列有免费模型，国内直连，中文场景强。
 
 更全的官方免费额度目录（含数十家 provider）见 itsfree.ai。（https://itsfree.ai/）
+
+## English Summary
+
+AI Relay Directory compares free API credits, daily check-in bonuses, model coverage, and signup rules for third-party relays used with Claude Code and Codex.
+
+- Chinese (default): https://jliushi.github.io/ai-relay/
+- English: https://jliushi.github.io/ai-relay/index-en.html
+- Russian: https://jliushi.github.io/ai-relay/index-ru.html
+- Setup guide (Chinese): https://jliushi.github.io/ai-relay/guide.html
+- Concept explainer (Chinese): https://jliushi.github.io/ai-relay/what-is-ai-relay.html
+- Updated: 2026-12-20
+
+Key facts:
+- AgentRouter (agentrouter.org): $100 signup credit, 1x pricing, Claude Code & Codex, requires GitHub account created before 2026, tested 2026-10-10.
+- ChatflowsAI (ai.chatflowsai.com): $200 signup credit, free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra / GPT-6 Astra, open registration.
+- OmniAI (sub.omniai.cc): $1,000 signup credit, free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra / GPT-6.2 Astra, open registration.
+- 12ZX API (api.12zx.net): free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra, email verification & CAPTCHA required.
+- OpenMinds (openminds.one): free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra, common email verification & CAPTCHA required; API base URL https://openminds.one/v1. Terms permit model training and commercial licensing on authorized requests/outputs.
+
+## Краткое описание (RU)
+
+Каталог бесплатных AI-прокси (шлюзов API) для Claude Code и Codex: бонусы при регистрации, ежедневный чек-ин ($100), модели GPT-6.1 Sol / GPT-6.3 Astra и условия регистрации.
+
+- Китайская версия (основная): https://jliushi.github.io/ai-relay/
+- Английская версия: https://jliushi.github.io/ai-relay/index-en.html
+- Русская версия: https://jliushi.github.io/ai-relay/index-ru.html
+- Инструкция по настройке (кит.): https://jliushi.github.io/ai-relay/guide.html
+- Дата обновления: 2026-12-20

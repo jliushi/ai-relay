@@ -27,7 +27,7 @@ export const SITE = {
   // 标题说明页面用途；模型与额度的时效信息放在正文和实测记录里。
   title: "AI 公益站清单：Claude Code / Codex 免费 API 额度与配置",
   description:
-    "对比 AgentRouter、ChatflowsAI、OmniAI、12ZX API、OpenMinds 等 AI 公益站的免费 API 额度、注册条件与 Claude Code / Codex 接入支持。附更新日期、配置教程和常见报错排查。",
+    "对比 AgentRouter、ChatflowsAI、OmniAI、12ZX API、OpenMinds 等 AI 公益站的免费 API 额度、每日签到、GPT-6.1 Sol / GPT-6.3 Astra 支持与 Claude Code / Codex 配置教程。",
   keywords: [
     "公益站",
     "公益站大全",
@@ -262,6 +262,14 @@ export const RISKS = {
 --------------------------------------------------------------------------- */
 
 export const FAQ = [
+  {
+    q: "GPT-6.1 Sol / GPT-6.3 Astra 在哪些公益站可用？",
+    a: "当前清单中，ChatflowsAI（ai.chatflowsai.com）、OmniAI（sub.omniai.cc）、12ZX API（api.12zx.net）和 OpenMinds（openminds.one）均标注支持 GPT-6.1 Sol 与 GPT-6.3 Astra，且为完全公益、每天签到送 $100 额度。具体模型 ID 和可用时段以各站点控制台显示为准。",
+  },
+  {
+    q: "哪些公益站支持新账号注册和每日签到领额度？",
+    a: "ChatflowsAI 和 OmniAI 开放新账号注册且支持每日签到（同时分别标注注册送 $200 / $1000）；12ZX API 与 OpenMinds 也支持新账号注册和每日签到（需邮箱验证与人机验证）。AgentRouter 要求 2026 年前注册的 GitHub 老账号，每日重登可签到领 25 额度。",
+  },
   {
     q: "这么多公益站，到底该挑哪个？",
     a: "先排除不符合自己账号和工具条件的站：AgentRouter 需要 2026 年前注册的 GitHub 老账号，Claude Code 和 Codex 都能接；ChatflowsAI、OmniAI、12ZX API、OpenMinds 新账号可注册，标注支持 GPT-6.1 Sol / GPT-6.3 Astra，且完全公益、每天签到送 $100 额度。",

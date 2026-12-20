@@ -51,23 +51,29 @@ test("all internal links and fragment targets resolve without JavaScript", () =>
 });
 
 test("language variants self-canonicalize and reference each other", () => {
-  for (const name of ["index.html", "index-en.html"]) {
+  const variants = [
+    ["index.html", SITE.url, "zh-CN"],
+    ["index-en.html", SITE.url + "index-en.html", "en"],
+    ["index-ru.html", SITE.url + "index-ru.html", "ru"],
+  ];
+  for (const [name, url, langCode] of variants) {
     const html = read(name);
-    for (const [lang, href] of [["zh-CN", SITE.url], ["en", SITE.url + "index-en.html"], ["x-default", SITE.url]]) {
-      assert.ok(html.includes(`hreflang="${lang}" href="${href}"`));
+    for (const [lang, href] of [["zh-CN", SITE.url], ["en", SITE.url + "index-en.html"], ["ru", SITE.url + "index-ru.html"], ["x-default", SITE.url]]) {
+      assert.ok(html.includes(`hreflang="${lang}" href="${href}"`), `${name}: hreflang ${lang}`);
+    }
+    const graph = schema(html);
+    assert.equal(graph.find((node) => node["@type"] === "WebPage")["@id"], url);
+    assert.equal(graph.find((node) => node["@type"] === "WebPage").inLanguage, langCode);
+    if (name !== "index.html") {
+      assert.ok(!/[\u4e00-\u9fff]/.test(html.match(/<title>(.*?)<\/title>/)[1]), `${name}: translated title`);
     }
   }
-  const english = read("index-en.html");
-  assert.ok(!/[\u4e00-\u9fff]/.test(english.match(/<title>(.*?)<\/title>/)[1]));
-  const graph = schema(english);
-  assert.equal(graph.find((node) => node["@type"] === "WebPage")["@id"], SITE.url + "index-en.html");
-  assert.equal(graph.find((node) => node["@type"] === "WebPage").inLanguage, "en");
   assert.ok(!entries.some((entry) => /index-zh|template|og\.html/.test(entry.url)));
 });
 
 test("search and machine summaries recommend only verified, available relays", () => {
   const live = RELAYS.filter((relay) => !relay.unavailable && Boolean(relay.verifiedAt));
-  for (const name of ["index.html", "index-en.html"]) {
+  for (const name of ["index.html", "index-en.html", "index-ru.html"]) {
     const list = schema(read(name)).find((node) => node["@type"] === "ItemList");
     assert.equal(list.numberOfItems, live.length);
     assert.deepEqual(list.itemListElement.map((item) => new URL(item.url).hash), live.map((r) => "#relay-" + r.id));
@@ -83,6 +89,30 @@ test("search and machine summaries recommend only verified, available relays", (
     assert.ok(summary.includes(relay.signup));
     assert.ok(!summary.includes("待实测") && !summary.includes("用户提交"));
     assert.ok(read("README.md").includes(`](${relay.aff})`));
+  }
+});
+
+test("GEO summary, comparison table and multilingual metadata stay aligned", () => {
+  const llms = read("llms.txt");
+  assert.ok(llms.includes("## English Summary") && llms.includes("## Краткое описание (RU)"));
+  assert.ok(llms.includes("| 站点 | 域名 | 额度与签到 | 记录中的模型 | 注册条件 | 更新日期 |"));
+  for (const [name, expectedLocale, altLocales] of [
+    ["index.html", "zh_CN", ["en_US", "ru_RU"]],
+    ["index-en.html", "en_US", ["zh_CN", "ru_RU"]],
+    ["index-ru.html", "ru_RU", ["zh_CN", "en_US"]],
+  ]) {
+    const html = read(name);
+    assert.ok(html.includes(`type="text/plain" href="${SITE.url}llms.txt"`), `${name}: llms.txt discovery`);
+    assert.ok(html.includes(`<meta property="og:locale" content="${expectedLocale}">`), `${name}: og:locale`);
+    for (const loc of altLocales) {
+      assert.ok(html.includes(`<meta property="og:locale:alternate" content="${loc}">`), `${name}: og:locale:alternate ${loc}`);
+    }
+    assert.ok(html.includes('<table class="comparison-table">'), `${name}: semantic comparison table`);
+    const wp = schema(html).find((node) => node["@type"] === "WebPage");
+    assert.ok(wp.lastReviewed === SITE.updated, `${name}: lastReviewed matches update date`);
+    if (name === "index.html") assert.equal(wp.workTranslation.length, 2);
+    else assert.equal(wp.translationOfWork["@id"], SITE.url);
+    assert.deepEqual(schema(html).find((node) => node["@type"] === "WebSite").inLanguage, ["zh-CN", "en", "ru"]);
   }
 });
 

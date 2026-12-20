@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 公益站清单：Claude Code / Codex 免费 API 额度与配置</title>
-<meta name="description" content="对比 AgentRouter、ChatflowsAI、OmniAI、12ZX API、OpenMinds 等 AI 公益站的免费 API 额度、注册条件与 Claude Code / Codex 接入支持。附更新日期、配置教程和常见报错排查。">
+<meta name="description" content="对比 AgentRouter、ChatflowsAI、OmniAI、12ZX API、OpenMinds 等 AI 公益站的免费 API 额度、每日签到、GPT-6.1 Sol / GPT-6.3 Astra 支持与 Claude Code / Codex 配置教程。">
 <meta name="keywords" content="公益站，公益站大全，AI 公益站，AI 公益站大全，AI 中转站，Claude Code 公益站，Claude Code 中转站，Claude Code 免费，白嫖 Claude Code，Codex 公益站，Codex 中转站，opus 5 免费额度，claude 镜像站，免费 API 额度，New API 中转站，AgentRouter，gpt-6-astra 免费，opus 5.5 免费额度，deepseek v4.1 flash，glm 5.3，grok 4.7，ChatflowsAI，OmniAI，12ZX API，OpenMinds，GPT-6.1 Sol，GPT-6.3 Astra，GPT-6 Astra，GPT-6.2 Astra">
 <meta name="author" content="jliushi">
 <meta name="theme-color" content="#f7f5ef">
@@ -12,21 +12,26 @@
 <link rel="canonical" href="https://jliushi.github.io/ai-relay/">
 <link rel="alternate" hreflang="zh-CN" href="https://jliushi.github.io/ai-relay/">
 <link rel="alternate" hreflang="en" href="https://jliushi.github.io/ai-relay/index-en.html">
+<link rel="alternate" hreflang="ru" href="https://jliushi.github.io/ai-relay/index-ru.html">
 <link rel="alternate" hreflang="x-default" href="https://jliushi.github.io/ai-relay/">
+<link rel="alternate" type="text/plain" href="https://jliushi.github.io/ai-relay/llms.txt" title="LLMs summary">
 <meta name="google-site-verification" content="X5psQCpL0MgNS2SGTUDBeddNupFq2alnYJaO9CkGnkI">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI 公益站清单">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:updated_time" content="2026-12-20">
 <meta property="og:url" content="https://jliushi.github.io/ai-relay/">
 <meta property="og:title" content="AI 公益站清单：Claude Code / Codex 免费 API 额度与配置">
-<meta property="og:description" content="对比 AgentRouter、ChatflowsAI、OmniAI、12ZX API、OpenMinds 等 AI 公益站的免费 API 额度、注册条件与 Claude Code / Codex 接入支持。附更新日期、配置教程和常见报错排查。">
+<meta property="og:description" content="对比 AgentRouter、ChatflowsAI、OmniAI、12ZX API、OpenMinds 等 AI 公益站的免费 API 额度、每日签到、GPT-6.1 Sol / GPT-6.3 Astra 支持与 Claude Code / Codex 配置教程。">
 <meta property="og:image" content="https://jliushi.github.io/ai-relay/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AI 公益站清单 — AgentRouter">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI 公益站清单：Claude Code / Codex 免费 API 额度与配置">
-<meta name="twitter:description" content="对比 AgentRouter、ChatflowsAI、OmniAI、12ZX API、OpenMinds 等 AI 公益站的免费 API 额度、注册条件与 Claude Code / Codex 接入支持。附更新日期、配置教程和常见报错排查。">
+<meta name="twitter:description" content="对比 AgentRouter、ChatflowsAI、OmniAI、12ZX API、OpenMinds 等 AI 公益站的免费 API 额度、每日签到、GPT-6.1 Sol / GPT-6.3 Astra 支持与 Claude Code / Codex 配置教程。">
 <meta name="twitter:image" content="https://jliushi.github.io/ai-relay/og.png">
 <meta name="twitter:image:alt" content="AI 公益站清单">
 <script type="application/ld+json">
@@ -38,8 +43,12 @@
       "@id": "https://jliushi.github.io/ai-relay/#website",
       "url": "https://jliushi.github.io/ai-relay/",
       "name": "AI 公益站清单",
-      "description": "对比 AgentRouter、ChatflowsAI、OmniAI、12ZX API、OpenMinds 等 AI 公益站的免费 API 额度、注册条件与 Claude Code / Codex 接入支持。附更新日期、配置教程和常见报错排查。",
-      "inLanguage": "zh-CN",
+      "description": "对比 AgentRouter、ChatflowsAI、OmniAI、12ZX API、OpenMinds 等 AI 公益站的免费 API 额度、每日签到、GPT-6.1 Sol / GPT-6.3 Astra 支持与 Claude Code / Codex 配置教程。",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "ru"
+      ],
       "publisher": {
         "@id": "https://jliushi.github.io/ai-relay/#author"
       }
@@ -58,7 +67,7 @@
       "@id": "https://jliushi.github.io/ai-relay/",
       "url": "https://jliushi.github.io/ai-relay/",
       "name": "AI 公益站清单：Claude Code / Codex 免费 API 额度与配置",
-      "description": "对比 AgentRouter、ChatflowsAI、OmniAI、12ZX API、OpenMinds 等 AI 公益站的免费 API 额度、注册条件与 Claude Code / Codex 接入支持。附更新日期、配置教程和常见报错排查。",
+      "description": "对比 AgentRouter、ChatflowsAI、OmniAI、12ZX API、OpenMinds 等 AI 公益站的免费 API 额度、每日签到、GPT-6.1 Sol / GPT-6.3 Astra 支持与 Claude Code / Codex 配置教程。",
       "inLanguage": "zh-CN",
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
@@ -66,8 +75,17 @@
       "mainEntity": {
         "@id": "https://jliushi.github.io/ai-relay/#relay-list"
       },
+      "workTranslation": [
+        {
+          "@id": "https://jliushi.github.io/ai-relay/index-en.html"
+        },
+        {
+          "@id": "https://jliushi.github.io/ai-relay/index-ru.html"
+        }
+      ],
       "datePublished": "2026-09-04",
       "dateModified": "2026-12-20",
+      "lastReviewed": "2026-12-20",
       "author": {
         "@id": "https://jliushi.github.io/ai-relay/#author"
       },
@@ -155,6 +173,22 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "GPT-6.1 Sol / GPT-6.3 Astra 在哪些公益站可用？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "当前清单中，ChatflowsAI（ai.chatflowsai.com）、OmniAI（sub.omniai.cc）、12ZX API（api.12zx.net）和 OpenMinds（openminds.one）均标注支持 GPT-6.1 Sol 与 GPT-6.3 Astra，且为完全公益、每天签到送 $100 额度。具体模型 ID 和可用时段以各站点控制台显示为准。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "哪些公益站支持新账号注册和每日签到领额度？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ChatflowsAI 和 OmniAI 开放新账号注册且支持每日签到（同时分别标注注册送 $200 / $1000）；12ZX API 与 OpenMinds 也支持新账号注册和每日签到（需邮箱验证与人机验证）。AgentRouter 要求 2026 年前注册的 GitHub 老账号，每日重登可签到领 25 额度。"
+          }
+        },
         {
           "@type": "Question",
           "name": "这么多公益站，到底该挑哪个？",
@@ -465,6 +499,12 @@ html.dark .cta { color: #1b1410; }
 .comparison-table th[scope="row"] { width: 24%; }
 .comparison-table td { width: 38%; color: var(--muted); }
 .comparison-hint { display: none; margin-top: 15px; font-size: 12px; color: var(--muted); }
+.relay-compare { margin: 0 0 24px; }
+.relay-compare .comparison-scroll { margin-top: 8px; }
+.relay-compare .comparison-table { min-width: 720px; }
+.relay-compare .comparison-table th[scope="row"] { width: 16%; white-space: nowrap; }
+.relay-compare .comparison-table td { width: auto; }
+.relay-compare .comparison-table td code, .relay-compare .comparison-table td time { white-space: nowrap; }
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; grid-template-areas: "intro" "pick" "steps"; grid-template-rows: none; gap: 0; }
   .hero-intro .hero-lead { max-width: 65ch; }
@@ -481,18 +521,19 @@ html.dark .cta { color: #1b1410; }
   .brand-mark { width: 28px; height: 28px; }
   .desktop-nav { display: none; }
   .hero { padding: 26px 0 4px; }
-  .hero-title { font-size: 30px; }
+  .hero-title { font-size: clamp(25px, 7.5vw, 30px); overflow-wrap: anywhere; }
   .hero-lead { margin-top: 14px; font-size: 15px; line-height: 1.8; }
   .pick { margin-top: 22px; }
   .pick-head { padding: 14px 16px 12px; }
   .pick-row { grid-template-columns: 18px minmax(0, 1fr) auto; grid-template-areas: "rank info credit" "rank cta cta"; gap: 12px; padding: 16px; }
   .pick-rank { grid-area: rank; }
   .pick-info { grid-area: info; }
-  .pick-credit { grid-area: credit; align-self: start; }
+  .pick-credit { grid-area: credit; align-self: start; white-space: normal; }
   .pick-credit strong { font-size: 23px; }
   .pick-cta { grid-area: cta; width: 100%; }
   .btn-hero { width: 100%; }
   .pick-foot { padding: 12px 16px 14px; }
+  .pick-foot a { display: inline-block; margin-left: 0; white-space: normal; }
   .risk-strip { margin-top: 22px; font-size: 12px; padding: 12px 14px; gap: 7px; }
   .risk-strip p { flex-basis: 100%; }
   .h2 { font-size: 23px; }
@@ -518,7 +559,14 @@ html.dark .cta { color: #1b1410; }
 .unavailable { filter: grayscale(1); color: var(--muted); background: var(--bg); }
 .unavailable .pick-name, .unavailable .credit-value, .unavailable .numeric { color: var(--muted); }
 .unavailable .cta, .unavailable .pick-cta { background: #777; color: #fff; cursor: not-allowed; }
-#language-toggle { white-space: nowrap; padding: 6px 10px; }
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.lang-switch .nav-link { min-height: 34px; padding: 4px 8px; font-size: 13px; border-radius: 4px; white-space: nowrap; }
+.lang-switch .nav-link[aria-current="page"] { background: var(--navy); color: #fff; font-weight: 700; }
+html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); color: var(--bg); }
+@media (max-width: 480px) {
+  .pick-row { grid-template-columns: 18px minmax(0, 1fr); grid-template-areas: "rank info" "rank credit" "rank cta"; gap: 10px 12px; }
+  .pick-credit { display: flex; flex-wrap: wrap; align-items: baseline; justify-items: start; text-align: left; gap: 4px 10px; }
+}
 @media(max-width: 600px) { .topbar-inner { gap: 8px; flex-wrap: wrap; padding-block: 12px; } .topbar-right { gap: 10px; } }
 </style>
 </head>
@@ -535,7 +583,7 @@ html.dark .cta { color: #1b1410; }
       <a class="nav-link desktop-nav" href="#setup">配置方法</a>
       <a class="nav-link desktop-nav" href="#faq">常见问题</a>
       <a class="nav-link" href="guide.html">配置教程</a>
-      <a class="nav-link" id="language-toggle" href="index-en.html" lang="en">English</a>
+      <div class="lang-switch" role="group" aria-label="切换语言"><a class="nav-link" href="./" lang="zh-CN" hreflang="zh-CN" aria-current="page" title="中文">中文</a><a class="nav-link" href="index-en.html" lang="en" hreflang="en" title="English">EN</a><a class="nav-link" href="index-ru.html" lang="ru" hreflang="ru" title="Русский">RU</a></div>
       <button class="theme-btn" type="button" id="theme-toggle" aria-label="切换深色模式" aria-pressed="false" hidden><span aria-hidden="true">◐</span></button>
     </nav>
   </div>
@@ -622,6 +670,22 @@ html.dark .cta { color: #1b1410; }
   <section class="band" id="stations" aria-labelledby="stations-title">
     <div class="wrap">
       <div class="section-head"><div><p class="section-kicker">DETAILS / 站点详情</p><h2 class="h2" id="stations-title">每个站的注册条件与使用提示</h2></div><span class="section-note">共 5 个站点 · 更新于 2026-12-20</span></div>
+      <div class="relay-compare">
+        <p class="comparison-hint">左右滑动查看完整表格 →</p>
+        <div class="comparison-scroll" role="region" aria-label="站点快速对照表，可横向滚动" tabindex="0">
+          <table class="comparison-table">
+            <caption>各公益站额度、模型、注册条件与更新日期对照</caption>
+            <thead><tr><th scope="col">站点</th><th scope="col">域名</th><th scope="col">额度与签到</th><th scope="col">记录中的模型</th><th scope="col">注册条件</th><th scope="col">更新日期</th></tr></thead>
+            <tbody>
+          <tr><th scope="row"><a href="#relay-agentrouter">AgentRouter</a></th><td><code>agentrouter.org</code></td><td>注册即得 $100 额度</td><td>gpt-6-astra、opus 5.5、deepseek v4.1 flash</td><td>用 2026 年前注册的 GitHub 老账号</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+          <tr><th scope="row"><a href="#relay-chatflowsai">ChatflowsAI</a></th><td><code>ai.chatflowsai.com</code></td><td>注册送 $200 · 完全公益，每天签到送 $100 额度</td><td>GPT-6.1 Sol、GPT-6.3 Astra、GPT-6 Astra</td><td>注册即可用</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+          <tr><th scope="row"><a href="#relay-omniai">OmniAI</a></th><td><code>sub.omniai.cc</code></td><td>注册送 $1000 · 完全公益，每天签到送 $100 额度</td><td>GPT-6.1 Sol、GPT-6.3 Astra、GPT-6.2 Astra</td><td>注册即可用</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+          <tr><th scope="row"><a href="#relay-12zx">12ZX API</a></th><td><code>api.12zx.net</code></td><td>完全公益，每天签到送 $100 额度</td><td>GPT-6.1 Sol、GPT-6.3 Astra</td><td>注册即可用（需邮箱验证）</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+          <tr><th scope="row"><a href="#relay-openminds">OpenMinds</a></th><td><code>openminds.one</code></td><td>完全公益，每天签到送 $100 额度</td><td>GPT-6.1 Sol、GPT-6.3 Astra</td><td>注册即可用（需常用邮箱验证）</td><td><time datetime="2026-12-20">2026-12-20</time></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
       <form class="filter-bar" id="filters" role="search" aria-label="筛选站点" hidden>
         <label class="filter-field" for="search">搜索站点、模型或条件<input id="search" type="search" placeholder="例如 AgentRouter、GitHub、签到" autocomplete="off"></label>
         <label class="filter-field" for="model-filter">模型范围<select id="model-filter"><option value="all">全部模型</option><option value="gpt-6-astra">gpt-6-astra</option><option value="opus 5.5">opus 5.5</option><option value="deepseek v4.1 flash">deepseek v4.1 flash</option><option value="GPT-6.1 Sol">GPT-6.1 Sol</option><option value="GPT-6.3 Astra">GPT-6.3 Astra</option><option value="GPT-6 Astra">GPT-6 Astra</option><option value="GPT-6.2 Astra">GPT-6.2 Astra</option></select></label>
@@ -748,6 +812,14 @@ wire_api = &quot;chat&quot;</code></pre>
   </section>
   <section class="faq-band" id="faq" aria-labelledby="faq-title">
     <div class="wrap"><p class="section-kicker">ANSWERS / 常见问题</p><h2 class="h2" id="faq-title">开始之前，你可能还想知道</h2><div class="faq-list">
+        <details class="faq-item">
+          <summary>GPT-6.1 Sol / GPT-6.3 Astra 在哪些公益站可用？</summary>
+          <p class="faq-a">当前清单中，ChatflowsAI（ai.chatflowsai.com）、OmniAI（sub.omniai.cc）、12ZX API（api.12zx.net）和 OpenMinds（openminds.one）均标注支持 GPT-6.1 Sol 与 GPT-6.3 Astra，且为完全公益、每天签到送 $100 额度。具体模型 ID 和可用时段以各站点控制台显示为准。</p>
+        </details>
+        <details class="faq-item">
+          <summary>哪些公益站支持新账号注册和每日签到领额度？</summary>
+          <p class="faq-a">ChatflowsAI 和 OmniAI 开放新账号注册且支持每日签到（同时分别标注注册送 $200 / $1000）；12ZX API 与 OpenMinds 也支持新账号注册和每日签到（需邮箱验证与人机验证）。AgentRouter 要求 2026 年前注册的 GitHub 老账号，每日重登可签到领 25 额度。</p>
+        </details>
         <details class="faq-item">
           <summary>这么多公益站，到底该挑哪个？</summary>
           <p class="faq-a">先排除不符合自己账号和工具条件的站：AgentRouter 需要 2026 年前注册的 GitHub 老账号，Claude Code 和 Codex 都能接；ChatflowsAI、OmniAI、12ZX API、OpenMinds 新账号可注册，标注支持 GPT-6.1 Sol / GPT-6.3 Astra，且完全公益、每天签到送 $100 额度。</p>

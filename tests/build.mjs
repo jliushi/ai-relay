@@ -10,6 +10,7 @@ const read = name => readFileSync(new URL("../" + name, import.meta.url), "utf8"
 const esc = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 const html = read("index.html");
 const htmlEn = read("index-en.html");
+const htmlRu = read("index-ru.html");
 const graph = source => JSON.parse(source.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
 for (const name of ["index.html", GUIDE.slug, EXPLAINER.slug]) {
   const source = read(name);
@@ -21,7 +22,13 @@ for (const name of ["index.html", GUIDE.slug, EXPLAINER.slug]) {
 }
 assert.ok(htmlEn.includes('<html lang="en">'));
 assert.ok(htmlEn.includes(`<link rel="canonical" href="${SITE.url}index-en.html">`), "English page has its own canonical");
-for (const lang of ["zh-CN", "en", "x-default"]) assert.ok(html.includes(`hreflang="${lang}"`), `hreflang ${lang}`);
+assert.ok(htmlRu.includes('<html lang="ru">'));
+assert.ok(htmlRu.includes(`<link rel="canonical" href="${SITE.url}index-ru.html">`), "Russian page has its own canonical");
+for (const lang of ["zh-CN", "en", "ru", "x-default"]) {
+  assert.ok(html.includes(`hreflang="${lang}"`), `zh hreflang ${lang}`);
+  assert.ok(htmlEn.includes(`hreflang="${lang}"`), `en hreflang ${lang}`);
+  assert.ok(htmlRu.includes(`hreflang="${lang}"`), `ru hreflang ${lang}`);
+}
 assert.ok(read("index-zh.html").includes('http-equiv="refresh"'), "old zh URL redirects to root");
 
 // 首屏主按钮直达第一个可用站，且带统计属性
@@ -67,13 +74,14 @@ const removedCopy = [
   "Submitted credit · unverified",
   "not been independently verified",
 ];
-for (const source of [html, htmlEn]) {
+for (const source of [html, htmlEn, htmlRu]) {
   for (const phrase of removedCopy) assert.ok(!source.includes(phrase), `removed copy is absent: ${phrase}`);
 }
 for (const relay of listed.filter(relay => !relay.verifiedAt)) {
   assert.ok(mainList.includes(`href="${esc(relay.aff)}"`), `${relay.id}: signup link is in the main list`);
   assert.ok(html.includes(esc(relay.signup)), `${relay.id}: requested promotional text is shown`);
   assert.ok(htmlEn.includes(esc(relay.aff)), `${relay.id}: English signup link is retained`);
+  assert.ok(htmlRu.includes(esc(relay.aff)), `${relay.id}: Russian signup link is retained`);
 }
 const englishClaims = {
   chatflowsai: "$200 signup credit · Free community relay, $100 daily check-in credit",
@@ -81,8 +89,15 @@ const englishClaims = {
   "12zx": "Free community relay · $100 daily check-in credit",
   openminds: "Free community relay · $100 daily check-in credit",
 };
+const russianClaims = {
+  chatflowsai: "$200 при регистрации · Бесплатный сервис, $100 за ежедневный чек-ин",
+  omniai: "$1,000 при регистрации · Бесплатный сервис, $100 за ежедневный чек-ин",
+  "12zx": "Бесплатный сервис · $100 за ежедневный чек-ин",
+  openminds: "Бесплатный сервис · $100 за ежедневный чек-ин",
+};
 for (const relay of listed.filter(relay => !relay.verifiedAt)) {
   assert.ok(htmlEn.includes(englishClaims[relay.id]), `${relay.id}: English promotional text is shown`);
+  assert.ok(htmlRu.includes(russianClaims[relay.id]), `${relay.id}: Russian promotional text is shown`);
 }
 assert.equal(graph(html).find(node => node["@type"] === "FAQPage").mainEntity.length, FAQ.length);
 assert.ok(!html.includes("<dialog"), "No forced risk popup");
@@ -116,7 +131,7 @@ for (const relay of RELAYS) {
 }
 for (const step of SETUP.steps) assert.ok(html.includes(esc(step.code)), "Preserve API setup code verbatim");
 for (const section of GUIDE.sections.filter(section => section.code)) assert.ok(read(GUIDE.slug).includes(esc(section.code)));
-assert.equal((sitemap.match(/<loc>/g) || []).length, 4);
+assert.equal((sitemap.match(/<loc>/g) || []).length, 5);
 assert.ok(sitemap.includes("hreflang"), "sitemap carries hreflang alternates");
 assert.ok(read("robots.txt").includes("Allow: /"));
 console.log("PASS: static content, invitation URLs, model options, API code, all schemas, verification and sitemap.");
