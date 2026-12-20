@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-20T11:54:45.884Z",
+  "checkedAt": "2026-12-20T12:27:22.483Z",
   "checkedDate": "2026-12-20",
   "stations": {
     "agentrouter": {
       "host": "agentrouter.org",
       "reachable": true,
       "httpStatus": 200,
-      "latencyMs": 1979,
+      "latencyMs": 2086,
       "registrationOpen": null,
       "checkinEnabled": null,
       "apiType": "new-api",
@@ -16,7 +16,7 @@
       "host": "ai.chatflowsai.com",
       "reachable": true,
       "httpStatus": 200,
-      "latencyMs": 1930,
+      "latencyMs": 2557,
       "registrationOpen": true,
       "checkinEnabled": true,
       "apiType": "sub2api",
@@ -26,7 +26,7 @@
       "host": "sub.omniai.cc",
       "reachable": true,
       "httpStatus": 200,
-      "latencyMs": 956,
+      "latencyMs": 825,
       "registrationOpen": true,
       "checkinEnabled": true,
       "apiType": "sub2api",
@@ -36,7 +36,7 @@
       "host": "api.12zx.net",
       "reachable": true,
       "httpStatus": 200,
-      "latencyMs": 1737,
+      "latencyMs": 1962,
       "registrationOpen": true,
       "checkinEnabled": true,
       "apiType": "new-api",
@@ -46,9 +46,19 @@
       "host": "openminds.one",
       "reachable": true,
       "httpStatus": 200,
-      "latencyMs": 1388,
+      "latencyMs": 2492,
       "registrationOpen": true,
       "checkinEnabled": true,
+      "apiType": "sub2api",
+      "error": null
+    },
+    "kuafushe": {
+      "host": "kuafushe.cc",
+      "reachable": true,
+      "httpStatus": 200,
+      "latencyMs": 1450,
+      "registrationOpen": true,
+      "checkinEnabled": null,
       "apiType": "sub2api",
       "error": null
     }

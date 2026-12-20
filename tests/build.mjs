@@ -89,12 +89,14 @@ const englishClaims = {
   omniai: "$1,000 signup credit · Free community relay, $100 daily check-in credit",
   "12zx": "Free community relay · $100 daily check-in credit",
   openminds: "Free community relay · $100 daily check-in credit",
+  kuafushe: "$0.2 signup credit; extra starter credit via QQ group",
 };
 const russianClaims = {
   chatflowsai: "$200 при регистрации · Бесплатный сервис, $100 за ежедневный чек-ин",
   omniai: "$1,000 при регистрации · Бесплатный сервис, $100 за ежедневный чек-ин",
   "12zx": "Бесплатный сервис · $100 за ежедневный чек-ин",
   openminds: "Бесплатный сервис · $100 за ежедневный чек-ин",
+  kuafushe: "$0.2 при регистрации; доп. бонус в QQ-группе",
 };
 for (const relay of listed.filter(relay => !relay.verifiedAt)) {
   assert.ok(htmlEn.includes(englishClaims[relay.id]), `${relay.id}: English promotional text is shown`);
