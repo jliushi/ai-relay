@@ -583,7 +583,6 @@ Key facts:
 - OmniAI (sub.omniai.cc): $1,000 signup credit, free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra / GPT-6.2 Astra, open registration.
 - 12ZX API (api.12zx.net): free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra, email verification & CAPTCHA required.
 - OpenMinds (openminds.one): free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra, common email verification & CAPTCHA required; API base URL https://openminds.one/v1. Terms permit model training and commercial licensing on authorized requests/outputs.
-- Kuafushe API (kuafushe.cc): $0.2 signup credit plus extra starter credit via QQ group 1124585027; Claude Code & Codex (Responses at https://kuafushe.cc/v1), low-cost Chinese models from 0.001x and GPT/Claude from 0.06x, supports paid top-ups. No email verification; CAPTCHA required.
 
 ## Краткое описание (RU)
 

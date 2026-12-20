@@ -23,16 +23,15 @@
 
 部分注册链接含邀请参数，卡片页脚已标注。
 
-## 站点清单（共 6 个）
+## 站点清单（共 5 个）
 
 | 站点 | 域名 | 额度与签到 | 记录中的模型 | 注册条件 | 连通检测 | 更新日期 |
 | --- | --- | --- | --- | --- | --- | --- |
-| AgentRouter | agentrouter.org | 注册即得 $100 额度 | gpt-6-astra, opus 5.5, deepseek v4.1 flash | 用 2026 年前注册的 GitHub 老账号 | HTTP 200 · 2086 ms (2026-12-20) | 2026-12-20 |
-| ChatflowsAI | ai.chatflowsai.com | 注册送 $200 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra, GPT-6 Astra | 注册即可用 | HTTP 200 · 2557 ms (2026-12-20) | 2026-12-20 |
-| OmniAI | sub.omniai.cc | 注册送 $1000 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra, GPT-6.2 Astra | 注册即可用 | HTTP 200 · 825 ms (2026-12-20) | 2026-12-20 |
-| 12ZX API | api.12zx.net | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra | 注册即可用（需邮箱验证） | HTTP 200 · 1962 ms (2026-12-20) | 2026-12-20 |
-| OpenMinds | openminds.one | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra | 注册即可用（需常用邮箱验证） | HTTP 200 · 2492 ms (2026-12-20) | 2026-12-20 |
-| 夸父社 API | kuafushe.cc | 注册送 $0.2，加 QQ 群可领新人额度 | DeepSeek, GLM, Kimi, MiniMax, GPT, Claude | 注册即可用（需人机验证） | HTTP 200 · 1450 ms (2026-12-20) | 2026-12-20 |
+| AgentRouter | agentrouter.org | 注册即得 $100 额度 | gpt-6-astra, opus 5.5, deepseek v4.1 flash | 用 2026 年前注册的 GitHub 老账号 | HTTP 200 · 1979 ms (2026-12-20) | 2026-12-20 |
+| ChatflowsAI | ai.chatflowsai.com | 注册送 $200 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra, GPT-6 Astra | 注册即可用 | HTTP 200 · 1930 ms (2026-12-20) | 2026-12-20 |
+| OmniAI | sub.omniai.cc | 注册送 $1000 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra, GPT-6.2 Astra | 注册即可用 | HTTP 200 · 956 ms (2026-12-20) | 2026-12-20 |
+| 12ZX API | api.12zx.net | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra | 注册即可用（需邮箱验证） | HTTP 200 · 1737 ms (2026-12-20) | 2026-12-20 |
+| OpenMinds | openminds.one | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol, GPT-6.3 Astra | 注册即可用（需常用邮箱验证） | HTTP 200 · 1388 ms (2026-12-20) | 2026-12-20 |
 
 ### AgentRouter 公益站
 
@@ -47,7 +46,7 @@
 - 实测：用 2026 年之前注册的 GitHub 老账号注册通过。
 - 实测日期：2026-10-10
 - 更新日期：2026-12-20
-- 连通检测：HTTP 200 · 2086 ms（2026-12-20）
+- 连通检测：HTTP 200 · 1979 ms（2026-12-20）
 - 须知：不需要加群，注册完就能用；使用 GitHub 账号注册
 - 使用提示：拉取模型列表可能失败。取不到就从站点的模型列表里复制原始字符串手填，大小写和连字符别自己改。；每日签到需要重新登录一次，可领 25 额度。
 
@@ -59,7 +58,7 @@
 - 注册赠额：注册送 $200 · 完全公益，每天签到送 $100 额度
 - 记录中的模型：GPT-6.1 Sol、GPT-6.3 Astra、GPT-6 Astra
 - 更新日期：2026-12-20
-- 连通检测：HTTP 200 · 2557 ms · 开放注册（2026-12-20）
+- 连通检测：HTTP 200 · 1930 ms · 开放注册（2026-12-20）
 - 须知：完全公益；每天签到送 $100 额度；支持 Linux.do / Telegram 登录
 
 ### OmniAI 公益站
@@ -70,7 +69,7 @@
 - 注册赠额：注册送 $1000 · 完全公益，每天签到送 $100 额度
 - 记录中的模型：GPT-6.1 Sol、GPT-6.3 Astra、GPT-6.2 Astra
 - 更新日期：2026-12-20
-- 连通检测：HTTP 200 · 825 ms · 开放注册（2026-12-20）
+- 连通检测：HTTP 200 · 956 ms · 开放注册（2026-12-20）
 - 须知：完全公益；每天签到送 $100 额度
 
 ### 12ZX API 公益站
@@ -81,7 +80,7 @@
 - 注册赠额：完全公益，每天签到送 $100 额度
 - 记录中的模型：GPT-6.1 Sol、GPT-6.3 Astra
 - 更新日期：2026-12-20
-- 连通检测：HTTP 200 · 1962 ms · 开放注册（2026-12-20）
+- 连通检测：HTTP 200 · 1737 ms · 开放注册（2026-12-20）
 - 须知：完全公益；每天签到送 $100 额度；需邮箱验证和人机验证
 
 ### OpenMinds 公益站
@@ -92,22 +91,9 @@
 - 注册赠额：完全公益，每天签到送 $100 额度
 - 记录中的模型：GPT-6.1 Sol、GPT-6.3 Astra
 - 更新日期：2026-12-20
-- 连通检测：HTTP 200 · 2492 ms · 开放注册（2026-12-20）
+- 连通检测：HTTP 200 · 1388 ms · 开放注册（2026-12-20）
 - 须知：完全公益；每天签到送 $100 额度；需常用邮箱验证和人机验证；站点协议允许将授权的请求与结果用于模型训练及商业化，请勿提交敏感内容
 - 使用提示：接口地址为 https://openminds.one/v1；会话上下文上限 32 万 token，站内提供 Codex 自动压缩教程。
-
-### 夸父社 API
-
-- 状态：列入站点清单
-- 域名：kuafushe.cc
-- 工具接入：Claude Code、Codex 可用
-- 注册条件：注册即可用（需人机验证）
-- 注册赠额：注册送 $0.2，加 QQ 群可领新人额度
-- 记录中的模型：DeepSeek、GLM、Kimi、MiniMax、GPT、Claude
-- 更新日期：2026-12-20
-- 连通检测：HTTP 200 · 1450 ms · 开放注册（2026-12-20）
-- 须知：注册送 $0.2，加 QQ 群 1124585027 可领新人额度；国产模型 0.001x 起，GPT / Claude 系 0.06x 起；支持付费充值（非纯公益站）；无需邮箱验证，需人机验证
-- 使用提示：接口地址为 https://kuafushe.cc/v1（Codex Responses），使用文档见 https://kuafushe.cc/docs/
 
 ## 配置方法
 
@@ -235,7 +221,6 @@ Key facts:
 - OmniAI (sub.omniai.cc): $1,000 signup credit, free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra / GPT-6.2 Astra, open registration.
 - 12ZX API (api.12zx.net): free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra, email verification & CAPTCHA required.
 - OpenMinds (openminds.one): free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra, common email verification & CAPTCHA required; API base URL https://openminds.one/v1. Terms permit model training and commercial licensing on authorized requests/outputs.
-- Kuafushe API (kuafushe.cc): $0.2 signup credit plus extra starter credit via QQ group 1124585027; Claude Code & Codex (Responses at https://kuafushe.cc/v1), low-cost Chinese models from 0.001x and GPT/Claude from 0.06x, supports paid top-ups. No email verification; CAPTCHA required.
 
 ## Краткое описание (RU)
 

@@ -24,8 +24,8 @@ with sync_playwright() as p:
     errors = []
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.goto(URL + "/", wait_until="networkidle")
-    assert page.locator(".card:visible").count() == 6
-    assert page.locator(".pick-row").count() == 6
+    assert page.locator(".card:visible").count() == 5
+    assert page.locator(".pick-row").count() == 5
     assert page.locator(".comparison-table").count() == 1
     assert page.locator("dialog").count() == 0
     assert page.locator("html.dark").count() == 0
@@ -39,14 +39,14 @@ with sync_playwright() as p:
     assert page.locator("#empty-state").is_visible()
     page.locator("#clear-filters").click()
     page.wait_for_timeout(30)
-    assert page.locator(".card:visible").count() == 6
+    assert page.locator(".card:visible").count() == 5
     assert page.locator("#search").evaluate("el => el === document.activeElement")
 
     page.locator("#search").fill("nomatch")
     page.locator('.pick a[href="#relay-openminds"]').click()
     page.wait_for_timeout(30)
     assert page.locator("#relay-openminds").is_visible()
-    assert page.locator(".card:visible").count() == 6
+    assert page.locator(".card:visible").count() == 5
 
     page.locator("#relay-agentrouter .card-details summary").focus()
     page.keyboard.press("Enter")
@@ -71,7 +71,7 @@ with sync_playwright() as p:
     nojs = browser.new_context(java_script_enabled=False, viewport={"width": 375, "height": 900})
     static = nojs.new_page()
     static.goto(URL + "/")
-    assert static.locator(".card:visible").count() == 6
+    assert static.locator(".card:visible").count() == 5
     assert static.locator("#filters").is_hidden()
     assert static.locator("#risk .rd-list").is_visible()
     assert static.locator("#relay-openminds .restrictions").is_visible()
