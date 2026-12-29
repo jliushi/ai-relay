@@ -1,24 +1,30 @@
 {
-  "checkedAt": "2026-12-20T13:39:49.289Z",
-  "checkedDate": "2026-12-20",
+  "checkedAt": "2026-12-29T08:25:07.288Z",
+  "checkedDate": "2026-12-29",
   "stations": {
     "agentrouter": {
       "host": "agentrouter.org",
       "reachable": true,
       "httpStatus": 200,
-      "latencyMs": 2851,
+      "latencyMs": 1261,
       "registrationOpen": null,
       "checkinEnabled": null,
-      "apiType": "new-api",
+      "apiType": null,
       "error": null,
       "uptime30d": 100,
-      "avgLatencyMs": 2851,
+      "avgLatencyMs": 2056,
       "history": [
         {
           "date": "2026-12-20",
           "reachable": true,
           "httpStatus": 200,
           "latencyMs": 2851
+        },
+        {
+          "date": "2026-12-29",
+          "reachable": true,
+          "httpStatus": 200,
+          "latencyMs": 1261
         }
       ]
     },
@@ -26,19 +32,25 @@
       "host": "ai.chatflowsai.com",
       "reachable": true,
       "httpStatus": 200,
-      "latencyMs": 1363,
+      "latencyMs": 154,
       "registrationOpen": true,
       "checkinEnabled": true,
       "apiType": "sub2api",
       "error": null,
       "uptime30d": 100,
-      "avgLatencyMs": 1363,
+      "avgLatencyMs": 759,
       "history": [
         {
           "date": "2026-12-20",
           "reachable": true,
           "httpStatus": 200,
           "latencyMs": 1363
+        },
+        {
+          "date": "2026-12-29",
+          "reachable": true,
+          "httpStatus": 200,
+          "latencyMs": 154
         }
       ]
     },
@@ -46,19 +58,25 @@
       "host": "sub.omniai.cc",
       "reachable": true,
       "httpStatus": 200,
-      "latencyMs": 1062,
+      "latencyMs": 176,
       "registrationOpen": true,
       "checkinEnabled": true,
       "apiType": "sub2api",
       "error": null,
       "uptime30d": 100,
-      "avgLatencyMs": 1062,
+      "avgLatencyMs": 619,
       "history": [
         {
           "date": "2026-12-20",
           "reachable": true,
           "httpStatus": 200,
           "latencyMs": 1062
+        },
+        {
+          "date": "2026-12-29",
+          "reachable": true,
+          "httpStatus": 200,
+          "latencyMs": 176
         }
       ]
     },
@@ -66,19 +84,25 @@
       "host": "api.12zx.net",
       "reachable": true,
       "httpStatus": 200,
-      "latencyMs": 3051,
-      "registrationOpen": null,
-      "checkinEnabled": null,
-      "apiType": null,
+      "latencyMs": 464,
+      "registrationOpen": false,
+      "checkinEnabled": true,
+      "apiType": "new-api",
       "error": null,
       "uptime30d": 100,
-      "avgLatencyMs": 3051,
+      "avgLatencyMs": 1758,
       "history": [
         {
           "date": "2026-12-20",
           "reachable": true,
           "httpStatus": 200,
           "latencyMs": 3051
+        },
+        {
+          "date": "2026-12-29",
+          "reachable": true,
+          "httpStatus": 200,
+          "latencyMs": 464
         }
       ]
     },
@@ -86,19 +110,25 @@
       "host": "openminds.one",
       "reachable": true,
       "httpStatus": 200,
-      "latencyMs": 1048,
+      "latencyMs": 188,
       "registrationOpen": true,
       "checkinEnabled": true,
       "apiType": "sub2api",
       "error": null,
       "uptime30d": 100,
-      "avgLatencyMs": 1048,
+      "avgLatencyMs": 618,
       "history": [
         {
           "date": "2026-12-20",
           "reachable": true,
           "httpStatus": 200,
           "latencyMs": 1048
+        },
+        {
+          "date": "2026-12-29",
+          "reachable": true,
+          "httpStatus": 200,
+          "latencyMs": 188
         }
       ]
     }
