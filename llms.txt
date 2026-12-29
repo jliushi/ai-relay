@@ -1,19 +1,62 @@
 # AI 公益站清单
 
-> 免外卡可用！汇总 AgentRouter、ChatflowsAI、OmniAI、12ZX API、OpenMinds 5 个 AI 公益站的注册赠额、每日签到 $100、GPT-6.1 Sol / GPT-6.3 Astra 支持与在线率检测，附一键配置生成器和 Claude Code / Codex / Cline / OpenCode / Cursor / Gemini CLI 教程。
+> 对比第三方 AI 中转站的注册条件、免费额度和模型记录，为 Claude Code、Codex 等客户端生成配置。
 
-页面地址：https://jliushi.github.io/ai-relay/
-配置教程：https://jliushi.github.io/ai-relay/guide.html
-公益站是什么（科普）：https://jliushi.github.io/ai-relay/what-is-ai-relay.html
-常见报错排查：https://jliushi.github.io/ai-relay/troubleshooting.html
-英文版：https://jliushi.github.io/ai-relay/index-en.html（教程 https://jliushi.github.io/ai-relay/guide-en.html / 科普 https://jliushi.github.io/ai-relay/what-is-ai-relay-en.html / 排查 https://jliushi.github.io/ai-relay/troubleshooting-en.html）
-俄文版：https://jliushi.github.io/ai-relay/index-ru.html（教程 https://jliushi.github.io/ai-relay/guide-ru.html / 科普 https://jliushi.github.io/ai-relay/what-is-ai-relay-ru.html / 排查 https://jliushi.github.io/ai-relay/troubleshooting-ru.html）
-自动连通性检测 JSON：https://jliushi.github.io/ai-relay/status.json
-RSS 订阅：https://jliushi.github.io/ai-relay/feed.xml
-单站详情页：https://jliushi.github.io/ai-relay/relay-agentrouter.html、https://jliushi.github.io/ai-relay/relay-chatflowsai.html、https://jliushi.github.io/ai-relay/relay-omniai.html、https://jliushi.github.io/ai-relay/relay-12zx.html、https://jliushi.github.io/ai-relay/relay-openminds.html
-客户端接入页：https://jliushi.github.io/ai-relay/client-cline.html、https://jliushi.github.io/ai-relay/client-opencode.html、https://jliushi.github.io/ai-relay/client-cursor.html、https://jliushi.github.io/ai-relay/client-gemini-cli.html
-模型对比页：https://jliushi.github.io/ai-relay/model-gpt-6-1-sol.html、https://jliushi.github.io/ai-relay/model-gpt-6-3-astra.html、https://jliushi.github.io/ai-relay/model-deepseek-v4-1-flash.html
-最近更新：2026-12-20
+## 怎么用
+
+1. 在清单按模型和注册条件筛选，查看检测日期和各站要求。
+2. 在配置生成器里选择站点、客户端、操作系统和模型。
+3. 复制配置，在自己的设备上填入 API Key。遇到报错时按状态码查阅排查指南。
+
+## 价格
+
+清单、配置生成器和教程均可免费使用，无付费套餐。第三方服务的赠额、签到和用量收费由各站决定。
+
+## 和主要替代品的区别
+
+- 官方 API 由模型厂商直接提供和计费。本站整理第三方入口与配置方法，API 请求由你选择的服务处理。
+- 普通链接导航侧重入口。这里还可以对照注册门槛、模型记录、最近 HTTP 检测结果和客户端配置样例。网页能访问不代表模型调用成功。
+
+## 核心页面
+
+- [AI 公益站清单](https://jliushi.github.io/ai-relay/)
+- [站点对比](https://jliushi.github.io/ai-relay/#stations)
+- [常见问题](https://jliushi.github.io/ai-relay/#faq)
+- [官方免费层](https://jliushi.github.io/ai-relay/#official-free)
+- [配置教程](https://jliushi.github.io/ai-relay/guide.html)
+- [公益站与官方 API 的区别](https://jliushi.github.io/ai-relay/what-is-ai-relay.html)
+- [报错排查](https://jliushi.github.io/ai-relay/troubleshooting.html)
+- [English](https://jliushi.github.io/ai-relay/index-en.html)
+- [Русский](https://jliushi.github.io/ai-relay/index-ru.html)
+- [连通性记录](https://jliushi.github.io/ai-relay/status.json)
+- [RSS](https://jliushi.github.io/ai-relay/feed.xml)
+- [全部页面](https://jliushi.github.io/ai-relay/sitemap.xml)
+
+## 工具与接入教程
+
+- [一键配置生成器](https://jliushi.github.io/ai-relay/#generator)
+- [Config generator](https://jliushi.github.io/ai-relay/index-en.html#generator)
+- [Генератор конфигураций](https://jliushi.github.io/ai-relay/index-ru.html#generator)
+- [Cline / Roo Code](https://jliushi.github.io/ai-relay/client-cline.html)
+- [OpenCode](https://jliushi.github.io/ai-relay/client-opencode.html)
+- [Cursor](https://jliushi.github.io/ai-relay/client-cursor.html)
+- [Gemini CLI](https://jliushi.github.io/ai-relay/client-gemini-cli.html)
+
+## 单站详情
+
+- [AgentRouter](https://jliushi.github.io/ai-relay/relay-agentrouter.html)
+- [ChatflowsAI](https://jliushi.github.io/ai-relay/relay-chatflowsai.html)
+- [OmniAI](https://jliushi.github.io/ai-relay/relay-omniai.html)
+- [12ZX API](https://jliushi.github.io/ai-relay/relay-12zx.html)
+- [OpenMinds](https://jliushi.github.io/ai-relay/relay-openminds.html)
+
+## 模型对比
+
+- [GPT-6.1 Sol](https://jliushi.github.io/ai-relay/model-gpt-6-1-sol.html)
+- [GPT-6.3 Astra](https://jliushi.github.io/ai-relay/model-gpt-6-3-astra.html)
+- [DeepSeek V4.1 Flash / Opus 5.5](https://jliushi.github.io/ai-relay/model-deepseek-v4-1-flash.html)
+
+最近更新：2026-12-29
 最近连通检测：2026-12-20
 
 ## 收录标准与免责
@@ -211,24 +254,20 @@ Claude Code 里环境变量的优先级高于订阅登录，所以只要设了 A
 
 ## English Summary
 
-AI Relay Directory compares free API credits, daily check-in bonuses, model coverage, signup rules, and weekly automated health checks for third-party relays used with Claude Code and Codex.
+AI Relay Directory compares free API credits, daily check-in bonuses, model coverage, signup rules, and dated HTTP checks for third-party relays used with Claude Code and Codex.
 
 - Chinese (default): https://jliushi.github.io/ai-relay/ | Setup: https://jliushi.github.io/ai-relay/guide.html | Explainer: https://jliushi.github.io/ai-relay/what-is-ai-relay.html | Troubleshooting: https://jliushi.github.io/ai-relay/troubleshooting.html
 - English: https://jliushi.github.io/ai-relay/index-en.html | Setup: https://jliushi.github.io/ai-relay/guide-en.html | Explainer: https://jliushi.github.io/ai-relay/what-is-ai-relay-en.html | Troubleshooting: https://jliushi.github.io/ai-relay/troubleshooting-en.html
 - Russian: https://jliushi.github.io/ai-relay/index-ru.html | Setup: https://jliushi.github.io/ai-relay/guide-ru.html | Explainer: https://jliushi.github.io/ai-relay/what-is-ai-relay-ru.html | Troubleshooting: https://jliushi.github.io/ai-relay/troubleshooting-ru.html
 - Health check JSON: https://jliushi.github.io/ai-relay/status.json
-- Updated: 2026-12-20
+- Updated: 2026-12-29
 
-Key facts:
-- AgentRouter (agentrouter.org): $100 signup credit, 1x pricing, Claude Code & Codex, requires GitHub account created before 2026, tested 2026-10-10.
-- ChatflowsAI (ai.chatflowsai.com): $200 signup credit, free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra / GPT-6 Astra, open registration.
-- OmniAI (sub.omniai.cc): $1,000 signup credit, free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra / GPT-6.2 Astra, open registration.
-- 12ZX API (api.12zx.net): free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra, email verification & CAPTCHA required.
-- OpenMinds (openminds.one): free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra, common email verification & CAPTCHA required; API base URL https://openminds.one/v1. Terms permit model training and commercial licensing on authorized requests/outputs.
+- [Free configuration generator](https://jliushi.github.io/ai-relay/index-en.html#generator)
+- [Frequently asked questions](https://jliushi.github.io/ai-relay/index-en.html#faq)
 
 ## Краткое описание (RU)
 
-Каталог бесплатных AI-прокси (шлюзов API) для Claude Code и Codex: бонусы при регистрации, ежедневный чек-ин ($100), модели GPT-6.1 Sol / GPT-6.3 Astra, условия регистрации и еженедельная автоматическая проверка доступности.
+Каталог бесплатных AI-прокси (шлюзов API) для Claude Code и Codex: бонусы при регистрации, ежедневный чек-ин ($100), модели GPT-6.1 Sol / GPT-6.3 Astra, условия регистрации и результаты проверок доступности.
 
 - Китайская версия (основная): https://jliushi.github.io/ai-relay/
 - Английская версия: https://jliushi.github.io/ai-relay/index-en.html
@@ -237,4 +276,6 @@ Key facts:
 - Что такое AI-прокси (RU): https://jliushi.github.io/ai-relay/what-is-ai-relay-ru.html
 - Разбор ошибок 401/403/404/429/400 (RU): https://jliushi.github.io/ai-relay/troubleshooting-ru.html
 - JSON проверки доступности: https://jliushi.github.io/ai-relay/status.json
-- Дата обновления: 2026-12-20
+- [Бесплатный генератор конфигураций](https://jliushi.github.io/ai-relay/index-ru.html#generator)
+- [Частые вопросы](https://jliushi.github.io/ai-relay/index-ru.html#faq)
+- Дата обновления: 2026-12-29

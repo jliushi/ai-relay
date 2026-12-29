@@ -40,6 +40,16 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://jliushi.github.io/ai-relay/#organization",
+      "name": "AI 公益站清单",
+      "url": "https://jliushi.github.io/ai-relay/",
+      "logo": "https://jliushi.github.io/ai-relay/favicon.svg",
+      "sameAs": [
+        "https://github.com/jliushi/ai-relay"
+      ]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://jliushi.github.io/ai-relay/#website",
       "url": "https://jliushi.github.io/ai-relay/",
@@ -48,7 +58,10 @@
         "zh-CN",
         "en",
         "ru"
-      ]
+      ],
+      "publisher": {
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
+      }
     },
     {
       "@type": "WebPage",
@@ -58,7 +71,6 @@
       "inLanguage": "zh-CN",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
-      "lastReviewed": "2026-12-20",
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       },
@@ -91,9 +103,7 @@
         "url": "https://github.com/jliushi"
       },
       "publisher": {
-        "@type": "Person",
-        "name": "jliushi",
-        "url": "https://github.com/jliushi"
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
       },
       "image": "https://jliushi.github.io/ai-relay/og.png",
       "mainEntityOfPage": {
@@ -105,14 +115,29 @@
     },
     {
       "@type": "HowTo",
-      "name": "在 Claude Code / Codex 中配置 AI 公益站",
+      "name": "Cline / Roo Code 接 AI 公益站配置教程：Base URL、模型名与 404 排查",
       "inLanguage": "zh-CN",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
+          "name": "一、Cline / Roo Code 填写位置",
+          "text": "打开 VS Code → 进入 Cline 或 Roo Code 设置 → API Provider 选择 OpenAI Compatible，按下面三项填写： Base URL：填站点 OpenAI 兼容端点，一般带 /v1（例如 https://openminds.one/v1）。 API Key：填你在站点控制台新建的令牌（sk-...）。 Model ID：从站点模型列表原样复制（例如 GPT-6.1 Sol 或站点实际 ID，大小写和连字符别改）。",
+          "url": "https://jliushi.github.io/ai-relay/client-cline.html#section-1"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
           "name": "二、JSON 参考配置",
-          "text": "若提示 404，检查 Base URL 是否多加或少加了 /v1；若提示 401，检查 key 和余额。"
+          "text": "{\n  \"apiProvider\": \"openai\",\n  \"openAiBaseUrl\": \"https://\u003c站点地址>/v1\",\n  \"openAiApiKey\": \"\u003cYOUR_API_KEY>\",\n  \"openAiModelId\": \"\u003c模型 ID>\"\n} 若提示 404，检查 Base URL 是否多加或少加了 /v1；若提示 401，检查 key 和余额。",
+          "url": "https://jliushi.github.io/ai-relay/client-cline.html#section-2"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "三、安全提示",
+          "text": "插件会自动把工作区文件和终端输出作为上下文发给 API。只用于个人、开源或 demo 项目，不要在包含生产凭据或公司涉密代码的仓库中开启。",
+          "url": "https://jliushi.github.io/ai-relay/client-cline.html#section-3"
         }
       ]
     },

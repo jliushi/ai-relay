@@ -475,7 +475,6 @@ if (genBox) {
   const moSel = document.getElementById("gen-model");
   const cfgOut = document.getElementById("gen-config");
   const curlOut = document.getElementById("gen-curl");
-  genBox.hidden = false;
   function syncModels() {
     const st = data.stations.find((x) => x.id === stSel.value) || data.stations[0];
     moSel.innerHTML = st.models.map((m) => `<option value="${m.replace(/"/g, "&quot;")}">${m}</option>`).join("");
@@ -543,6 +542,8 @@ if (genBox) {
   });
   syncModels();
   renderGen();
+  genBox.querySelector(".gen-controls").hidden = false;
+  genBox.querySelector(".gen-out-grid").hidden = false;
 }
 </script>
 </body>

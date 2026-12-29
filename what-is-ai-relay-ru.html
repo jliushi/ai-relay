@@ -40,6 +40,16 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://jliushi.github.io/ai-relay/#organization",
+      "name": "Каталог AI-прокси",
+      "url": "https://jliushi.github.io/ai-relay/",
+      "logo": "https://jliushi.github.io/ai-relay/favicon.svg",
+      "sameAs": [
+        "https://github.com/jliushi/ai-relay"
+      ]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://jliushi.github.io/ai-relay/#website",
       "url": "https://jliushi.github.io/ai-relay/",
@@ -48,7 +58,10 @@
         "zh-CN",
         "en",
         "ru"
-      ]
+      ],
+      "publisher": {
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
+      }
     },
     {
       "@type": "WebPage",
@@ -58,7 +71,6 @@
       "inLanguage": "ru",
       "datePublished": "2026-09-28",
       "dateModified": "2026-12-20",
-      "lastReviewed": "2026-12-20",
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       },
@@ -70,7 +82,12 @@
       },
       "translationOfWork": {
         "@id": "https://jliushi.github.io/ai-relay/what-is-ai-relay.html"
-      }
+      },
+      "hasPart": [
+        {
+          "@id": "https://jliushi.github.io/ai-relay/what-is-ai-relay-ru.html#faq"
+        }
+      ]
     },
     {
       "@type": "Article",
@@ -86,9 +103,7 @@
         "url": "https://github.com/jliushi"
       },
       "publisher": {
-        "@type": "Person",
-        "name": "jliushi",
-        "url": "https://github.com/jliushi"
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
       },
       "image": "https://jliushi.github.io/ai-relay/og.png",
       "mainEntityOfPage": {
@@ -97,6 +112,33 @@
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jliushi.github.io/ai-relay/what-is-ai-relay-ru.html#faq",
+      "url": "https://jliushi.github.io/ai-relay/what-is-ai-relay-ru.html#faq",
+      "inLanguage": "ru",
+      "isPartOf": {
+        "@id": "https://jliushi.github.io/ai-relay/what-is-ai-relay-ru.html"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Что такое сторонний AI API-прокси?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Это промежуточный шлюз, который принимает запросы от вашего редактора или CLI, пересылает их к моделям вроде Claude и GPT и возвращает ответ. Такие площадки часто дают бесплатные стартовые кредиты или ежедневный бонус без зарубежной банковской карты. Так как это неофициальный канал, владелец сам задаёт список моделей, лимиты, правила бонусов и может в любой момент ограничить доступ или закрыть проект."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "На сколько хватает кредитов и безопасно ли это?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Расход считается в токенах. Длинные сессии Claude Code могут за пару дней израсходовать десятки долларов; ежедневные бонусы помогают продлить личную разработку и тесты. Главное правило безопасности: считайте, что оператор прокси видит все ваши промпты и файлы. Не отправляйте коммерческий код, пароли, ключи и персональные данные."
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -464,7 +506,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
   <section class="pick-band">
     <div class="wrap guide-body">
       <section class="guide-sec" id="section-1">
-        <h2 class="h2">Что такое сторонний AI API-прокси?</h2>
+        <h2 class="h2" id="faq">Что такое сторонний AI API-прокси?</h2>
         <p class="guide-p">Это промежуточный шлюз, который принимает запросы от вашего редактора или CLI, пересылает их к моделям вроде Claude и GPT и возвращает ответ. Такие площадки часто дают бесплатные стартовые кредиты или ежедневный бонус без зарубежной банковской карты.</p>
         <p class="guide-p">Так как это неофициальный канал, владелец сам задаёт список моделей, лимиты, правила бонусов и может в любой момент ограничить доступ или закрыть проект.</p>
       </section>

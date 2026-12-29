@@ -40,6 +40,16 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://jliushi.github.io/ai-relay/#organization",
+      "name": "AI Relay Directory",
+      "url": "https://jliushi.github.io/ai-relay/",
+      "logo": "https://jliushi.github.io/ai-relay/favicon.svg",
+      "sameAs": [
+        "https://github.com/jliushi/ai-relay"
+      ]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://jliushi.github.io/ai-relay/#website",
       "url": "https://jliushi.github.io/ai-relay/",
@@ -48,7 +58,10 @@
         "zh-CN",
         "en",
         "ru"
-      ]
+      ],
+      "publisher": {
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
+      }
     },
     {
       "@type": "WebPage",
@@ -58,7 +71,6 @@
       "inLanguage": "en",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
-      "lastReviewed": "2026-12-20",
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       },
@@ -86,9 +98,7 @@
         "url": "https://github.com/jliushi"
       },
       "publisher": {
-        "@type": "Person",
-        "name": "jliushi",
-        "url": "https://github.com/jliushi"
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
       },
       "image": "https://jliushi.github.io/ai-relay/og.png",
       "mainEntityOfPage": {
@@ -100,14 +110,22 @@
     },
     {
       "@type": "HowTo",
-      "name": "Configure an AI relay in Claude Code or Codex",
+      "name": "Gemini CLI Custom Relay Setup: GOOGLE_GEMINI_BASE_URL & API Key",
       "inLanguage": "en",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
           "name": "1. Environment variables",
-          "text": "Check the station docs for whether a custom path suffix is required."
+          "text": "# macOS / Linux\nexport GOOGLE_GEMINI_BASE_URL=\"https://\u003cstation-host>\"\nexport GEMINI_API_KEY=\"\u003cYOUR_API_KEY>\"\ngemini\n\n# Windows PowerShell\n$env:GOOGLE_GEMINI_BASE_URL=\"https://\u003cstation-host>\"\n$env:GEMINI_API_KEY=\"\u003cYOUR_API_KEY>\"\ngemini Check the station docs for whether a custom path suffix is required.",
+          "url": "https://jliushi.github.io/ai-relay/client-gemini-cli-en.html#section-1"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "2. Notes",
+          "text": "Stations exposing only OpenAI or Anthropic endpoints cannot drive Gemini CLI directly. Google AI Studio also offers an official free tier as a backup.",
+          "url": "https://jliushi.github.io/ai-relay/client-gemini-cli-en.html#section-2"
         }
       ]
     },

@@ -19,7 +19,7 @@ PAGES = [
 ]
 
 with sync_playwright() as p:
-    browser = p.chromium.launch()
+    browser = p.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"))
     page = browser.new_page(viewport={"width": 1440, "height": 1000})
     errors = []
     page.on("pageerror", lambda err: errors.append(str(err)))
@@ -73,6 +73,10 @@ with sync_playwright() as p:
     static.goto(URL + "/")
     assert static.locator(".card:visible").count() == 5
     assert static.locator("#filters").is_hidden()
+    assert static.locator("#generator #gen-title").is_visible()
+    assert "免费" in static.locator("#generator .gen-note").inner_text()
+    assert static.locator("#generator .gen-controls").is_hidden()
+    assert static.locator("#generator .gen-out-grid").is_hidden()
     assert static.locator("#risk .rd-list").is_visible()
     assert static.locator("#relay-openminds .restrictions").is_visible()
 

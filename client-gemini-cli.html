@@ -40,6 +40,16 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://jliushi.github.io/ai-relay/#organization",
+      "name": "AI 公益站清单",
+      "url": "https://jliushi.github.io/ai-relay/",
+      "logo": "https://jliushi.github.io/ai-relay/favicon.svg",
+      "sameAs": [
+        "https://github.com/jliushi/ai-relay"
+      ]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://jliushi.github.io/ai-relay/#website",
       "url": "https://jliushi.github.io/ai-relay/",
@@ -48,7 +58,10 @@
         "zh-CN",
         "en",
         "ru"
-      ]
+      ],
+      "publisher": {
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
+      }
     },
     {
       "@type": "WebPage",
@@ -58,7 +71,6 @@
       "inLanguage": "zh-CN",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
-      "lastReviewed": "2026-12-20",
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       },
@@ -91,9 +103,7 @@
         "url": "https://github.com/jliushi"
       },
       "publisher": {
-        "@type": "Person",
-        "name": "jliushi",
-        "url": "https://github.com/jliushi"
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
       },
       "image": "https://jliushi.github.io/ai-relay/og.png",
       "mainEntityOfPage": {
@@ -105,14 +115,22 @@
     },
     {
       "@type": "HowTo",
-      "name": "在 Claude Code / Codex 中配置 AI 公益站",
+      "name": "Gemini CLI 接第三方 AI 中转站配置教程（环境变量与 Base URL）",
       "inLanguage": "zh-CN",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
           "name": "一、环境变量配置",
-          "text": "具体是否需要额外路径后缀，以站点文档的 Gemini 端点说明为准。"
+          "text": "# macOS / Linux\nexport GOOGLE_GEMINI_BASE_URL=\"https://\u003c站点地址>\"\nexport GEMINI_API_KEY=\"\u003cYOUR_API_KEY>\"\ngemini\n\n# Windows PowerShell\n$env:GOOGLE_GEMINI_BASE_URL=\"https://\u003c站点地址>\"\n$env:GEMINI_API_KEY=\"\u003cYOUR_API_KEY>\"\ngemini 具体是否需要额外路径后缀，以站点文档的 Gemini 端点说明为准。",
+          "url": "https://jliushi.github.io/ai-relay/client-gemini-cli.html#section-1"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "二、注意事项",
+          "text": "只支持 OpenAI / Anthropic 协议的站点不能直接给 Gemini CLI 用。 官方 Google AI Studio 也提供免费 Gemini API 额度，可作备用入口。",
+          "url": "https://jliushi.github.io/ai-relay/client-gemini-cli.html#section-2"
         }
       ]
     },

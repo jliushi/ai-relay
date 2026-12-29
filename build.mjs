@@ -71,8 +71,10 @@ const LOCALES = [
     darkLabel: "Включить тёмную тему",
   },
 ];
-const modified = [SITE.updated, latestDate, HEALTH?.checkedDate || ""].sort().at(-1);
-const GENERATED_GROUPS = buildGeneratedGroups(RELAYS, HEALTH, modified, EN_DICT, RU_DICT);
+// 首页改版不能作为站点检测时间，自动检测也不能覆盖人工审核日期。
+const directoryDate = [latestDate, HEALTH?.checkedDate || "", ...RELAYS.map(r => r.updatedAt || "")].sort().at(-1);
+const modified = [SITE.updated, directoryDate].sort().at(-1);
+const GENERATED_GROUPS = buildGeneratedGroups(RELAYS, HEALTH, directoryDate, EN_DICT, RU_DICT);
 const ALL_GROUPS = [...SUBPAGE_GROUPS, ...GENERATED_GROUPS];
 const ALL_SUBPAGES = ALL_GROUPS.flatMap((g) => Object.entries(g.pages).map(([lang, page]) => ({ group: g, lang, page })));
 const pageModified = (page) => page.updated;
@@ -277,20 +279,27 @@ function generatorData(langKey) {
   };
 }
 
+const generatorTitle = "一键配置生成器";
+const generatorNote = tr(
+  "免费生成配置。选择站点、客户端、系统和模型，复制后在本机填入 API Key。",
+  "Generate a free configuration. Select a relay, client, OS and model, then copy the snippet and add your API key locally.",
+  "Бесплатная генерация настроек. Выберите сервис, клиент, систему и модель, скопируйте конфигурацию и добавьте API-ключ на своём устройстве."
+);
+
 function generatorHTML() {
   const active = RELAYS.filter((r) => !r.unavailable);
-  return `      <section class="gen-box" id="generator" aria-labelledby="gen-title" hidden>
+  return `      <section class="gen-box" id="generator" aria-labelledby="gen-title">
         <div class="gen-head">
-          <h3 class="gen-title" id="gen-title">一键配置生成器</h3>
-          <p class="gen-note">选站点和客户端直接生成可复制命令；不要在网页粘贴真实 API Key</p>
+          <h3 class="gen-title" id="gen-title">${esc(generatorTitle)}</h3>
+          <p class="gen-note">${esc(generatorNote)}</p>
         </div>
-        <div class="gen-controls">
+        <div class="gen-controls" hidden>
           <label for="gen-station">选择站点<select id="gen-station">${active.map((r) => `<option value="${esc(r.id)}">${esc(shortName(r))}</option>`).join("")}</select></label>
           <label for="gen-client">选择客户端<select id="gen-client"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cline">Cline / Roo Code</option><option value="opencode">OpenCode</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option></select></label>
           <label for="gen-os">系统 / Shell<select id="gen-os"><option value="unix">macOS / Linux (bash/zsh)</option><option value="win">Windows (PowerShell)</option></select></label>
           <label for="gen-model">选择模型<select id="gen-model"></select></label>
         </div>
-        <div class="gen-out-grid">
+        <div class="gen-out-grid" hidden>
           <div class="gen-out">
             <div class="gen-out-bar"><span>生成配置</span><button type="button" class="gen-copy" data-target="gen-config" data-umami-event="copy-config">复制</button></div>
             <pre class="setup-code"><code id="gen-config"></code></pre>
@@ -378,6 +387,27 @@ ${items}
 
 /* 结构化数据描述可见内容。FAQ / HowTo 标记不保证搜索引擎展示富结果。
    可用清单与折叠历史记录分开，英文页的页面实体使用自己的 canonical。 */
+function publisher(name = SITE.brand) {
+  return {
+    "@type": "Organization", "@id": SITE.url + "#organization",
+    name, url: SITE.url, logo: SITE.url + "favicon.svg",
+    sameAs: [SITE.repo],
+  };
+}
+
+function faqNode(url, lang, questions) {
+  return {
+    "@type": "FAQPage", "@id": url + "#faq", url: url + "#faq",
+    inLanguage: lang, isPartOf: { "@id": url },
+    mainEntity: questions.map(({ q, a }) => ({
+      "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  };
+}
+
+// Keep inline JSON valid even when sample code contains HTML.
+const schemaJSON = (data) => JSON.stringify(data, null, 2).replaceAll("<", "\\u003c");
+
 function jsonLd() {
   const dMod = modified;
   const dPub = SITE.published;
@@ -397,9 +427,10 @@ function jsonLd() {
       name: SITE.brand,
       description: SITE.description,
       inLanguage: ["zh-CN", "en", "ru"],
-      publisher: { "@id": person["@id"] },
+      publisher: { "@id": SITE.url + "#organization" },
     },
     person,
+    publisher(),
     {
       "@type": "WebPage",
       "@id": SITE.url,
@@ -412,15 +443,16 @@ function jsonLd() {
       workTranslation: [{ "@id": EN_URL }, { "@id": RU_URL }],
       datePublished: dPub,
       dateModified: dMod,
-      lastReviewed: dMod,
+      lastReviewed: SITE.updated,
       author: { "@id": person["@id"] },
-      publisher: { "@id": person["@id"] },
+      publisher: { "@id": SITE.url + "#organization" },
       primaryImageOfPage: { "@type": "ImageObject", url: img, width: 1200, height: 630 },
       keywords: SITE.keywords.join("，"),
       about: [
         { "@type": "Thing", name: "AI 公益站" },
         { "@type": "Thing", name: "AI 中转站" },
       ],
+      hasPart: [{ "@id": SITE.url + "#generator" }, { "@id": SITE.url + "#faq" }],
       mentions: [
         { "@type": "SoftwareApplication", name: "Claude Code", applicationCategory: "DeveloperApplication" },
         { "@type": "SoftwareApplication", name: "Codex", applicationCategory: "DeveloperApplication" },
@@ -453,18 +485,19 @@ function jsonLd() {
         description: [r.tools, r.eligibility, r.rate, r.signup, `覆盖模型：${r.models.join("、")}`].join("；"),
       })),
     },
+    faqNode(SITE.url, "zh-CN", FAQ),
     {
-      "@type": "FAQPage",
-      mainEntity: FAQ.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
+      "@type": "WebApplication", "@id": SITE.url + "#generator", url: SITE.url + "#generator",
+      name: generatorTitle, description: generatorNote, inLanguage: "zh-CN",
+      applicationCategory: "DeveloperApplication", operatingSystem: "Any",
+      browserRequirements: "JavaScript", isAccessibleForFree: true,
+      publisher: { "@id": SITE.url + "#organization" },
+      offers: { "@type": "Offer", price: 0, priceCurrency: "USD", url: SITE.url + "#generator" },
     },
   ];
 
   return `<script type="application/ld+json">
-${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2)}
+${schemaJSON({ "@context": "https://schema.org", "@graph": graph })}
 </script>`;
 }
 /* ---------- <head> ----------
@@ -542,9 +575,16 @@ ${groupAlternates(group)}
 </urlset>
 `;
 
-/* 不拦任何抓取器，包括 GPTBot / ClaudeBot / PerplexityBot ——
-   这一页的目的就是被它们读到并引用。 */
-const robots = () => `User-agent: *
+// 此文件是项目镜像，生效的 /robots.txt 由 jliushi.github.io 根仓库维护。
+const agents = [
+  "OAI-SearchBot", "ChatGPT-User", "GPTBot", "ClaudeBot", "Claude-SearchBot",
+  "Claude-User", "PerplexityBot", "Perplexity-User", "DuckAssistBot", "Applebot",
+];
+const robots = () => `# AI Relay Directory
+${agents.map((name) => `User-agent: ${name}`).join("\n")}
+Allow: ${new URL(SITE.url).pathname}
+
+User-agent: *
 Allow: /
 
 Sitemap: ${SITE.url}sitemap.xml
@@ -555,7 +595,7 @@ const feedXml = () => {
     {
       title: `${SITE.brand} 更新（${modified}）`,
       link: SITE.url,
-      guid: `${SITE.url}#${modified}`,
+      date: modified,
       desc: SITE.description,
     },
     ...RELAYS.filter((r) => !r.unavailable).map((r) => {
@@ -564,18 +604,18 @@ const feedXml = () => {
       return {
         title: `${shortName(r)}（${r.host}）— ${st}`,
         link: `${SITE.url}relay-${r.id}.html`,
-        guid: `${SITE.url}relay-${r.id}.html#${HEALTH?.checkedDate || modified}`,
+        date: HEALTH?.checkedDate || directoryDate,
         desc: `${r.signup}；模型：${r.models.join("、")}；自动检测：${st}`,
       };
     }),
     ...SUBPAGE_GROUPS.map((g) => ({
       title: g.pages.zh.title,
       link: `${SITE.url}${g.pages.zh.slug}`,
-      guid: `${SITE.url}${g.pages.zh.slug}#${g.pages.zh.updated}`,
+      date: g.pages.zh.updated,
       desc: g.pages.zh.description,
     })),
   ];
-  const pubDate = new Date(`${modified}T09:00:00+08:00`).toUTCString();
+  const rssDate = (date) => new Date(`${date}T09:00:00+08:00`).toUTCString();
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
@@ -583,13 +623,13 @@ const feedXml = () => {
   <link>${esc(SITE.url)}</link>
   <description>${esc(SITE.description)}</description>
   <language>zh-CN</language>
-  <lastBuildDate>${pubDate}</lastBuildDate>
+  <lastBuildDate>${rssDate(modified)}</lastBuildDate>
   <atom:link href="${esc(SITE.url)}feed.xml" rel="self" type="application/rss+xml"/>
 ${items.map((it) => `  <item>
     <title>${esc(it.title)}</title>
     <link>${esc(it.link)}</link>
-    <guid isPermaLink="false">${esc(it.guid)}</guid>
-    <pubDate>${pubDate}</pubDate>
+    <guid isPermaLink="false">${esc(it.link)}#${it.date}</guid>
+    <pubDate>${rssDate(it.date)}</pubDate>
     <description>${esc(it.desc)}</description>
   </item>`).join("\n")}
 </channel>
@@ -604,21 +644,57 @@ const llmsTxt = () => {
   const g = byKey("guide");
   const e = byKey("explainer");
   const t = byKey("troubleshooting");
+  const links = (kind) => GENERATED_GROUPS.filter((group) => group.kind === kind)
+    .map(({ pages }) => `- [${pages.zh.breadcrumb}](${SITE.url}${pages.zh.slug})`).join("\n");
   return `# ${SITE.brand}
 
-> ${SITE.description}
+> 对比第三方 AI 中转站的注册条件、免费额度和模型记录，为 Claude Code、Codex 等客户端生成配置。
 
-页面地址：${SITE.url}
-配置教程：${SITE.url}${g.zh.slug}
-公益站是什么（科普）：${SITE.url}${e.zh.slug}
-常见报错排查：${SITE.url}${t.zh.slug}
-英文版：${EN_URL}（教程 ${SITE.url}${g.en.slug} / 科普 ${SITE.url}${e.en.slug} / 排查 ${SITE.url}${t.en.slug}）
-俄文版：${RU_URL}（教程 ${SITE.url}${g.ru.slug} / 科普 ${SITE.url}${e.ru.slug} / 排查 ${SITE.url}${t.ru.slug}）
-自动连通性检测 JSON：${SITE.url}status.json
-RSS 订阅：${SITE.url}feed.xml
-单站详情页：${GENERATED_GROUPS.filter((x) => x.kind === "relay").map((x) => `${SITE.url}${x.pages.zh.slug}`).join("、")}
-客户端接入页：${GENERATED_GROUPS.filter((x) => x.kind === "client").map((x) => `${SITE.url}${x.pages.zh.slug}`).join("、")}
-模型对比页：${GENERATED_GROUPS.filter((x) => x.kind === "model").map((x) => `${SITE.url}${x.pages.zh.slug}`).join("、")}
+## 怎么用
+
+1. 在清单按模型和注册条件筛选，查看检测日期和各站要求。
+2. 在配置生成器里选择站点、客户端、操作系统和模型。
+3. 复制配置，在自己的设备上填入 API Key。遇到报错时按状态码查阅排查指南。
+
+## 价格
+
+清单、配置生成器和教程均可免费使用，无付费套餐。第三方服务的赠额、签到和用量收费由各站决定。
+
+## 和主要替代品的区别
+
+- 官方 API 由模型厂商直接提供和计费。本站整理第三方入口与配置方法，API 请求由你选择的服务处理。
+- 普通链接导航侧重入口。这里还可以对照注册门槛、模型记录、最近 HTTP 检测结果和客户端配置样例。网页能访问不代表模型调用成功。
+
+## 核心页面
+
+- [AI 公益站清单](${SITE.url})
+- [站点对比](${SITE.url}#stations)
+- [常见问题](${SITE.url}#faq)
+- [官方免费层](${SITE.url}#official-free)
+- [配置教程](${SITE.url}${g.zh.slug})
+- [公益站与官方 API 的区别](${SITE.url}${e.zh.slug})
+- [报错排查](${SITE.url}${t.zh.slug})
+- [English](${EN_URL})
+- [Русский](${RU_URL})
+- [连通性记录](${SITE.url}status.json)
+- [RSS](${SITE.url}feed.xml)
+- [全部页面](${SITE.url}sitemap.xml)
+
+## 工具与接入教程
+
+- [一键配置生成器](${SITE.url}#generator)
+- [Config generator](${EN_URL}#generator)
+- [Генератор конфигураций](${RU_URL}#generator)
+${links("client")}
+
+## 单站详情
+
+${links("relay")}
+
+## 模型对比
+
+${links("model")}
+
 最近更新：${modified}${HEALTH?.checkedDate ? `\n最近连通检测：${HEALTH.checkedDate}` : ""}
 
 ## 收录标准与免责
@@ -682,7 +758,7 @@ ${OFFICIAL_FREE.source}（${OFFICIAL_FREE.sourceUrl}）
 
 ## English Summary
 
-AI Relay Directory compares free API credits, daily check-in bonuses, model coverage, signup rules, and weekly automated health checks for third-party relays used with Claude Code and Codex.
+AI Relay Directory compares free API credits, daily check-in bonuses, model coverage, signup rules, and dated HTTP checks for third-party relays used with Claude Code and Codex.
 
 - Chinese (default): ${SITE.url} | Setup: ${SITE.url}${g.zh.slug} | Explainer: ${SITE.url}${e.zh.slug} | Troubleshooting: ${SITE.url}${t.zh.slug}
 - English: ${EN_URL} | Setup: ${SITE.url}${g.en.slug} | Explainer: ${SITE.url}${e.en.slug} | Troubleshooting: ${SITE.url}${t.en.slug}
@@ -690,16 +766,12 @@ AI Relay Directory compares free API credits, daily check-in bonuses, model cove
 - Health check JSON: ${SITE.url}status.json
 - Updated: ${modified}
 
-Key facts:
-- AgentRouter (agentrouter.org): $100 signup credit, 1x pricing, Claude Code & Codex, requires GitHub account created before 2026, tested ${RELAYS.find((r) => r.id === "agentrouter")?.verifiedAt || ""}.
-- ChatflowsAI (ai.chatflowsai.com): $200 signup credit, free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra / GPT-6 Astra, open registration.
-- OmniAI (sub.omniai.cc): $1,000 signup credit, free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra / GPT-6.2 Astra, open registration.
-- 12ZX API (api.12zx.net): free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra, email verification & CAPTCHA required.
-- OpenMinds (openminds.one): free community relay, $100 daily check-in, GPT-6.1 Sol / GPT-6.3 Astra, common email verification & CAPTCHA required; API base URL https://openminds.one/v1. Terms permit model training and commercial licensing on authorized requests/outputs.
+- [Free configuration generator](${EN_URL}#generator)
+- [Frequently asked questions](${EN_URL}#faq)
 
 ## Краткое описание (RU)
 
-Каталог бесплатных AI-прокси (шлюзов API) для Claude Code и Codex: бонусы при регистрации, ежедневный чек-ин ($100), модели GPT-6.1 Sol / GPT-6.3 Astra, условия регистрации и еженедельная автоматическая проверка доступности.
+Каталог бесплатных AI-прокси (шлюзов API) для Claude Code и Codex: бонусы при регистрации, ежедневный чек-ин ($100), модели GPT-6.1 Sol / GPT-6.3 Astra, условия регистрации и результаты проверок доступности.
 
 - Китайская версия (основная): ${SITE.url}
 - Английская версия: ${EN_URL}
@@ -708,6 +780,8 @@ Key facts:
 - Что такое AI-прокси (RU): ${SITE.url}${e.ru.slug}
 - Разбор ошибок 401/403/404/429/400 (RU): ${SITE.url}${t.ru.slug}
 - JSON проверки доступности: ${SITE.url}status.json
+- [Бесплатный генератор конфигураций](${RU_URL}#generator)
+- [Частые вопросы](${RU_URL}#faq)
 - Дата обновления: ${modified}
 `;
 };
@@ -764,7 +838,7 @@ function ogHTML() {
     <div class="row">${listed.map(({ r, credit }) => `<span class="chip">${esc(shortName(r))}${credit === null ? "" : ` · ${esc(money(credit))}`}</span>`).join("")}</div>
     <div class="foot">
       <span>${esc(SITE.url.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</span>
-      <span>更新于 ${esc(fmtDate(modified))}</span>
+      <span>更新于 ${esc(fmtDate(SITE.updated))}</span>
     </div>
   </div>
 </body>
@@ -784,7 +858,6 @@ const PAGE_CHROME = {
     viewList: "去看清单 →", tocLabel: "本文目录", relatedLabel: "相关阅读",
     footer: `本页仅汇总公开信息与个人实测结果，不代表任何形式的担保或推荐承诺。源码在 <a href="${esc(SITE.repo)}" target="_blank" rel="noopener">GitHub</a>。`,
     kwSep: "，",
-    howToName: "在 Claude Code / Codex 中配置 AI 公益站",
   },
   en: {
     htmlLang: "en", schemaLang: "en", ogLocale: "en_US", homeHref: "index-en.html", homeUrl: EN_URL,
@@ -793,7 +866,6 @@ const PAGE_CHROME = {
     viewList: "View directory →", tocLabel: "Contents", relatedLabel: "Related reading",
     footer: `Public information and test records without guarantees. Source on <a href="${esc(SITE.repo)}" target="_blank" rel="noopener">GitHub</a>.`,
     kwSep: ", ",
-    howToName: "Configure an AI relay in Claude Code or Codex",
   },
   ru: {
     htmlLang: "ru", schemaLang: "ru", ogLocale: "ru_RU", homeHref: "index-ru.html", homeUrl: RU_URL,
@@ -802,7 +874,6 @@ const PAGE_CHROME = {
     viewList: "К списку сервисов →", tocLabel: "Содержание", relatedLabel: "По теме",
     footer: `Открытая информация и результаты проверок без гарантий. Исходный код на <a href="${esc(SITE.repo)}" target="_blank" rel="noopener">GitHub</a>.`,
     kwSep: ", ",
-    howToName: "Настройка AI-прокси в Claude Code или Codex",
   },
 };
 
@@ -824,12 +895,18 @@ function pageHTML(page, sharedStyle, bootstrap, group, langKey) {
     : SUBPAGE_GROUPS.filter((g) => g !== group)
   ).slice(0, 6).map((g) => g.pages[langKey]);
 
+  const faqSections = page.sections.filter((s) => s.faq || (group.key === "explainer" && /[?？]$/.test(s.h)));
+  const questions = faqSections.flatMap((section) => {
+    if (section.faq) return section.faq;
+    return [{ q: section.h, a: [...(section.body || []), ...(section.list || [])].join(" ") }];
+  });
   const sections = page.sections
     .map((s, i) => {
       const paras = (s.body || []).map((p) => `        <p class="guide-p">${esc(p)}</p>`).join("\n");
       const code = s.code ? `        <pre class="setup-code"><code>${esc(s.code)}</code></pre>` : "";
-      const list = s.list
-        ? `        <ul class="pick-list">\n${s.list.map((x) => `          <li>${esc(x)}</li>`).join("\n")}\n        </ul>`
+      const listItems = s.faq ? s.faq.map(({ q, a }) => `${q} ${a}`) : s.list;
+      const list = listItems
+        ? `        <ul class="pick-list">\n${listItems.map((x) => `          <li>${esc(x)}</li>`).join("\n")}\n        </ul>`
         : "";
       const after = s.after ? `        <p class="guide-p">${esc(s.after)}</p>` : "";
       const links = s.links ? `<ul class="pick-list">${s.links.map((link) => {
@@ -839,17 +916,19 @@ function pageHTML(page, sharedStyle, bootstrap, group, langKey) {
         }
         return `<li><a href="${esc(link.href)}">${esc(link.text)}</a></li>`;
       }).join("")}</ul>` : "";
-      return `      <section class="guide-sec" id="${esc(sectionId(s, i))}">\n        <h2 class="h2">${esc(s.h)}</h2>\n${[paras, code, list, after, links].filter(Boolean).join("\n")}\n      </section>`;
+      return `      <section class="guide-sec" id="${esc(sectionId(s, i))}">\n        <h2 class="h2"${s === faqSections[0] ? ' id="faq"' : ""}>${esc(s.h)}</h2>\n${[paras, code, list, after, links].filter(Boolean).join("\n")}\n      </section>`;
     })
     .join("\n");
 
-  const howToSteps = page.sections
-    .filter((s) => s.code)
-    .map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.h, text: [...(s.body || []), s.after].filter(Boolean).join(" ") }));
+  const howToSteps = group.kind === "client" || group.key === "guide"
+    ? page.sections.flatMap((s, i) => {
+        const text = [...(s.body || []), ...(s.list || []), s.code, s.after].filter(Boolean).join(" ");
+        return text ? [{ "@type": "HowToStep", position: i + 1, name: s.h, text, url: url + "#" + sectionId(s, i) }] : [];
+      }) : [];
 
   const wpNode = {
     "@type": "WebPage", "@id": url, url, name: page.title,
-    inLanguage: c.schemaLang, datePublished: dPub, dateModified: dMod, lastReviewed: dMod,
+    inLanguage: c.schemaLang, datePublished: dPub, dateModified: dMod,
     isPartOf: { "@id": SITE.url + "#website" },
     mainEntity: { "@id": url + "#article" }, breadcrumb: { "@id": url + "#breadcrumb" },
   };
@@ -857,7 +936,9 @@ function pageHTML(page, sharedStyle, bootstrap, group, langKey) {
   else wpNode.translationOfWork = { "@id": zhUrl };
 
   const graph = [
-    { "@type": "WebSite", "@id": SITE.url + "#website", url: SITE.url, name: c.brand, inLanguage: ["zh-CN", "en", "ru"] },
+    publisher(c.brand),
+    { "@type": "WebSite", "@id": SITE.url + "#website", url: SITE.url, name: c.brand,
+      inLanguage: ["zh-CN", "en", "ru"], publisher: { "@id": SITE.url + "#organization" } },
     wpNode,
     {
       "@type": page.articleType || "TechArticle",
@@ -868,13 +949,14 @@ function pageHTML(page, sharedStyle, bootstrap, group, langKey) {
       datePublished: dPub,
       dateModified: dMod,
       author: { "@type": "Person", name: SITE.authorName, url: SITE.author },
-      publisher: { "@type": "Person", name: SITE.authorName, url: SITE.author },
+      publisher: { "@id": SITE.url + "#organization" },
       image: img,
       mainEntityOfPage: { "@id": url },
       isPartOf: { "@id": SITE.url + "#website" },
     },
+    ...(questions.length ? [faqNode(url, c.schemaLang, questions)] : []),
     ...(howToSteps.length
-      ? [{ "@type": "HowTo", name: c.howToName, inLanguage: c.schemaLang, step: howToSteps }]
+      ? [{ "@type": "HowTo", name: page.title, inLanguage: c.schemaLang, step: howToSteps }]
       : []),
     {
       "@type": "BreadcrumbList",
@@ -885,7 +967,8 @@ function pageHTML(page, sharedStyle, bootstrap, group, langKey) {
       ],
     },
   ];
-  const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2);
+  if (questions.length) wpNode.hasPart = [{ "@id": url + "#faq" }];
+  const ld = schemaJSON({ "@context": "https://schema.org", "@graph": graph });
 
   return `<!DOCTYPE html>
 <html lang="${c.htmlLang}">
@@ -1089,12 +1172,20 @@ function localizeHome(sourceHtml, cfg) {
     webpage["@id"] = cfg.url;
     webpage.url = cfg.url;
     webpage.mainEntity = { "@id": cfg.url + "#relay-list" };
+    for (const type of ["WebApplication", "FAQPage"]) {
+      const node = data["@graph"].find((n) => n["@type"] === type);
+      const part = cfg.url + new URL(node.url).hash;
+      node["@id"] = node.url = part;
+      if (node.offers) node.offers.url = part;
+      if (node.isPartOf) node.isPartOf = { "@id": cfg.url };
+    }
+    webpage.hasPart = webpage.hasPart.map((ref) => ({ "@id": cfg.url + new URL(ref["@id"]).hash }));
     delete webpage.workTranslation;
     webpage.translationOfWork = { "@id": SITE.url };
     const list = data["@graph"].find((node) => node["@type"] === "ItemList");
     list["@id"] = cfg.url + "#relay-list";
     for (const item of list.itemListElement) item.url = item.url.replace(SITE.url + "#", cfg.url + "#");
-    return open + JSON.stringify(data, null, 2) + close;
+    return open + schemaJSON(data) + close;
   });
   return html;
 }

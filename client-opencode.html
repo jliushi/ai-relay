@@ -40,6 +40,16 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://jliushi.github.io/ai-relay/#organization",
+      "name": "AI 公益站清单",
+      "url": "https://jliushi.github.io/ai-relay/",
+      "logo": "https://jliushi.github.io/ai-relay/favicon.svg",
+      "sameAs": [
+        "https://github.com/jliushi/ai-relay"
+      ]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://jliushi.github.io/ai-relay/#website",
       "url": "https://jliushi.github.io/ai-relay/",
@@ -48,7 +58,10 @@
         "zh-CN",
         "en",
         "ru"
-      ]
+      ],
+      "publisher": {
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
+      }
     },
     {
       "@type": "WebPage",
@@ -58,7 +71,6 @@
       "inLanguage": "zh-CN",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
-      "lastReviewed": "2026-12-20",
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       },
@@ -91,9 +103,7 @@
         "url": "https://github.com/jliushi"
       },
       "publisher": {
-        "@type": "Person",
-        "name": "jliushi",
-        "url": "https://github.com/jliushi"
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
       },
       "image": "https://jliushi.github.io/ai-relay/og.png",
       "mainEntityOfPage": {
@@ -105,14 +115,22 @@
     },
     {
       "@type": "HowTo",
-      "name": "在 Claude Code / Codex 中配置 AI 公益站",
+      "name": "OpenCode 接 AI 公益站配置教程：opencode.json 与环境变量",
       "inLanguage": "zh-CN",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
           "name": "一、最小 opencode.json 配置",
-          "text": "在项目根目录或 ~/.config/opencode/opencode.json 中添加自定义 provider，并通过环境变量引用 API Key： 启动前先执行 export RELAY_API_KEY=\"<YOUR_API_KEY>\"（Windows PowerShell 用 $env:RELAY_API_KEY）。"
+          "text": "在项目根目录或 ~/.config/opencode/opencode.json 中添加自定义 provider，并通过环境变量引用 API Key： {\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"provider\": {\n    \"relay\": {\n      \"npm\": \"@ai-sdk/openai-compatible\",\n      \"name\": \"Relay\",\n      \"options\": {\n        \"baseURL\": \"https://\u003c站点地址>/v1\",\n        \"apiKey\": \"{env:RELAY_API_KEY}\"\n      },\n      \"models\": {\n        \"\u003c模型 ID>\": { \"name\": \"\u003c模型 ID>\" }\n      }\n    }\n  }\n} 启动前先执行 export RELAY_API_KEY=\"\u003cYOUR_API_KEY>\"（Windows PowerShell 用 $env:RELAY_API_KEY）。",
+          "url": "https://jliushi.github.io/ai-relay/client-opencode.html#section-1"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "二、常见问题",
+          "text": "models 键名必须和站点真实模型 ID 一致，拉不到列表时手动填。 切勿把真实 API Key 硬编码进会提交 Git 的 opencode.json。",
+          "url": "https://jliushi.github.io/ai-relay/client-opencode.html#section-2"
         }
       ]
     },

@@ -57,11 +57,14 @@ assert.ok(!FAQ.some(item => item.q.includes("倍率")));
 // 统计 id 配了之后脚本必须出现
 if (SITE.umamiId) assert.ok(html.includes(`data-website-id="${esc(SITE.umamiId)}"`));
 const sitemap = read("sitemap.xml");
-assert.deepEqual(graph(html).map(node => node["@type"]), ["WebSite", "Person", "WebPage", "HowTo", "ItemList", "FAQPage"]);
+assert.deepEqual(graph(html).map(node => node["@type"]), ["WebSite", "Person", "Organization", "WebPage", "HowTo", "ItemList", "FAQPage", "WebApplication"]);
 const itemList = graph(html).find(node => node["@type"] === "ItemList");
 assert.equal(itemList.numberOfItems, live.length, "recommendation schema counts verified, available relays only");
 assert.deepEqual(itemList.itemListElement.map(item => item.url), live.map(relay => `${SITE.url}#relay-${relay.id}`));
-assert.ok(html.includes(`共 ${RELAYS.length} 个站点 · 更新于 ${SITE.updated}`), "inventory count and update date are shown");
+const checkedDate = JSON.parse(read("status.json")).checkedDate;
+const latest = [SITE.updated, checkedDate, ...RELAYS.flatMap(r => [r.verifiedAt || "", r.updatedAt || ""])].sort().at(-1);
+assert.ok(html.includes(`共 ${RELAYS.length} 个站点 · 更新于 ${latest}`), "inventory shows latest content or health date");
+assert.equal(graph(html).find(n => n["@type"] === "WebPage").dateModified, latest);
 assert.ok(!html.includes('class="pick-pending"'), "directory has no separate status section");
 const removedCopy = [
   "用户提交 · 待实测",

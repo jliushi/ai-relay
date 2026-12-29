@@ -40,6 +40,16 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://jliushi.github.io/ai-relay/#organization",
+      "name": "Каталог AI-прокси",
+      "url": "https://jliushi.github.io/ai-relay/",
+      "logo": "https://jliushi.github.io/ai-relay/favicon.svg",
+      "sameAs": [
+        "https://github.com/jliushi/ai-relay"
+      ]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://jliushi.github.io/ai-relay/#website",
       "url": "https://jliushi.github.io/ai-relay/",
@@ -48,7 +58,10 @@
         "zh-CN",
         "en",
         "ru"
-      ]
+      ],
+      "publisher": {
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
+      }
     },
     {
       "@type": "WebPage",
@@ -58,7 +71,6 @@
       "inLanguage": "ru",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
-      "lastReviewed": "2026-12-20",
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       },
@@ -70,7 +82,12 @@
       },
       "translationOfWork": {
         "@id": "https://jliushi.github.io/ai-relay/relay-openminds.html"
-      }
+      },
+      "hasPart": [
+        {
+          "@id": "https://jliushi.github.io/ai-relay/relay-openminds-ru.html#faq"
+        }
+      ]
     },
     {
       "@type": "Article",
@@ -86,9 +103,7 @@
         "url": "https://github.com/jliushi"
       },
       "publisher": {
-        "@type": "Person",
-        "name": "jliushi",
-        "url": "https://github.com/jliushi"
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
       },
       "image": "https://jliushi.github.io/ai-relay/og.png",
       "mainEntityOfPage": {
@@ -99,15 +114,37 @@
       }
     },
     {
-      "@type": "HowTo",
-      "name": "Настройка AI-прокси в Claude Code или Codex",
+      "@type": "FAQPage",
+      "@id": "https://jliushi.github.io/ai-relay/relay-openminds-ru.html#faq",
+      "url": "https://jliushi.github.io/ai-relay/relay-openminds-ru.html#faq",
       "inLanguage": "ru",
-      "step": [
+      "isPartOf": {
+        "@id": "https://jliushi.github.io/ai-relay/relay-openminds-ru.html"
+      },
+      "mainEntity": [
         {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Примеры настройки Claude Code и Codex",
-          "text": "Минимальные рабочие конфиги (точные Base URL и ID моделей сверяйте в панели сервиса): Для Windows PowerShell, Cline, OpenCode, Cursor и Gemini CLI используйте генератор конфигураций на главной странице."
+          "@type": "Question",
+          "name": "Работает ли OpenMinds?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Последняя проверка (2026-12-20): Онлайн (HTTP 200 · 1048 ms · аптайм 30 дн. 100%)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Какие модели указаны?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GPT-6.1 Sol, GPT-6.3 Astra."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "После регистрации баланс $0?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Выйдите и войдите снова или нажмите кнопку ежедневного чек-ина."
+          }
         }
       ]
     },
@@ -526,7 +563,7 @@ wire_api = &quot;chat&quot;</code></pre>
         </ul>
       </section>
       <section class="guide-sec" id="section-5">
-        <h2 class="h2">Частые вопросы по OpenMinds</h2>
+        <h2 class="h2" id="faq">Частые вопросы по OpenMinds</h2>
         <ul class="pick-list">
           <li>Работает ли OpenMinds? Последняя проверка (2026-12-20): Онлайн (HTTP 200 · 1048 ms · аптайм 30 дн. 100%).</li>
           <li>Какие модели указаны? GPT-6.1 Sol, GPT-6.3 Astra.</li>

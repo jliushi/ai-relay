@@ -40,6 +40,16 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://jliushi.github.io/ai-relay/#organization",
+      "name": "AI Relay Directory",
+      "url": "https://jliushi.github.io/ai-relay/",
+      "logo": "https://jliushi.github.io/ai-relay/favicon.svg",
+      "sameAs": [
+        "https://github.com/jliushi/ai-relay"
+      ]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://jliushi.github.io/ai-relay/#website",
       "url": "https://jliushi.github.io/ai-relay/",
@@ -48,7 +58,10 @@
         "zh-CN",
         "en",
         "ru"
-      ]
+      ],
+      "publisher": {
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
+      }
     },
     {
       "@type": "WebPage",
@@ -58,7 +71,6 @@
       "inLanguage": "en",
       "datePublished": "2026-09-28",
       "dateModified": "2026-12-20",
-      "lastReviewed": "2026-12-20",
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       },
@@ -86,9 +98,7 @@
         "url": "https://github.com/jliushi"
       },
       "publisher": {
-        "@type": "Person",
-        "name": "jliushi",
-        "url": "https://github.com/jliushi"
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
       },
       "image": "https://jliushi.github.io/ai-relay/og.png",
       "mainEntityOfPage": {
@@ -100,20 +110,50 @@
     },
     {
       "@type": "HowTo",
-      "name": "Configure an AI relay in Claude Code or Codex",
+      "name": "Claude Code & Codex Relay Setup Guide: API Key, Base URL & Fixes",
       "inLanguage": "en",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
-          "name": "3. Configure Claude Code",
-          "text": "Claude Code reads two environment variables: ANTHROPIC_BASE_URL for the Anthropic-compatible endpoint (usually without /v1) and ANTHROPIC_AUTH_TOKEN for the key (sent as a Bearer token, which most relays expect). To persist the setup, put these variables in your shell profile or inside the env block of ~/.claude/settings.json. Never commit API keys to Git."
+          "name": "1. Understand the basics and security boundaries first",
+          "text": "An AI relay sits between your client and upstream model providers, often offering free signup or daily check-in credits without requiring an overseas payment card. Operators control pricing, limits, and uptime—any station can change rules, rate-limit, or shut down without notice. Always treat relays as untrusted intermediaries: they can read every request payload. Use them for personal experiments, demos, or public repositories—never send confidential code, production credentials, or customer data.",
+          "url": "https://jliushi.github.io/ai-relay/guide-en.html#section-1"
         },
         {
           "@type": "HowToStep",
           "position": 2,
+          "name": "2. Create an API key and note the Base URL",
+          "text": "Pick an active relay from the directory, sign up, and generate an API key under the Tokens / API Keys page. Copy the exact Base URL shown in the dashboard. Seeing a $0 balance right after signup is common. Sign out and back in once, or click the daily check-in/claim button if the site requires manual activation.",
+          "url": "https://jliushi.github.io/ai-relay/guide-en.html#section-2"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "3. Configure Claude Code",
+          "text": "Claude Code reads two environment variables: ANTHROPIC_BASE_URL for the Anthropic-compatible endpoint (usually without /v1) and ANTHROPIC_AUTH_TOKEN for the key (sent as a Bearer token, which most relays expect). export ANTHROPIC_BASE_URL=\"https://\u003cstation-endpoint>\"\nexport ANTHROPIC_AUTH_TOKEN=\"\u003cstation-key>\"\nexport ANTHROPIC_MODEL=\"claude-opus-5\"   # Set manually if discovery fails\n\nclaude To persist the setup, put these variables in your shell profile or inside the env block of ~/.claude/settings.json. Never commit API keys to Git.",
+          "url": "https://jliushi.github.io/ai-relay/guide-en.html#section-3"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
           "name": "4. Configure Codex",
-          "text": "Codex supports custom providers inside ~/.codex/config.toml. Reference your key through env_key instead of writing the secret directly into the file. Then run export RELAY_API_KEY=\"<station-key>\". Try wire_api = \"chat\" first because many relays only expose chat completions rather than Responses. Do not connect Codex to stations marked Claude Code only."
+          "text": "Codex supports custom providers inside ~/.codex/config.toml. Reference your key through env_key instead of writing the secret directly into the file. model = \"gpt-5.6\"\nmodel_provider = \"relay\"\n\n[model_providers.relay]\nname = \"relay\"\nbase_url = \"https://\u003cstation-endpoint>/v1\"\nenv_key = \"RELAY_API_KEY\"\nwire_api = \"chat\" Then run export RELAY_API_KEY=\"\u003cstation-key>\". Try wire_api = \"chat\" first because many relays only expose chat completions rather than Responses. Do not connect Codex to stations marked Claude Code only.",
+          "url": "https://jliushi.github.io/ai-relay/guide-en.html#section-4"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "5. Smoke-test in a fresh terminal",
+          "text": "Open a new terminal so your environment variables load, enter a project directory, and send a short prompt like \"hello\". If it fails, check the HTTP status code below before retrying.",
+          "url": "https://jliushi.github.io/ai-relay/guide-en.html#section-5"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "6. Quick error checklist",
+          "text": "401 Unauthorized: check the full key, remaining credit, exact model ID, and whether the relay expects Bearer vs x-api-key. 404 Not Found: check the /v1 suffix—Anthropic-compatible endpoints usually omit /v1, OpenAI-compatible endpoints usually require /v1. 400 / content blocked: upstream content/language filter or unsupported wire_api. Rephrase cleanly or try wire_api = \"chat\". 429 Too Many Requests: rate-limited. Wait or switch to a backup station. Back to official Claude subscription: unset ANTHROPIC_BASE_URL ANTHROPIC_AUTH_TOKEN ANTHROPIC_API_KEY ANTHROPIC_MODEL and open a new terminal.",
+          "url": "https://jliushi.github.io/ai-relay/guide-en.html#section-6"
         }
       ]
     },

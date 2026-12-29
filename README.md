@@ -111,7 +111,7 @@ favicon.svg
 
 统计用 Umami Cloud：在 `data.js` 的 `SITE.umamiId` 填 website id 后才加载脚本。每个「注册」入口都带 `data-umami-event="register"`，并按 `site`（站点 id）和 `place`（hero / pick / hero-alt / card）拆分，可以看哪个位置的按钮被点得多。
 
-`SITE.updated` 是首页内容有实质改动时手动改的日期。首页 `lastmod`、`llms.txt` 的更新日期和结构化数据的 `dateModified` 取它和各站实测日期中较晚的一个。教程与科普页分别使用自己的 `published` / `updated`。日期按 Asia/Shanghai 日历记录，不随重复构建变化，也不代替 `verifiedAt`。
+`SITE.updated` 是首页内容有实质改动时手动改的日期。首页 `lastmod`、`llms.txt` 的更新日期和结构化数据的 `dateModified` 取内容更新、站点记录与连通检测三者的最新日期。`lastReviewed` 只记录人工更新。教程与科普页分别使用自己的 `published` / `updated`。日期按 Asia/Shanghai 日历记录，不随重复构建变化，也不代替 `verifiedAt`。
 
 ## SEO 检查与收录通知
 
@@ -120,10 +120,10 @@ node tests/build.mjs
 node --test tests/seo.mjs tests/indexnow.mjs
 ```
 
-检查包含 canonical、双语 hreflang、站点地图日期、内链与锚点、可用站点结构化数据和推送失败处理。GitHub Actions 会执行相同检查，并确认生成文件已提交。
+检查覆盖 canonical、三语 hreflang、站点地图日期、内链与锚点、生成器价格、问答与正文一致性、抓取规则和推送失败处理。GitHub Actions 会执行相同检查，并确认生成文件已提交。
 
 `scripts/indexnow.mjs` 从站点地图读取全部公开页面，在部署后的 HTML、站点地图和密钥文件与本次提交一致后才通知 IndexNow；HTTP 200 / 202 表示提交被接受，不代表页面已收录。HTTP 4xx / 5xx 会让任务失败，可在 Pages 发布完成后手动重新运行 `IndexNow ping`。
 
 Google Search Console 使用 URL 前缀资源 `https://jliushi.github.io/ai-relay/`，站点地图地址为 `https://jliushi.github.io/ai-relay/sitemap.xml`。首页保留所有权验证标签。IndexNow 不负责 Google 收录；需在已有 Search Console 资源中查看站点地图和页面索引报告。
 
-这是 GitHub Pages 项目站，抓取器只在域名根路径 `/robots.txt` 读取 robots 规则，项目内 `/ai-relay/robots.txt` 不控制抓取。根路径返回 404 不会禁止抓取，因此不依赖这个文件发现站点地图。`_config.yml` 将模板、构建输入与测试排除出公开站点；`og.html` 保留 `noindex`，供生成分享预览图使用。
+这是 GitHub Pages 项目站，抓取器只在域名根路径 `/robots.txt` 读取 robots 规则，项目内 `/ai-relay/robots.txt` 不控制抓取。在 [根仓库](https://github.com/jliushi/jliushi.github.io) 同步维护 `robots.txt` 和 `llms.txt` 入口。站点详情与最新检测记录由项目的 [llms.txt](https://jliushi.github.io/ai-relay/llms.txt) 生成。`_config.yml` 将模板、构建输入与测试排除出公开站点；`og.html` 保留 `noindex`，供生成分享预览图使用。

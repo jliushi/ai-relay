@@ -40,6 +40,16 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://jliushi.github.io/ai-relay/#organization",
+      "name": "AI Relay Directory",
+      "url": "https://jliushi.github.io/ai-relay/",
+      "logo": "https://jliushi.github.io/ai-relay/favicon.svg",
+      "sameAs": [
+        "https://github.com/jliushi/ai-relay"
+      ]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://jliushi.github.io/ai-relay/#website",
       "url": "https://jliushi.github.io/ai-relay/",
@@ -48,7 +58,10 @@
         "zh-CN",
         "en",
         "ru"
-      ]
+      ],
+      "publisher": {
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
+      }
     },
     {
       "@type": "WebPage",
@@ -58,7 +71,6 @@
       "inLanguage": "en",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
-      "lastReviewed": "2026-12-20",
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       },
@@ -70,7 +82,12 @@
       },
       "translationOfWork": {
         "@id": "https://jliushi.github.io/ai-relay/relay-12zx.html"
-      }
+      },
+      "hasPart": [
+        {
+          "@id": "https://jliushi.github.io/ai-relay/relay-12zx-en.html#faq"
+        }
+      ]
     },
     {
       "@type": "Article",
@@ -86,9 +103,7 @@
         "url": "https://github.com/jliushi"
       },
       "publisher": {
-        "@type": "Person",
-        "name": "jliushi",
-        "url": "https://github.com/jliushi"
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
       },
       "image": "https://jliushi.github.io/ai-relay/og.png",
       "mainEntityOfPage": {
@@ -99,15 +114,37 @@
       }
     },
     {
-      "@type": "HowTo",
-      "name": "Configure an AI relay in Claude Code or Codex",
+      "@type": "FAQPage",
+      "@id": "https://jliushi.github.io/ai-relay/relay-12zx-en.html#faq",
+      "url": "https://jliushi.github.io/ai-relay/relay-12zx-en.html#faq",
       "inLanguage": "en",
-      "step": [
+      "isPartOf": {
+        "@id": "https://jliushi.github.io/ai-relay/relay-12zx-en.html"
+      },
+      "mainEntity": [
         {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Claude Code & Codex quick config",
-          "text": "Minimal working examples (confirm exact Base URL and model ID in the station dashboard): For Windows PowerShell, Cline, OpenCode, Cursor, or Gemini CLI, use the interactive config generator on the homepage."
+          "@type": "Question",
+          "name": "Is 12ZX API reachable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Latest automated check (2026-12-20): Online (HTTP 200 · 3051 ms · 30d uptime 100%)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which models are listed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GPT-6.1 Sol, GPT-6.3 Astra."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Balance shows $0 after signup?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sign out and sign back in, or click the daily check-in / claim button."
+          }
         }
       ]
     },
@@ -524,7 +561,7 @@ wire_api = &quot;chat&quot;</code></pre>
         </ul>
       </section>
       <section class="guide-sec" id="section-5">
-        <h2 class="h2">12ZX API FAQ</h2>
+        <h2 class="h2" id="faq">12ZX API FAQ</h2>
         <ul class="pick-list">
           <li>Is 12ZX API reachable? Latest automated check (2026-12-20): Online (HTTP 200 · 3051 ms · 30d uptime 100%).</li>
           <li>Which models are listed? GPT-6.1 Sol, GPT-6.3 Astra.</li>

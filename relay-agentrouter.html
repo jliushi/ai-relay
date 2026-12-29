@@ -40,6 +40,16 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://jliushi.github.io/ai-relay/#organization",
+      "name": "AI 公益站清单",
+      "url": "https://jliushi.github.io/ai-relay/",
+      "logo": "https://jliushi.github.io/ai-relay/favicon.svg",
+      "sameAs": [
+        "https://github.com/jliushi/ai-relay"
+      ]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://jliushi.github.io/ai-relay/#website",
       "url": "https://jliushi.github.io/ai-relay/",
@@ -48,7 +58,10 @@
         "zh-CN",
         "en",
         "ru"
-      ]
+      ],
+      "publisher": {
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
+      }
     },
     {
       "@type": "WebPage",
@@ -58,7 +71,6 @@
       "inLanguage": "zh-CN",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
-      "lastReviewed": "2026-12-20",
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       },
@@ -74,6 +86,11 @@
         },
         {
           "@id": "https://jliushi.github.io/ai-relay/relay-agentrouter-ru.html"
+        }
+      ],
+      "hasPart": [
+        {
+          "@id": "https://jliushi.github.io/ai-relay/relay-agentrouter.html#faq"
         }
       ]
     },
@@ -91,9 +108,7 @@
         "url": "https://github.com/jliushi"
       },
       "publisher": {
-        "@type": "Person",
-        "name": "jliushi",
-        "url": "https://github.com/jliushi"
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
       },
       "image": "https://jliushi.github.io/ai-relay/og.png",
       "mainEntityOfPage": {
@@ -104,15 +119,37 @@
       }
     },
     {
-      "@type": "HowTo",
-      "name": "在 Claude Code / Codex 中配置 AI 公益站",
+      "@type": "FAQPage",
+      "@id": "https://jliushi.github.io/ai-relay/relay-agentrouter.html#faq",
+      "url": "https://jliushi.github.io/ai-relay/relay-agentrouter.html#faq",
       "inLanguage": "zh-CN",
-      "step": [
+      "isPartOf": {
+        "@id": "https://jliushi.github.io/ai-relay/relay-agentrouter.html"
+      },
+      "mainEntity": [
         {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Claude Code 与 Codex 接入示例",
-          "text": "以下为最小可用配置（请以站点控制台显示的实际 Base URL 和模型 ID 为准）： 更方便的 Windows PowerShell / Cline / OpenCode / Cursor / Gemini CLI 配置，请直接使用首页的「一键配置生成器」。"
+          "@type": "Question",
+          "name": "AgentRouter 可用吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "最近一次自动检测（2026-12-20）结果为：在线（HTTP 200 · 2851 ms · 近 30 天在线率 100%）。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AgentRouter 支持哪些模型？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "当前清单记录：gpt-6-astra、opus 5.5、deepseek v4.1 flash。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "注册后余额为 0 怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "退出重新登录一次，或在后台手动点击「签到 / 每日领取」。"
+          }
         }
       ]
     },
@@ -533,11 +570,11 @@ wire_api = &quot;chat&quot;</code></pre>
         </ul>
       </section>
       <section class="guide-sec" id="section-5">
-        <h2 class="h2">AgentRouter 常见问题</h2>
+        <h2 class="h2" id="faq">AgentRouter 常见问题</h2>
         <ul class="pick-list">
-          <li>AgentRouter 可用吗？最近一次自动检测（2026-12-20）结果为：在线（HTTP 200 · 2851 ms · 近 30 天在线率 100%）。</li>
-          <li>AgentRouter 支持哪些模型？当前清单记录：gpt-6-astra、opus 5.5、deepseek v4.1 flash。</li>
-          <li>注册后余额为 0 怎么办？退出重新登录一次，或在后台手动点击「签到 / 每日领取」。</li>
+          <li>AgentRouter 可用吗？ 最近一次自动检测（2026-12-20）结果为：在线（HTTP 200 · 2851 ms · 近 30 天在线率 100%）。</li>
+          <li>AgentRouter 支持哪些模型？ 当前清单记录：gpt-6-astra、opus 5.5、deepseek v4.1 flash。</li>
+          <li>注册后余额为 0 怎么办？ 退出重新登录一次，或在后台手动点击「签到 / 每日领取」。</li>
         </ul>
       </section>
       <p class="guide-p" style="margin-top:28px">需要和其他站点横向对比？返回<a href="./#stations">首页完整清单</a>或直接打开<a href="./#generator">一键配置生成器</a>；遇 401/404/429 可查<a href="troubleshooting.html">报错排查</a>。</p>

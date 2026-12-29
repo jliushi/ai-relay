@@ -40,6 +40,16 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://jliushi.github.io/ai-relay/#organization",
+      "name": "AI 公益站清单",
+      "url": "https://jliushi.github.io/ai-relay/",
+      "logo": "https://jliushi.github.io/ai-relay/favicon.svg",
+      "sameAs": [
+        "https://github.com/jliushi/ai-relay"
+      ]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://jliushi.github.io/ai-relay/#website",
       "url": "https://jliushi.github.io/ai-relay/",
@@ -48,7 +58,10 @@
         "zh-CN",
         "en",
         "ru"
-      ]
+      ],
+      "publisher": {
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
+      }
     },
     {
       "@type": "WebPage",
@@ -58,7 +71,6 @@
       "inLanguage": "zh-CN",
       "datePublished": "2026-09-28",
       "dateModified": "2026-12-20",
-      "lastReviewed": "2026-12-20",
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       },
@@ -74,6 +86,11 @@
         },
         {
           "@id": "https://jliushi.github.io/ai-relay/what-is-ai-relay-ru.html"
+        }
+      ],
+      "hasPart": [
+        {
+          "@id": "https://jliushi.github.io/ai-relay/what-is-ai-relay.html#faq"
         }
       ]
     },
@@ -91,9 +108,7 @@
         "url": "https://github.com/jliushi"
       },
       "publisher": {
-        "@type": "Person",
-        "name": "jliushi",
-        "url": "https://github.com/jliushi"
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
       },
       "image": "https://jliushi.github.io/ai-relay/og.png",
       "mainEntityOfPage": {
@@ -102,6 +117,49 @@
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jliushi.github.io/ai-relay/what-is-ai-relay.html#faq",
+      "url": "https://jliushi.github.io/ai-relay/what-is-ai-relay.html#faq",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://jliushi.github.io/ai-relay/what-is-ai-relay.html"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AI 公益站 / 中转站是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI 公益站（也叫中转站）是第三方搭的 API 中转服务：它在中间接住你的请求，转发给 Claude、GPT 这类模型的接口，再把结果传回来。因为夹在中间，所以能做到官方做不到的两件事——注册就送一笔免费额度、不需要国外的手机号和支付方式。 代价是它不是官方渠道：额度由站方发放，能用哪些模型、扣多少、送多少、邀请怎么算，全由站方定，也随时可能改。「公益」多是站长自掏腰包或用各种渠道的额度补贴，撑不撑得住看站长，跑路很常见。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "和官方 API、镜像站有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "官方 API 是模型厂商自己的接口，稳定、按官方价付费、要国外支付方式。镜像站通常只是把官方接口换个域名做反代，解决的是「连不上」，计费和额度还是官方那套。公益站则是自己发额度、自己定倍率的一层中转——省钱和免注册门槛靠的就是它，稳定性和长期性也牺牲在这里。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "免费额度能用多久？安全吗？能跑公司代码吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "能用多久取决于用量：额度按 token 计费扣，用 Claude Code 跑长上下文消耗很快，几十美元可能几天就见底；有每日签到的站能小幅续命。 安全上记住一条：公益站能看到你发过去的全部请求内容。个人项目、开源代码、写 demo 无所谓；涉密代码、生产环境凭据、客户数据不要经任何第三方中转，这跟用哪一家无关。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎么判断一个公益站靠不靠谱？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有没有明确的注册/额度规则，还是全靠群里口口相传——规则含糊的谨慎。 倍率和模型是否公开可查，别信「无限额度」这种话术。 社区口碑：高峰期是不是频繁 429、有没有跑路记录（Linux.do 这类社区能搜到）。 别把某一家当唯一入口，手上多备一两个，切换成本几乎为零。 看实测日期：信息超过三个月大概率已经变了，以站点当前公告为准。"
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -469,7 +527,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
   <section class="pick-band">
     <div class="wrap guide-body">
       <section class="guide-sec" id="section-1">
-        <h2 class="h2">AI 公益站 / 中转站是什么？</h2>
+        <h2 class="h2" id="faq">AI 公益站 / 中转站是什么？</h2>
         <p class="guide-p">AI 公益站（也叫中转站）是第三方搭的 API 中转服务：它在中间接住你的请求，转发给 Claude、GPT 这类模型的接口，再把结果传回来。因为夹在中间，所以能做到官方做不到的两件事——注册就送一笔免费额度、不需要国外的手机号和支付方式。</p>
         <p class="guide-p">代价是它不是官方渠道：额度由站方发放，能用哪些模型、扣多少、送多少、邀请怎么算，全由站方定，也随时可能改。「公益」多是站长自掏腰包或用各种渠道的额度补贴，撑不撑得住看站长，跑路很常见。</p>
       </section>

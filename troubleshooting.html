@@ -40,6 +40,16 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://jliushi.github.io/ai-relay/#organization",
+      "name": "AI 公益站清单",
+      "url": "https://jliushi.github.io/ai-relay/",
+      "logo": "https://jliushi.github.io/ai-relay/favicon.svg",
+      "sameAs": [
+        "https://github.com/jliushi/ai-relay"
+      ]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://jliushi.github.io/ai-relay/#website",
       "url": "https://jliushi.github.io/ai-relay/",
@@ -48,7 +58,10 @@
         "zh-CN",
         "en",
         "ru"
-      ]
+      ],
+      "publisher": {
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
+      }
     },
     {
       "@type": "WebPage",
@@ -58,7 +71,6 @@
       "inLanguage": "zh-CN",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
-      "lastReviewed": "2026-12-20",
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       },
@@ -91,9 +103,7 @@
         "url": "https://github.com/jliushi"
       },
       "publisher": {
-        "@type": "Person",
-        "name": "jliushi",
-        "url": "https://github.com/jliushi"
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
       },
       "image": "https://jliushi.github.io/ai-relay/og.png",
       "mainEntityOfPage": {
@@ -102,19 +112,6 @@
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       }
-    },
-    {
-      "@type": "HowTo",
-      "name": "在 Claude Code / Codex 中配置 AI 公益站",
-      "inLanguage": "zh-CN",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "六、怎么切回官方 Claude 订阅",
-          "text": "在 Claude Code 里，环境变量优先级高于订阅登录。只要环境变量还在，请求就会一直走中转站。执行下面命令并重开终端即可切回官方： 如果之前写进了 ~/.bashrc、~/.zshrc 或 ~/.claude/settings.json 的 env 块，记得同步删掉对应行，否则下次打开终端又会生效。"
-        }
-      ]
     },
     {
       "@type": "BreadcrumbList",

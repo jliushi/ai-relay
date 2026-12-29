@@ -40,6 +40,16 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://jliushi.github.io/ai-relay/#organization",
+      "name": "AI Relay Directory",
+      "url": "https://jliushi.github.io/ai-relay/",
+      "logo": "https://jliushi.github.io/ai-relay/favicon.svg",
+      "sameAs": [
+        "https://github.com/jliushi/ai-relay"
+      ]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://jliushi.github.io/ai-relay/#website",
       "url": "https://jliushi.github.io/ai-relay/",
@@ -48,7 +58,10 @@
         "zh-CN",
         "en",
         "ru"
-      ]
+      ],
+      "publisher": {
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
+      }
     },
     {
       "@type": "WebPage",
@@ -58,7 +71,6 @@
       "inLanguage": "en",
       "datePublished": "2026-09-28",
       "dateModified": "2026-12-20",
-      "lastReviewed": "2026-12-20",
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       },
@@ -70,7 +82,12 @@
       },
       "translationOfWork": {
         "@id": "https://jliushi.github.io/ai-relay/what-is-ai-relay.html"
-      }
+      },
+      "hasPart": [
+        {
+          "@id": "https://jliushi.github.io/ai-relay/what-is-ai-relay-en.html#faq"
+        }
+      ]
     },
     {
       "@type": "Article",
@@ -86,9 +103,7 @@
         "url": "https://github.com/jliushi"
       },
       "publisher": {
-        "@type": "Person",
-        "name": "jliushi",
-        "url": "https://github.com/jliushi"
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
       },
       "image": "https://jliushi.github.io/ai-relay/og.png",
       "mainEntityOfPage": {
@@ -97,6 +112,33 @@
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jliushi.github.io/ai-relay/what-is-ai-relay-en.html#faq",
+      "url": "https://jliushi.github.io/ai-relay/what-is-ai-relay-en.html#faq",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://jliushi.github.io/ai-relay/what-is-ai-relay-en.html"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is an AI API relay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An AI relay is a third-party gateway that receives requests from your coding tool, forwards them to upstream LLM APIs (such as Claude or GPT), and returns the response. Operators commonly offer free starter balances or daily check-in credits without needing overseas payment cards. Because it is not an official provider channel, the operator controls available models, rate limits, credit rules, and service longevity. Shutdowns and sudden rule changes are common."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long do free credits last, and are relays safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Credits are metered by tokens. Long-context sessions in Claude Code can consume tens of dollars in a few days; daily check-ins help extend light personal use. Security rule of thumb: assume every relay operator can inspect your prompts and code. Never send confidential repositories, API secrets, passwords, or customer data through third-party relays."
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -464,7 +506,7 @@ html.dark .lang-switch .nav-link[aria-current="page"] { background: var(--ink); 
   <section class="pick-band">
     <div class="wrap guide-body">
       <section class="guide-sec" id="section-1">
-        <h2 class="h2">What is an AI API relay?</h2>
+        <h2 class="h2" id="faq">What is an AI API relay?</h2>
         <p class="guide-p">An AI relay is a third-party gateway that receives requests from your coding tool, forwards them to upstream LLM APIs (such as Claude or GPT), and returns the response. Operators commonly offer free starter balances or daily check-in credits without needing overseas payment cards.</p>
         <p class="guide-p">Because it is not an official provider channel, the operator controls available models, rate limits, credit rules, and service longevity. Shutdowns and sudden rule changes are common.</p>
       </section>

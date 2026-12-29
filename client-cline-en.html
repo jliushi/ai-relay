@@ -40,6 +40,16 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://jliushi.github.io/ai-relay/#organization",
+      "name": "AI Relay Directory",
+      "url": "https://jliushi.github.io/ai-relay/",
+      "logo": "https://jliushi.github.io/ai-relay/favicon.svg",
+      "sameAs": [
+        "https://github.com/jliushi/ai-relay"
+      ]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://jliushi.github.io/ai-relay/#website",
       "url": "https://jliushi.github.io/ai-relay/",
@@ -48,7 +58,10 @@
         "zh-CN",
         "en",
         "ru"
-      ]
+      ],
+      "publisher": {
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
+      }
     },
     {
       "@type": "WebPage",
@@ -58,7 +71,6 @@
       "inLanguage": "en",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
-      "lastReviewed": "2026-12-20",
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       },
@@ -86,9 +98,7 @@
         "url": "https://github.com/jliushi"
       },
       "publisher": {
-        "@type": "Person",
-        "name": "jliushi",
-        "url": "https://github.com/jliushi"
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
       },
       "image": "https://jliushi.github.io/ai-relay/og.png",
       "mainEntityOfPage": {
@@ -100,14 +110,29 @@
     },
     {
       "@type": "HowTo",
-      "name": "Configure an AI relay in Claude Code or Codex",
+      "name": "Cline & Roo Code Relay Setup: Free API Base URL & Model ID Guide",
       "inLanguage": "en",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
+          "name": "1. Where to enter settings",
+          "text": "In VS Code, open Cline or Roo Code settings and select OpenAI Compatible as the API Provider: Base URL: include /v1 for OpenAI-compatible relays (e.g., https://openminds.one/v1). API Key: token generated in your relay dashboard. Model ID: copy the exact model string (case and hyphens matter).",
+          "url": "https://jliushi.github.io/ai-relay/client-cline-en.html#section-1"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
           "name": "2. Example JSON snippet",
-          "text": "404 usually means a wrong /v1 suffix; 401 points to key, quota, or model permissions."
+          "text": "{\n  \"apiProvider\": \"openai\",\n  \"openAiBaseUrl\": \"https://\u003cstation-host>/v1\",\n  \"openAiApiKey\": \"\u003cYOUR_API_KEY>\",\n  \"openAiModelId\": \"\u003cMODEL_ID>\"\n} 404 usually means a wrong /v1 suffix; 401 points to key, quota, or model permissions.",
+          "url": "https://jliushi.github.io/ai-relay/client-cline-en.html#section-2"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "3. Security reminder",
+          "text": "Coding agents automatically attach files and terminal outputs as context. Never enable third-party relays inside confidential or production-secret repos.",
+          "url": "https://jliushi.github.io/ai-relay/client-cline-en.html#section-3"
         }
       ]
     },

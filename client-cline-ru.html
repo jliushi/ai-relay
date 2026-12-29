@@ -40,6 +40,16 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://jliushi.github.io/ai-relay/#organization",
+      "name": "Каталог AI-прокси",
+      "url": "https://jliushi.github.io/ai-relay/",
+      "logo": "https://jliushi.github.io/ai-relay/favicon.svg",
+      "sameAs": [
+        "https://github.com/jliushi/ai-relay"
+      ]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://jliushi.github.io/ai-relay/#website",
       "url": "https://jliushi.github.io/ai-relay/",
@@ -48,7 +58,10 @@
         "zh-CN",
         "en",
         "ru"
-      ]
+      ],
+      "publisher": {
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
+      }
     },
     {
       "@type": "WebPage",
@@ -58,7 +71,6 @@
       "inLanguage": "ru",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
-      "lastReviewed": "2026-12-20",
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       },
@@ -86,9 +98,7 @@
         "url": "https://github.com/jliushi"
       },
       "publisher": {
-        "@type": "Person",
-        "name": "jliushi",
-        "url": "https://github.com/jliushi"
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
       },
       "image": "https://jliushi.github.io/ai-relay/og.png",
       "mainEntityOfPage": {
@@ -100,14 +110,29 @@
     },
     {
       "@type": "HowTo",
-      "name": "Настройка AI-прокси в Claude Code или Codex",
+      "name": "Настройка Cline и Roo Code через AI-прокси: Base URL и Model ID",
       "inLanguage": "ru",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
+          "name": "1. Куда вводить параметры",
+          "text": "В VS Code откройте настройки Cline или Roo Code и выберите провайдера OpenAI Compatible: Base URL: обычно с /v1 (например, https://openminds.one/v1). API Key: ключ из панели сервиса. Model ID: точное имя модели с учётом регистра и дефисов.",
+          "url": "https://jliushi.github.io/ai-relay/client-cline-ru.html#section-1"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
           "name": "2. Пример JSON",
-          "text": "404 обычно означает проблему с /v1; 401 — ошибку ключа, баланса или модели."
+          "text": "{\n  \"apiProvider\": \"openai\",\n  \"openAiBaseUrl\": \"https://\u003cstation-host>/v1\",\n  \"openAiApiKey\": \"\u003cYOUR_API_KEY>\",\n  \"openAiModelId\": \"\u003cMODEL_ID>\"\n} 404 обычно означает проблему с /v1; 401 — ошибку ключа, баланса или модели.",
+          "url": "https://jliushi.github.io/ai-relay/client-cline-ru.html#section-2"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "3. Безопасность",
+          "text": "Расширения автоматически отправляют файлы проекта в контекст. Не используйте сторонние шлюзы в рабочих репозиториях с секретами.",
+          "url": "https://jliushi.github.io/ai-relay/client-cline-ru.html#section-3"
         }
       ]
     },

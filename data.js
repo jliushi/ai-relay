@@ -13,7 +13,7 @@ export const SITE = {
   repo: "https://github.com/jliushi/ai-relay",
   /* 内容有实质改动时手动改成当天日期。sitemap 的 lastmod、llms.txt 的「最近更新」、
      结构化数据的 dateModified 都取它和各站实测日期里较晚的那个，不再随构建日期乱跳。 */
-  updated: "2026-12-20",
+  updated: "2026-12-29",
   published: "2026-09-04",
   author: "https://github.com/jliushi",
   authorName: "jliushi",

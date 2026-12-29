@@ -40,6 +40,16 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://jliushi.github.io/ai-relay/#organization",
+      "name": "Каталог AI-прокси",
+      "url": "https://jliushi.github.io/ai-relay/",
+      "logo": "https://jliushi.github.io/ai-relay/favicon.svg",
+      "sameAs": [
+        "https://github.com/jliushi/ai-relay"
+      ]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://jliushi.github.io/ai-relay/#website",
       "url": "https://jliushi.github.io/ai-relay/",
@@ -48,7 +58,10 @@
         "zh-CN",
         "en",
         "ru"
-      ]
+      ],
+      "publisher": {
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
+      }
     },
     {
       "@type": "WebPage",
@@ -58,7 +71,6 @@
       "inLanguage": "ru",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
-      "lastReviewed": "2026-12-20",
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       },
@@ -86,9 +98,7 @@
         "url": "https://github.com/jliushi"
       },
       "publisher": {
-        "@type": "Person",
-        "name": "jliushi",
-        "url": "https://github.com/jliushi"
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
       },
       "image": "https://jliushi.github.io/ai-relay/og.png",
       "mainEntityOfPage": {
@@ -97,6 +107,27 @@
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       }
+    },
+    {
+      "@type": "HowTo",
+      "name": "Cursor: как задать свой OpenAI Base URL и подключить AI-прокси",
+      "inLanguage": "ru",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "1. Шаги настройки",
+          "text": "Откройте Cursor Settings → Models. Добавьте точный ID модели из панели сервиса. Вставьте API Key, включите Override OpenAI Base URL и укажите https://\u003cstation-host>/v1. Нажмите Verify; при ошибке проверьте суффикс /v1 и права ключа.",
+          "url": "https://jliushi.github.io/ai-relay/client-cursor-ru.html#section-1"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "2. Важно знать",
+          "text": "Свой ключ работает для Chat/Agent, но не для встроенного Tab-автодополнения. AgentRouter указывает cursor среди поддерживаемых клиентов; остальные сервисы проверяйте отдельно. Не подключайте приватные рабочие репозитории к сторонним прокси.",
+          "url": "https://jliushi.github.io/ai-relay/client-cursor-ru.html#section-2"
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",

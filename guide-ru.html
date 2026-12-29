@@ -40,6 +40,16 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://jliushi.github.io/ai-relay/#organization",
+      "name": "Каталог AI-прокси",
+      "url": "https://jliushi.github.io/ai-relay/",
+      "logo": "https://jliushi.github.io/ai-relay/favicon.svg",
+      "sameAs": [
+        "https://github.com/jliushi/ai-relay"
+      ]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://jliushi.github.io/ai-relay/#website",
       "url": "https://jliushi.github.io/ai-relay/",
@@ -48,7 +58,10 @@
         "zh-CN",
         "en",
         "ru"
-      ]
+      ],
+      "publisher": {
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
+      }
     },
     {
       "@type": "WebPage",
@@ -58,7 +71,6 @@
       "inLanguage": "ru",
       "datePublished": "2026-09-28",
       "dateModified": "2026-12-20",
-      "lastReviewed": "2026-12-20",
       "isPartOf": {
         "@id": "https://jliushi.github.io/ai-relay/#website"
       },
@@ -86,9 +98,7 @@
         "url": "https://github.com/jliushi"
       },
       "publisher": {
-        "@type": "Person",
-        "name": "jliushi",
-        "url": "https://github.com/jliushi"
+        "@id": "https://jliushi.github.io/ai-relay/#organization"
       },
       "image": "https://jliushi.github.io/ai-relay/og.png",
       "mainEntityOfPage": {
@@ -100,20 +110,50 @@
     },
     {
       "@type": "HowTo",
-      "name": "Настройка AI-прокси в Claude Code или Codex",
+      "name": "Настройка Claude Code и Codex через AI-прокси: API Key, Base URL и ошибки",
       "inLanguage": "ru",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
-          "name": "3. Настройка Claude Code",
-          "text": "Для Claude Code нужны две переменные окружения: ANTHROPIC_BASE_URL (обычно без /v1) и ANTHROPIC_AUTH_TOKEN (отправляется как Bearer-токен, его обычно ждут большинство шлюзов). Чтобы настройки сохранялись, добавьте их в конфиг оболочки или в блок env файла ~/.claude/settings.json. Никогда не коммитьте ключи в Git."
+          "name": "1. Сначала о правилах и безопасности",
+          "text": "AI-прокси — это сторонний API-шлюз между вашим клиентом и провайдерами моделей. Обычно он даёт бесплатные кредиты при регистрации или ежедневный чек-ин без зарубежной карты, но владелец может менять тарифы, лимиты или закрыть сервис в любой момент. Помните, что шлюз видит весь текст ваших запросов. Используйте такие сервисы для личных проектов, тестов и открытого кода; не отправляйте секреты, боевые ключи, клиентские данные и закрытый корпоративный код.",
+          "url": "https://jliushi.github.io/ai-relay/guide-ru.html#section-1"
         },
         {
           "@type": "HowToStep",
           "position": 2,
+          "name": "2. Получите API-ключ и Base URL",
+          "text": "Выберите доступный сервис в каталоге, зарегистрируйтесь и создайте ключ в разделе API Keys / Tokens. Обязательно скопируйте Base URL из панели сервиса. Нулевой баланс сразу после регистрации — обычное дело: выйдите и войдите снова либо нажмите кнопку ежедневного чек-ина / получения бонуса.",
+          "url": "https://jliushi.github.io/ai-relay/guide-ru.html#section-2"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "3. Настройка Claude Code",
+          "text": "Для Claude Code нужны две переменные окружения: ANTHROPIC_BASE_URL (обычно без /v1) и ANTHROPIC_AUTH_TOKEN (отправляется как Bearer-токен, его обычно ждут большинство шлюзов). export ANTHROPIC_BASE_URL=\"https://\u003cадрес-сервиса>\"\nexport ANTHROPIC_AUTH_TOKEN=\"\u003cваш-ключ>\"\nexport ANTHROPIC_MODEL=\"claude-opus-5\"   # Укажите вручную, если список не грузится\n\nclaude Чтобы настройки сохранялись, добавьте их в конфиг оболочки или в блок env файла ~/.claude/settings.json. Никогда не коммитьте ключи в Git.",
+          "url": "https://jliushi.github.io/ai-relay/guide-ru.html#section-3"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
           "name": "4. Настройка Codex",
-          "text": "Codex использует пользовательского провайдера в ~/.codex/config.toml. Ключ передаётся через имя переменной окружения в env_key, а не пишется открытым текстом в файле. Затем выполните export RELAY_API_KEY=\"<ваш-ключ>\". Сначала пробуйте wire_api = \"chat\", так как многие прокси поддерживают только chat completions. Не подключайте Codex к сервисам с пометкой «только Claude Code»."
+          "text": "Codex использует пользовательского провайдера в ~/.codex/config.toml. Ключ передаётся через имя переменной окружения в env_key, а не пишется открытым текстом в файле. model = \"gpt-5.6\"\nmodel_provider = \"relay\"\n\n[model_providers.relay]\nname = \"relay\"\nbase_url = \"https://\u003cадрес-сервиса>/v1\"\nenv_key = \"RELAY_API_KEY\"\nwire_api = \"chat\" Затем выполните export RELAY_API_KEY=\"\u003cваш-ключ>\". Сначала пробуйте wire_api = \"chat\", так как многие прокси поддерживают только chat completions. Не подключайте Codex к сервисам с пометкой «только Claude Code».",
+          "url": "https://jliushi.github.io/ai-relay/guide-ru.html#section-4"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "5. Проверьте подключение в новом терминале",
+          "text": "Откройте новое окно терминала, чтобы переменные окружения подхватились, и отправьте короткий запрос вроде «привет». При ошибке ориентируйтесь на код ответа HTTP ниже.",
+          "url": "https://jliushi.github.io/ai-relay/guide-ru.html#section-5"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "6. Короткий чек-лист ошибок",
+          "text": "401 Unauthorized: проверьте, весь ли ключ скопирован, есть ли баланс, точный ли ID модели и какой заголовок нужен (Bearer или x-api-key). 404 Not Found: проверьте /v1 в конце base_url (для Anthropic обычно без /v1, для OpenAI обычно с /v1). 400 / content blocked: сработал фильтр контента или не подходит wire_api. Упростите формулировку или задайте wire_api = \"chat\". 429 Too Many Requests: лимит запросов. Подождите или переключитесь на запасной сервис. Возврат к официальной подписке Claude: выполните unset ANTHROPIC_BASE_URL ANTHROPIC_AUTH_TOKEN ANTHROPIC_API_KEY ANTHROPIC_MODEL и откройте новый терминал.",
+          "url": "https://jliushi.github.io/ai-relay/guide-ru.html#section-6"
         }
       ]
     },

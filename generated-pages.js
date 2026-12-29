@@ -6,6 +6,8 @@
    全部从 data.js + status.json 自动派生，改站点数据或跑每日检测后会自动同步。
 =========================================================================== */
 
+// 首批详情、教程和对比页的上线日期，不随连通性检测变化。
+const firstPublished = "2026-12-20";
 const shortName = (r) => r.name.replace(/\s*公益站$/, "");
 const apiBaseOf = (r) => r.id === "openminds" ? "https://openminds.one/v1" : `https://${r.host}/v1`;
 const anthropicBaseOf = (r) => `https://${r.host}`;
@@ -36,7 +38,7 @@ function stationGroups(relays, health, modified, enDict, ruDict) {
 
     const makeZh = {
       slug: `relay-${r.id}.html`,
-      published: modified,
+      published: firstPublished,
       updated: modified,
       articleType: "Article",
       title: `${nameZh} 公益站：免费额度、注册条件、模型与可用状态（${modified}）`,
@@ -80,10 +82,10 @@ function stationGroups(relays, health, modified, enDict, ruDict) {
         }] : []),
         {
           h: `${nameZh} 常见问题`,
-          list: [
-            `${nameZh} 可用吗？最近一次自动检测（${health?.checkedDate || modified}）结果为：${statusZh}。`,
-            `${nameZh} 支持哪些模型？当前清单记录：${r.models.join("、")}。`,
-            "注册后余额为 0 怎么办？退出重新登录一次，或在后台手动点击「签到 / 每日领取」。",
+          faq: [
+            { q: `${nameZh} 可用吗？`, a: `最近一次自动检测（${health?.checkedDate || modified}）结果为：${statusZh}。` },
+            { q: `${nameZh} 支持哪些模型？`, a: `当前清单记录：${r.models.join("、")}。` },
+            { q: "注册后余额为 0 怎么办？", a: "退出重新登录一次，或在后台手动点击「签到 / 每日领取」。" },
           ],
         },
       ],
@@ -91,7 +93,7 @@ function stationGroups(relays, health, modified, enDict, ruDict) {
 
     const makeEn = {
       slug: `relay-${r.id}-en.html`,
-      published: modified,
+      published: firstPublished,
       updated: modified,
       articleType: "Article",
       title: `${nameEn} Relay: Free Credits, Models, Signup & Live Status (${modified})`,
@@ -135,10 +137,10 @@ function stationGroups(relays, health, modified, enDict, ruDict) {
         }] : []),
         {
           h: `${nameEn} FAQ`,
-          list: [
-            `Is ${nameEn} reachable? Latest automated check (${health?.checkedDate || modified}): ${statusEn}.`,
-            `Which models are listed? ${r.models.join(", ")}.`,
-            "Balance shows $0 after signup? Sign out and sign back in, or click the daily check-in / claim button.",
+          faq: [
+            { q: `Is ${nameEn} reachable?`, a: `Latest automated check (${health?.checkedDate || modified}): ${statusEn}.` },
+            { q: `Which models are listed?`, a: `${r.models.join(", ")}.` },
+            { q: "Balance shows $0 after signup?", a: "Sign out and sign back in, or click the daily check-in / claim button." },
           ],
         },
       ],
@@ -146,7 +148,7 @@ function stationGroups(relays, health, modified, enDict, ruDict) {
 
     const makeRu = {
       slug: `relay-${r.id}-ru.html`,
-      published: modified,
+      published: firstPublished,
       updated: modified,
       articleType: "Article",
       title: `${nameRu}: бесплатные кредиты, модели, регистрация и статус (${modified})`,
@@ -190,10 +192,10 @@ function stationGroups(relays, health, modified, enDict, ruDict) {
         }] : []),
         {
           h: `Частые вопросы по ${nameRu}`,
-          list: [
-            `Работает ли ${nameRu}? Последняя проверка (${health?.checkedDate || modified}): ${statusRu}.`,
-            `Какие модели указаны? ${r.models.join(", ")}.`,
-            "После регистрации баланс $0? Выйдите и войдите снова или нажмите кнопку ежедневного чек-ина.",
+          faq: [
+            { q: `Работает ли ${nameRu}?`, a: `Последняя проверка (${health?.checkedDate || modified}): ${statusRu}.` },
+            { q: `Какие модели указаны?`, a: `${r.models.join(", ")}.` },
+            { q: "После регистрации баланс $0?", a: "Выйдите и войдите снова или нажмите кнопку ежедневного чек-ина." },
           ],
         },
       ],
@@ -381,9 +383,9 @@ function clientGroups(modified) {
     key: `client-${s.slug}`,
     kind: "client",
     pages: {
-      zh: { slug: `client-${s.slug}.html`, published: modified, updated: modified, articleType: "TechArticle", ...s.zh },
-      en: { slug: `client-${s.slug}-en.html`, published: modified, updated: modified, articleType: "TechArticle", ...s.en },
-      ru: { slug: `client-${s.slug}-ru.html`, published: modified, updated: modified, articleType: "TechArticle", ...s.ru },
+      zh: { slug: `client-${s.slug}.html`, published: firstPublished, updated: modified, articleType: "TechArticle", ...s.zh },
+      en: { slug: `client-${s.slug}-en.html`, published: firstPublished, updated: modified, articleType: "TechArticle", ...s.en },
+      ru: { slug: `client-${s.slug}-ru.html`, published: firstPublished, updated: modified, articleType: "TechArticle", ...s.ru },
     },
   }));
 }
@@ -421,7 +423,7 @@ function modelGroups(relays, health, modified, enDict, ruDict) {
       pages: {
         zh: {
           slug: `model-${sp.slug}.html`,
-          published: modified,
+          published: firstPublished,
           updated: modified,
           articleType: "Article",
           title: `${sp.label} 免费 API 公益站清单与对比（${modified}）`,
@@ -438,7 +440,7 @@ function modelGroups(relays, health, modified, enDict, ruDict) {
         },
         en: {
           slug: `model-${sp.slug}-en.html`,
-          published: modified,
+          published: firstPublished,
           updated: modified,
           articleType: "Article",
           title: `Free ${sp.label} API Relays Compared (${modified})`,
@@ -455,7 +457,7 @@ function modelGroups(relays, health, modified, enDict, ruDict) {
         },
         ru: {
           slug: `model-${sp.slug}-ru.html`,
-          published: modified,
+          published: firstPublished,
           updated: modified,
           articleType: "Article",
           title: `Бесплатные AI-прокси с ${sp.label} — сравнение (${modified})`,
@@ -478,7 +480,7 @@ function modelGroups(relays, health, modified, enDict, ruDict) {
 export function buildGeneratedGroups(relays, health, modified, enDict, ruDict) {
   return [
     ...stationGroups(relays, health, modified, enDict, ruDict),
-    ...clientGroups(modified),
+    ...clientGroups(firstPublished),
     ...modelGroups(relays, health, modified, enDict, ruDict),
   ];
 }

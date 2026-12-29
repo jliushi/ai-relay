@@ -134,3 +134,66 @@ test("article navigation is visible and template files stay excluded", () => {
   assert.ok(read("_config.yml").includes("- template.html"), "exclude source template from Pages");
   assert.ok(read("_config.yml").includes("- subpages.js"), "exclude subpages source from Pages");
 });
+
+test("crawlable HTML contains the named publisher, free generator, FAQs and tutorial steps", () => {
+  for (const { html, url } of pages) {
+    const body = html.split("<body>")[1].split("</body>")[0].replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+    const plain = body.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")
+      .replaceAll("&quot;", '"').replaceAll("&#39;", "'").replaceAll("&gt;", ">").replaceAll("&lt;", "<").replaceAll("&amp;", "&");
+    const graph = schema(html);
+    const get = (type) => graph.find((node) => node["@type"] === type);
+    assert.equal((body.match(/<h1\b/g) || []).length, 1, url);
+    assert.ok(plain.length > 250 && body.includes('class="hero-lead"'), url);
+    assert.equal(get("Organization").url, SITE.url);
+    assert.equal(get("WebSite").publisher["@id"], get("Organization")["@id"]);
+    const home = /(?:\/|\/index-(en|ru)\.html)$/.test(url);
+    if (home) {
+      const tool = get("WebApplication");
+      assert.equal(tool.url, url + "#generator");
+      assert.ok(get("WebPage").hasPart.some((ref) => ref["@id"] === tool.url));
+      assert.equal(tool.inLanguage, get("WebPage").inLanguage);
+      assert.deepEqual(tool.offers, { "@type": "Offer", price: 0, priceCurrency: "USD", url: tool.url });
+      assert.ok(plain.includes(tool.name) && plain.includes(tool.description), url);
+      assert.doesNotMatch(body.match(/<section[^>]*id="generator"[^>]*>/)[0], /\bhidden\b/);
+    } else {
+      assert.ok(get("Article") || get("TechArticle"), url);
+    }
+    if (home || /\/(relay-|what-is-ai-relay)/.test(url)) {
+      const faq = get("FAQPage");
+      assert.equal(faq.url, url + "#faq");
+      assert.ok(body.includes('id="faq"') && faq.mainEntity.length > 0);
+      for (const question of faq.mainEntity) {
+        assert.ok(plain.includes(question.name), url + " question " + question.name);
+        assert.ok(plain.includes(question.acceptedAnswer.text), url + " answer " + question.name);
+      }
+    }
+    if (/\/(guide|client-)/.test(url)) {
+      const how = get("HowTo");
+      assert.ok(how.step.length > 0);
+      for (const step of how.step) {
+        assert.ok(step.text.trim() && body.includes(`id="${new URL(step.url).hash.slice(1)}"`), url);
+      }
+    }
+  }
+});
+
+test("bot rules and machine-readable links cover the published directory", () => {
+  const robots = read("robots.txt");
+  for (const bot of ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "ClaudeBot", "Claude-SearchBot",
+    "Claude-User", "PerplexityBot", "Perplexity-User", "DuckAssistBot", "Applebot"]) {
+    assert.ok(robots.split("\n\n").some((group) => group.includes("User-agent: " + bot + "\n") &&
+      group.includes("Allow: " + new URL(SITE.url).pathname)), bot);
+  }
+  assert.ok(robots.includes("Sitemap: " + SITE.url + "sitemap.xml"));
+  const text = read("llms.txt");
+  assert.ok(text.includes("免费") && text.includes(SITE.url + "#generator"));
+  assert.deepEqual([...text.matchAll(/^## (.+)$/gm)].slice(0, 5).map(m => m[1]),
+    ["怎么用", "价格", "和主要替代品的区别", "核心页面", "工具与接入教程"]);
+  for (const [, href] of text.matchAll(/\]\((https?:\/\/[^)]+)\)/g)) {
+    const link = new URL(href);
+    if (!link.href.startsWith(SITE.url)) continue;
+    const file = fileFor(link);
+    assert.ok(existsSync(new URL("../" + file, import.meta.url)), href);
+    if (link.hash) assert.ok(read(file).includes(`id="${link.hash.slice(1)}"`), href);
+  }
+});
