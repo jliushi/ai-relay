@@ -15,11 +15,11 @@
 <!-- RELAYS:START -->
 | 站点 | 状态 | 域名 | 倍率 | 赠额记录 | 模型记录 | 连通检测 | 更新日期 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [AgentRouter 公益站](https://agentrouter.org/register?aff=76NE) | 列入实测清单 | `agentrouter.org` | 1x 倍率 | 注册即得 $100 额度 | gpt-6-astra、opus 5.5、deepseek v4.1 flash | HTTP 200 · 1077ms (2027-01-01) | 2026-12-20 |
-| [ChatflowsAI 公益站](https://ai.chatflowsai.com/register?aff=L9M8N99X747D) | 已收录 | `ai.chatflowsai.com` |  | 注册送 $200 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra、GPT-6 Astra | HTTP 200 · 278ms (2027-01-01) | 2026-12-20 |
-| [OmniAI 公益站](https://sub.omniai.cc/register?aff=203500591097) | 已收录 | `sub.omniai.cc` |  | 注册送 $1000 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra、GPT-6.2 Astra | 异常 (2027-01-01) | 2026-12-20 |
-| [12ZX API 公益站](https://api.12zx.net/register?ref=JP9ULFXC) | 已收录 | `api.12zx.net` |  | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra | HTTP 200 · 542ms (2027-01-01) | 2026-12-20 |
-| [OpenMinds 公益站](https://openminds.one/register?aff=U79KLQTCUU5Z) | 已收录 | `openminds.one` |  | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra | HTTP 200 · 371ms (2027-01-01) | 2026-12-20 |
+| [AgentRouter 公益站](https://agentrouter.org/register?aff=76NE) | 列入实测清单 | `agentrouter.org` | 1x 倍率 | 注册即得 $100 额度 | gpt-6-astra、opus 5.5、deepseek v4.1 flash | HTTP 200 · 1027ms (2027-01-02) | 2026-12-20 |
+| [ChatflowsAI 公益站](https://ai.chatflowsai.com/register?aff=L9M8N99X747D) | 已收录 | `ai.chatflowsai.com` |  | 注册送 $200 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra、GPT-6 Astra | HTTP 200 · 125ms (2027-01-02) | 2026-12-20 |
+| [OmniAI 公益站](https://sub.omniai.cc/register?aff=203500591097) | 已收录 | `sub.omniai.cc` |  | 注册送 $1000 · 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra、GPT-6.2 Astra | 异常 (2027-01-02) | 2026-12-20 |
+| [12ZX API 公益站](https://api.12zx.net/register?ref=JP9ULFXC) | 已收录 | `api.12zx.net` |  | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra | HTTP 200 · 233ms (2027-01-02) | 2026-12-20 |
+| [OpenMinds 公益站](https://openminds.one/register?aff=U79KLQTCUU5Z) | 已收录 | `openminds.one` |  | 完全公益，每天签到送 $100 额度 | GPT-6.1 Sol、GPT-6.3 Astra | HTTP 200 · 287ms (2027-01-02) | 2026-12-20 |
 <!-- RELAYS:END -->
 
 上面的表格由 `node build.mjs` 从 `data.js` 生成，不要手改。
